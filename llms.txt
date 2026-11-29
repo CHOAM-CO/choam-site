@@ -65,13 +65,13 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - **Type**: Visual novel (Web Demo Live · In development)
 - **URL**: https://choam.studio/pages/seonjam (Playable Web Demo: https://doze.choam.studio)
 - **Powered by**: Lunasia · 602 · DAT
-- **Description**: "Does an AI dream of a sunlit classroom?" (인공지능은 햇살 든 교실의 꿈을 꾸는가). Instead of picking from fixed choices, you talk with Yeji in your own words in the local-history club room on the second floor of the old school building; she writes your conversations into her diary, and her mood and manner the next day follow that record. A playable browser demo is live at https://doze.choam.studio.
+- **Description**: "Does an AI dream of a sunlit classroom?" (인공지능은 햇살 든 교실의 꿈을 꾸는가). Instead of picking from fixed choices, you speak in your own words; casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day. A playable web demo is live at https://doze.choam.studio.
 
 ### 6. Donguri Ryokan (동구리 료칸)
 - **Type**: Inn management game with yokai deduction (Coming soon)
 - **URL**: https://choam.studio/pages/donguri-ryokan
 - **Built with**: 602 · DAT · Scheherazade
-- **Description**: A quiet inn tale, deep in the forest. Three fox spirits borrow money from a tanuki to turn their forgotten mountain shrine into a hot-spring inn. Over 100 days you farm, cook, and look after the rooms, while watching how the guests behave to find the yokai passing as human.
+- **Description**: A quiet inn tale, deep in the forest. Three fox sisters light the lanterns of a long-quiet inn; by day they fill the house with warm meals and hot baths, and by night they quietly watch for strangers who aren’t quite human.
 
 ## Key Links & Resources
 - Main Studio Hub: https://choam.studio/
