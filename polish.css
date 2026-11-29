@@ -1,12 +1,42 @@
 /* ==========================================================================
-   CHOAM Minimal Chic 'Shutter & Film' Motion Layer (2026-11-27)
-   - Pure Black (#000000) masthead, bottom deck, mobile thread & all dropdowns
-   - Hands = Shutter (110~160ms, crisp deceleration, instant tactile response)
-   - Eyes  = Film    (380~720ms, slow darkroom burn on artwork, copy, highlights)
-   - Zero box-shadow, zero text-shadow, zero bouncy translateY on text
+   CHOAM Brand Direction: Cool Obsidian Studio & Beauty of White Space (여백의 미)
+   1. Studio Shell: Cool, chic, restrained obsidian (#000000) + mineral silver (#EAEEF2 / #DCE3EB)
+   2. Works Contrast (낙차): Warm ivory prose & luminous full-bleed artwork inside a cold frame
+   3. Korean Poise (여백의 미): Generous negative space, slender architectural weight, razor hairlines
+   4. Motion: 'Shutter & Film' preserved (Hands 110~160ms, Eyes 380~720ms), zero shadow, radius 0, scale 1.000
    ========================================================================== */
 
 :root {
+  /* COOL STUDIO SHELL PALETTE (Chilled Mineral Silver on Pure Obsidian) */
+  --void: #000000;
+  --night: #050608;
+  --elevated: #0B0D10;
+  --bone: #EAEEF2;
+  --ink-body: rgba(234, 238, 242, 0.78);
+  --ash: rgba(216, 223, 230, 0.56);
+  --dim: rgba(202, 211, 220, 0.36);
+  --ink-disabled: rgba(202, 211, 220, 0.26);
+  --line: rgba(226, 232, 240, 0.11);
+  --line-row: rgba(226, 232, 240, 0.07);
+  --rule-2: rgba(226, 232, 240, 0.22);
+  --edge-static: rgba(226, 232, 240, 0.18);
+
+  /* Platinum architectural accent (replaces warm brass on studio chrome) */
+  --ember: #DCE3EB;
+  --accent-dim: rgba(226, 232, 240, 0.36);
+  --accent-wash: rgba(226, 232, 240, 0.08);
+  --accent-latch: rgba(226, 232, 240, 0.16);
+
+  /* WARM WORK PROSE TOKENS (Temperature contrast / 낙차 inside works) */
+  --work-title: #F4F0E9;
+  --work-line: rgba(244, 238, 229, 0.92);
+  --work-prose: rgba(239, 233, 223, 0.78);
+
+  /* GENEROUS NEGATIVE SPACE (여백의 미) */
+  --gutter: clamp(22px, 4.4vw, 76px);
+  --mast-h: 72px;
+  --deck-h: 60px;
+
   /* SHUTTER LAYER (hands / tactile UI) */
   --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-latch: cubic-bezier(0.2, 0, 0, 1);
@@ -21,29 +51,30 @@
   --dur-film-hl: 0.62s;
   --dur-film-art: 0.72s;
 
+  /* Clean deep obsidian scrim: lets warm artwork glow while holding crisp legibility */
   --scrim-art:
     linear-gradient(
       to left,
-      rgba(5, 5, 6, 0.93) 0%,
-      rgba(5, 5, 6, 0.84) 30%,
-      rgba(5, 5, 6, 0.42) 48%,
-      rgba(5, 5, 6, 0.00) 68%
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.78) 28%,
+      rgba(0, 0, 0, 0.32) 48%,
+      rgba(0, 0, 0, 0.00) 68%
     ),
     linear-gradient(
       to right,
-      rgba(5, 5, 6, 0.78) 0%,
-      rgba(5, 5, 6, 0.36) 14%,
-      rgba(5, 5, 6, 0.00) 26%
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.28) 14%,
+      rgba(0, 0, 0, 0.00) 26%
     ),
     linear-gradient(
       to top,
-      rgba(5, 5, 6, 0.56) 0%,
-      rgba(5, 5, 6, 0.00) 24%
+      rgba(0, 0, 0, 0.50) 0%,
+      rgba(0, 0, 0, 0.00) 24%
     );
 }
 
 /* --------------------------------------------------------------------------
-   1. PURE BLACK (#000000) CHROME & DROPDOWNS (SHARP 0px SQUARE)
+   1. PURE OBSIDIAN (#000000) STUDIO CHROME & ARCHITECTURAL MASTHEAD / DECK
    -------------------------------------------------------------------------- */
 .mast,
 .deck,
@@ -51,12 +82,109 @@
   background: #000000 !important;
 }
 
+.mast {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.08) !important;
+  gap: 32px;
+}
+
+.brand {
+  gap: 14px;
+  font-weight: 560;
+  font-size: 14.5px;
+  letter-spacing: 0.38em;
+  color: var(--bone);
+}
+.brand img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.92;
+}
+
+.motto {
+  font-weight: 420;
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  color: rgba(202, 211, 220, 0.34);
+  padding-left: 28px;
+  border-left: 1px solid rgba(226, 232, 240, 0.10);
+}
+
+.nav-controls {
+  gap: 42px;
+}
+
+.nav-toggle,
+.lang-btn {
+  position: relative;
+  font-weight: 450;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: rgba(216, 223, 230, 0.58);
+  transition: color var(--dur-shutter) var(--ease-shutter);
+}
+
+.deck {
+  border-top: 1px solid rgba(226, 232, 240, 0.08) !important;
+  gap: 28px;
+}
+
+.now-num {
+  font-weight: 480;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: rgba(226, 232, 240, 0.56);
+}
+.now-title {
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--bone);
+}
+.now-sub {
+  font-weight: 420;
+  font-size: 11.5px;
+  color: rgba(202, 211, 220, 0.36);
+}
+
+.foot {
+  gap: 26px;
+  font-size: 11.5px;
+  font-weight: 420;
+  letter-spacing: 0.12em;
+  color: rgba(202, 211, 220, 0.34);
+}
+.foot a {
+  font-weight: 480;
+  letter-spacing: 0.22em;
+  color: rgba(216, 223, 230, 0.56);
+}
+
+.next-ch {
+  padding-left: 26px;
+  border-left: 1px solid rgba(226, 232, 240, 0.10);
+}
+.next-ch small {
+  font-size: 11px;
+  font-weight: 440;
+  letter-spacing: 0.22em;
+  color: rgba(202, 211, 220, 0.36);
+}
+.next-ch span {
+  font-size: 11.5px;
+  font-weight: 520;
+  letter-spacing: 0.22em;
+  color: var(--bone);
+}
+
+/* --------------------------------------------------------------------------
+   1b. DROPDOWNS: PURE BLACK + GENEROUS YEOBAEK + PLATINUM HAIRLINE SCAN
+   -------------------------------------------------------------------------- */
 .nav-panel,
 .lang-menu,
 .get-menu {
   position: absolute;
   border-radius: 0 !important;
-  border: 1px solid rgba(235, 229, 218, 0.14) !important;
+  border: 1px solid rgba(226, 232, 240, 0.13) !important;
   background: #000000 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -67,13 +195,14 @@
 
 .get-menu {
   position: relative;
-  padding: 14px 16px;
+  padding: 20px 22px;
 }
 
 .nav-panel {
   top: 100%;
+  width: min(352px, calc(100% - 2 * var(--gutter)));
   border-top: 0 !important;
-  padding: 20px 24px 18px;
+  padding: 26px 32px 26px;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -81,39 +210,26 @@
 .lang-menu {
   top: 100%;
   border-top: 0 !important;
-  padding: 6px 0;
-  min-width: 148px;
+  padding: 10px 0;
+  min-width: 168px;
 }
 
-/* Top 1px brass hairline that scans L->R at shutter speed (180ms) on open */
+.nav-group-title {
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 480;
+  letter-spacing: 0.28em;
+  color: rgba(202, 211, 220, 0.36);
+}
+
+/* No top bar on dropdowns: masthead and dropdown fuse seamlessly as one obsidian piece */
 .nav-panel::before,
 .lang-menu::before,
 .get-menu::before {
-  content: '' !important;
-  display: block !important;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  inset: 0 0 auto 0;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--ember) !important;
-  background-image: none !important;
-  clip-path: none !important;
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0.88;
+  content: none !important;
+  display: none !important;
 }
 
-.nav-panel.drop-open::before,
-.lang-menu.drop-open::before,
-.get-menu.drop-open::before {
-  animation: choam-hairline-draw 0.30s var(--ease-film) forwards;
-}
-
-/* Smooth curtain unfold (260ms) */
 .nav-panel.drop-open,
 .lang-menu.drop-open,
 .get-menu.drop-open {
@@ -132,12 +248,10 @@
 }
 
 @keyframes choam-hairline-draw {
-  0% { transform: scaleX(0); opacity: 0.35; }
-  100% { transform: scaleX(1); opacity: 0.88; }
+  0% { transform: scaleX(0); opacity: 0.30; }
+  100% { transform: scaleX(1); opacity: 0.90; }
 }
-/* --------------------------------------------------------------------------
-   1b. SHUTTER DROPDOWN SKELETON LOADING (145ms) -> CRISP STAGGERED LOCK
-   -------------------------------------------------------------------------- */
+
 .nav-entry,
 .lang-opt,
 .get-opt {
@@ -145,16 +259,18 @@
   overflow: hidden;
   background: transparent !important;
   border-left: 0 !important;
-  border-bottom: 1px solid rgba(235, 229, 218, 0.08);
-  color: rgba(235, 229, 218, 0.72);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.065);
+  font-weight: 380;
+  font-size: 15px;
+  color: rgba(226, 232, 240, 0.68);
   transition:
     color var(--dur-shutter-fast) var(--ease-shutter),
     border-bottom-color var(--dur-shutter) var(--ease-shutter);
 }
 
-.nav-entry { padding: 11px 8px 11px 14px; }
-.lang-opt  { padding: 10px 18px 10px 16px; }
-.get-opt   { padding: 11px 12px 11px 14px; }
+.nav-entry { padding: 13px 8px 13px 16px; }
+.lang-opt  { padding: 12px 22px 12px 18px; }
+.get-opt   { padding: 12px 14px 12px 16px; }
 
 .nav-row li:last-child .nav-entry,
 .lang-menu li:last-child .lang-opt,
@@ -162,17 +278,17 @@
   border-bottom-color: transparent;
 }
 
-/* Vertical 2px brass pin: shutter-fast 130ms grow on hover / active */
+/* Razor 1px platinum pin on hover / active */
 .nav-entry::before,
 .lang-opt::before,
 .get-opt::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 7px;
-  bottom: 7px;
-  width: 2px;
-  background: var(--ember);
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: #EAEEF2;
   transform: scaleY(0);
   transform-origin: center top;
   opacity: 0;
@@ -189,8 +305,8 @@
 .get-opt:hover,
 .get-opt.is-rec {
   background: transparent !important;
-  border-bottom-color: rgba(217, 163, 98, 0.28);
-  color: var(--bone);
+  border-bottom-color: rgba(226, 232, 240, 0.22);
+  color: #F4F7FA;
 }
 
 .nav-entry:hover::before,
@@ -204,7 +320,6 @@
   opacity: 1;
 }
 
-/* Smooth staggered glide-in for dropdown rows (no skeleton bars) */
 .drop-open .nav-group-title,
 .drop-open .get-head {
   animation: choam-row-glide 0.22s var(--ease-film) both;
@@ -229,33 +344,29 @@
 }
 
 #nav-works .nav-row-tools {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(235, 229, 218, 0.12);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(226, 232, 240, 0.10);
 }
 #nav-works .nav-row-tools .nav-entry {
-  color: rgba(235, 229, 218, 0.54);
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
+  color: rgba(202, 211, 220, 0.44);
 }
 #nav-works .nav-row-tools .nav-entry:hover {
-  color: var(--bone);
+  color: #EAEEF2;
 }
 
 .nav-entry:focus-visible,
 .lang-opt:focus-visible,
 .get-opt:focus-visible {
-  outline: 1px solid var(--ember);
+  outline: 1px solid rgba(234, 238, 242, 0.72);
   outline-offset: -1px;
 }
 
 /* --------------------------------------------------------------------------
-   2. SHUTTER HEADER TOGGLES (WORKS / ABOUT / KR, 150ms)
+   2. SHUTTER HEADER TOGGLES (150ms Cool Silver Hairline)
    -------------------------------------------------------------------------- */
-.nav-toggle,
-.lang-btn {
-  position: relative;
-  transition: color var(--dur-shutter) var(--ease-shutter);
-}
-
 .nav-toggle::before,
 .lang-btn::before {
   content: '';
@@ -264,7 +375,7 @@
   right: 0;
   bottom: 9px;
   height: 1px;
-  background: rgba(235, 229, 218, 0.55);
+  background: rgba(226, 232, 240, 0.44);
   transform: scaleX(0);
   transform-origin: left center;
   transition:
@@ -280,7 +391,7 @@
 .nav-toggle[aria-expanded="true"]::before,
 .lang-open .lang-btn::before,
 .lang-btn[aria-expanded="true"]::before {
-  background: var(--ember);
+  background: #EAEEF2;
   transform: scaleX(1);
 }
 
@@ -295,11 +406,11 @@
 .nav-toggle[aria-expanded="true"]::after,
 .lang-open .lang-btn::after,
 .lang-btn[aria-expanded="true"]::after {
-  border-color: var(--ember);
+  border-color: #EAEEF2;
 }
 
 /* --------------------------------------------------------------------------
-   3. SHUTTER PRIMARY BUTTONS (160ms L->R Brass Sheen Sweep, 100ms Latch)
+   3. SHUTTER PRIMARY BUTTONS (Cool Frosted Platinum Frame — 0px Square)
    -------------------------------------------------------------------------- */
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn) {
   position: relative;
@@ -308,25 +419,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 104px;
-  height: 42px;
-  min-height: 42px;
-  padding: 0 22px;
-  border: 1px solid var(--accent-dim);
+  min-width: 118px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 1px solid rgba(234, 238, 242, 0.38);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: var(--bone);
-  font-size: 13.5px;
-  font-weight: 520;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  font-weight: 430;
+  letter-spacing: 0.12em;
   transform: none;
   transition:
     border-color var(--dur-shutter) var(--ease-shutter),
     color var(--dur-shutter) var(--ease-shutter);
 }
 :lang(ko) :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn) {
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
 }
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn)::before {
   content: none !important;
@@ -338,7 +449,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(217, 163, 98, 0.12);
+  background: rgba(234, 238, 242, 0.09);
   transform: scaleX(0);
   transform-origin: left center;
   transition:
@@ -347,8 +458,8 @@
 }
 
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn):hover {
-  border-color: var(--ember);
-  color: var(--bone);
+  border-color: rgba(240, 244, 248, 0.90);
+  color: #F4F7FA;
 }
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn):hover::after {
   transform: scaleX(1);
@@ -356,30 +467,35 @@
 
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn):active,
 :is(.plate, .prod) .prod-act[aria-expanded="true"] {
-  border-color: var(--ember);
-  color: var(--bone);
+  border-color: #F4F7FA;
+  color: #F4F7FA;
   transform: none;
 }
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn):active::after,
 :is(.plate, .prod) .prod-act[aria-expanded="true"]::after {
   transform: scaleX(1);
-  background: rgba(217, 163, 98, 0.22);
+  background: rgba(234, 238, 242, 0.16);
 }
 
 :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn):focus-visible {
-  outline: 1px solid var(--ember);
+  outline: 1px solid #EAEEF2;
   outline-offset: 4px;
 }
 
 /* --------------------------------------------------------------------------
-   4. SHUTTER UNDERLINE DRAWS (160ms L->R across all links)
+   4. SHUTTER UNDERLINE DRAWS (160ms L->R Cool Silver Hairline)
    -------------------------------------------------------------------------- */
+.plate .cap-acts {
+  margin-top: 18px;
+  gap: 28px;
+}
+
 .plate .cap-acts .plate-more {
-  font-size: 13.5px;
-  font-weight: 450;
-  letter-spacing: 0.04em;
-  color: rgba(235, 229, 218, 0.72);
-  gap: 8px;
+  font-size: 13px;
+  font-weight: 420;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.68);
+  gap: 10px;
   transition: color var(--dur-shutter) var(--ease-shutter);
 }
 
@@ -388,18 +504,18 @@
   height: 1px;
   opacity: 1;
   background:
-    linear-gradient(var(--ember), var(--ember)) left center / 0% 100% no-repeat,
-    rgba(235, 229, 218, 0.24);
+    linear-gradient(#EAEEF2, #EAEEF2) left center / 0% 100% no-repeat,
+    rgba(226, 232, 240, 0.22);
   transition: background-size 0.16s var(--ease-shutter);
 }
 
 .plate .cap-acts .plate-more::after {
-  font-size: 15px;
+  font-size: 14px;
   transition: transform 0.15s var(--ease-shutter), color 0.12s var(--ease-shutter);
 }
 
 .plate .cap-acts .plate-more:hover {
-  color: var(--bone);
+  color: #F4F7FA;
 }
 
 .plate .cap-acts .plate-more:hover::before {
@@ -408,22 +524,22 @@
 
 .plate .cap-acts .plate-more:hover::after {
   transform: translateX(3px);
-  color: var(--ember);
+  color: #F4F7FA;
 }
 
 .intro-next span {
   text-decoration: none !important;
   padding-bottom: 3px;
   background:
-    linear-gradient(var(--ember), var(--ember)) left bottom / 0% 1px no-repeat,
-    linear-gradient(rgba(235, 229, 218, 0.25), rgba(235, 229, 218, 0.25)) left bottom / 100% 1px no-repeat;
+    linear-gradient(#EAEEF2, #EAEEF2) left bottom / 0% 1px no-repeat,
+    linear-gradient(rgba(226, 232, 240, 0.24), rgba(226, 232, 240, 0.24)) left bottom / 100% 1px no-repeat;
   transition: background-size 0.16s var(--ease-shutter), color var(--dur-shutter) var(--ease-shutter);
 }
 
 .intro-next:hover span,
 .intro-next[aria-expanded="true"] span {
   background-size: 100% 1px, 100% 1px;
-  color: var(--bone);
+  color: #F4F7FA;
 }
 
 .intro-next i {
@@ -442,7 +558,7 @@
 .foot a,
 .choam-flywheel-link {
   padding-bottom: 2px;
-  background: linear-gradient(var(--ember), var(--ember)) left bottom / 0% 1px no-repeat;
+  background: linear-gradient(#EAEEF2, #EAEEF2) left bottom / 0% 1px no-repeat;
   transition:
     background-size 0.16s var(--ease-shutter),
     color var(--dur-shutter) var(--ease-shutter);
@@ -452,30 +568,30 @@
 .foot a:hover,
 .choam-flywheel-link:hover {
   background-size: 100% 1px;
-  color: var(--bone);
+  color: #F4F7FA;
 }
 
 /* --------------------------------------------------------------------------
-   5. FILM LAYER: HIGHLIGHT SWEEP, RULE DRAW, ARTWORK & CAPTION DEVELOP
+   5. FILM LAYER: HIGHLIGHT SWEEP, RULE DRAW & WORK PROSE WARMTH (낙차)
    -------------------------------------------------------------------------- */
 .cap-line .hl-em {
   text-decoration: none !important;
   padding: 0 3px 2px;
   margin: 0 -2px;
-  color: var(--bone);
+  color: var(--work-title);
   background-image:
-    linear-gradient(rgba(217, 163, 98, 0.16), rgba(217, 163, 98, 0.16)),
-    linear-gradient(var(--ember), var(--ember));
+    linear-gradient(rgba(234, 238, 242, 0.10), rgba(234, 238, 242, 0.10)),
+    linear-gradient(rgba(234, 238, 242, 0.65), rgba(234, 238, 242, 0.65));
   background-position: left bottom, left bottom;
   background-repeat: no-repeat, no-repeat;
-  background-size: 0% 100%, 0% 1.5px;
+  background-size: 0% 100%, 0% 1px;
   transition:
     background-size var(--dur-film-hl) var(--ease-film) 0.28s,
     color 0.28s var(--ease-film) 0.20s;
 }
 
 .plate.is-on .cap-line .hl-em {
-  background-size: 100% 100%, 100% 1.5px;
+  background-size: 100% 100%, 100% 1px;
 }
 
 .prod .cap-line .hl-em {
@@ -483,26 +599,33 @@
 }
 
 @keyframes choam-hl-sweep {
-  0% { background-size: 0% 100%, 0% 1.5px; }
-  100% { background-size: 100% 100%, 100% 1.5px; }
+  0% { background-size: 0% 100%, 0% 1px; }
+  100% { background-size: 100% 100%, 100% 1px; }
 }
 
 .cap-meta {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  color: rgba(235, 229, 218, 0.48);
+  font-size: 11.5px;
+  font-weight: 460;
+  letter-spacing: 0.24em;
+  color: rgba(202, 211, 220, 0.50);
 }
 :lang(ko) .cap-meta {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
-.plate .cap-meta .num {
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: rgba(235, 229, 218, 0.86);
+.plate .cap-meta .num,
+.cap-meta .ch {
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(226, 232, 240, 0.78);
+}
+.plate .cap-meta .num::after,
+.cap-meta .ch::after {
+  width: 34px;
+  height: 1px;
+  background: rgba(226, 232, 240, 0.30);
+  opacity: 1;
 }
 .plate .cap-meta .num::after {
-  width: 24px;
-  opacity: 0.72;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--dur-film-rule) var(--ease-film) 0.12s;
@@ -512,102 +635,281 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. TYPOGRAPHY & INDEX RAIL (Hover = Shutter 150ms, Active Chapter = Film 380ms)
+   6. ARCHITECTURAL TYPOGRAPHY & INDEX RAIL (Genesis Poise + 여백의 미)
    -------------------------------------------------------------------------- */
-.cap-title {
-  font-weight: 800;
-  font-size: clamp(32px, 3.1vw, 50px);
-  line-height: 1.08;
-  letter-spacing: 0.04em;
+.intro-wm {
+  font-weight: 300;
+  letter-spacing: 0.42em;
   color: var(--bone);
 }
-:lang(ko) .cap-title {
-  letter-spacing: -0.025em;
-}
-.plate .cap-ko {
-  margin-top: 6px;
-  font-size: 13.5px;
-  letter-spacing: 0.06em;
-  color: rgba(235, 229, 218, 0.48);
-}
-.cap-line {
-  font-weight: 500;
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.48;
-  letter-spacing: -0.015em;
-  color: rgba(235, 229, 218, 0.90);
-}
-.plate .caption {
-  gap: 11px;
-  bottom: calc(var(--deck-h) + 52px);
-  text-shadow: none;
-}
-.plate .cap-text {
-  width: min(404px, 100%);
-  font-size: 14.5px;
-  line-height: 1.76;
-  font-weight: 410;
-  letter-spacing: -0.012em;
-  color: rgba(235, 229, 218, 0.72);
+.intro-motto {
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  color: rgba(226, 232, 240, 0.62);
 }
 
+.cap-title {
+  font-weight: 320;
+  font-size: clamp(32px, 3.2vw, 50px);
+  line-height: 1.12;
+  letter-spacing: 0.12em;
+  color: var(--work-title);
+}
+:lang(ko) .cap-title {
+  font-weight: 380;
+  letter-spacing: -0.02em;
+}
+.cap-title a:hover {
+  color: #FFFFFF;
+}
+
+.plate .cap-ko,
+.cap-ko {
+  margin-top: 8px;
+  font-weight: 380;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: rgba(216, 223, 230, 0.48);
+}
+
+/* Warm work prose sitting inside the cool studio frame */
+.cap-line {
+  margin-top: 6px;
+  font-weight: 420;
+  font-size: clamp(16.5px, 1.25vw, 19.5px);
+  line-height: 1.56;
+  letter-spacing: -0.015em;
+  color: var(--work-line);
+}
+
+.plate .caption {
+  gap: 13px;
+  bottom: calc(var(--deck-h) + 64px);
+  text-shadow: none;
+}
+
+.plate .cap-text {
+  width: min(392px, 100%);
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.84;
+  font-weight: 370;
+  letter-spacing: -0.012em;
+  color: var(--work-prose);
+}
+
+/* Detail pages (Seonjam / Donguri Ryokan / Tools) */
+.prod .caption {
+  bottom: calc(var(--deck-h) + 56px);
+}
+.prod .slide p {
+  font-size: 15.5px;
+  line-height: 1.86;
+  font-weight: 370;
+  color: var(--work-prose);
+}
+.prod .rail-ctl {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(226, 232, 240, 0.09);
+}
+.prod .text-btn {
+  font-weight: 440;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: rgba(216, 223, 230, 0.50);
+}
+.prod .text-btn:not(:disabled):hover {
+  color: #F4F7FA;
+}
+.prod .dot i {
+  width: 14px;
+  height: 1px;
+  background: rgba(226, 232, 240, 0.20);
+}
+.prod .dot.is-current i {
+  width: 24px;
+  height: 1.5px;
+  background: #EAEEF2;
+}
+.prod .count {
+  font-weight: 420;
+  color: rgba(202, 211, 220, 0.40);
+}
+.prod .count b {
+  font-weight: 500;
+  color: var(--bone);
+}
+.prod .cap-stack,
+.prod .stack-line {
+  border-top-color: rgba(226, 232, 240, 0.08);
+  color: rgba(202, 211, 220, 0.42);
+}
+
+/* Left Index Rail: poised vertical negative space */
 .index-rail ol {
-  gap: 4px;
+  gap: 8px;
 }
 .index-rail a {
   min-height: 30px;
   padding: 2px 0;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: rgba(235, 229, 218, 0.56);
+  font-size: 11.5px;
+  font-weight: 430;
+  letter-spacing: 0.16em;
+  color: rgba(202, 211, 220, 0.44);
   text-shadow: none;
   transition: color var(--dur-shutter) var(--ease-shutter);
 }
 :lang(ko) .index-rail a {
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 .index-rail b {
-  font-weight: 500;
-  color: rgba(235, 229, 218, 0.44);
+  font-weight: 440;
+  color: rgba(202, 211, 220, 0.34);
   transition: color var(--dur-shutter) var(--ease-shutter);
 }
 .index-rail i {
   width: 14px;
   height: 1px;
-  background: rgba(235, 229, 218, 0.28);
+  background: rgba(226, 232, 240, 0.22);
   transition:
     width var(--dur-shutter) var(--ease-shutter),
     height var(--dur-shutter-fast) var(--ease-shutter),
     background-color var(--dur-shutter) var(--ease-shutter);
 }
 .index-rail a:hover {
-  color: rgba(235, 229, 218, 0.90);
+  color: rgba(234, 238, 242, 0.86);
 }
 .index-rail a:hover i {
-  width: 20px;
-  background: rgba(235, 229, 218, 0.70);
+  width: 22px;
+  background: rgba(234, 238, 242, 0.64);
 }
 .index-rail a.is-current {
-  color: var(--bone);
+  color: #F4F7FA;
   transition: color var(--dur-film-rail) var(--ease-film);
 }
 .index-rail a.is-current b {
-  color: var(--ember);
+  color: #EAEEF2;
   transition: color var(--dur-film-rail) var(--ease-film);
 }
 .index-rail a.is-current i {
-  width: 28px;
-  height: 1.5px;
-  background: var(--ember);
+  width: 32px;
+  height: 1px;
+  background: #EAEEF2;
   transition:
     width var(--dur-film-rail) var(--ease-film),
     background-color var(--dur-film-rail) var(--ease-film);
 }
 .index-rail li.rail-tools-start {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(226, 232, 240, 0.10);
+}
+
+/* --------------------------------------------------------------------------
+   6b. PHILOSOPHY PAGE: GALLERY OF SILENCE (여백의 미 Showcase)
+   -------------------------------------------------------------------------- */
+body.philo-page {
+  background: #000000 !important;
+}
+.philo {
+  max-width: calc(36em + 2 * var(--gutter));
+  padding: calc(var(--mast-h) + 92px) var(--gutter) 144px;
+}
+.philo-langs {
+  gap: 0 32px;
+  margin-bottom: 68px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.10);
+}
+.philo-lang {
+  font-weight: 420;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(202, 211, 220, 0.38);
+}
+.philo-lang[aria-pressed="true"] {
+  color: #F4F7FA;
+}
+.philo-lang[aria-pressed="true"]::after {
+  height: 1px;
+  background: #EAEEF2;
+}
+.philo-title {
+  font-weight: 330;
+  font-size: clamp(32px, 3.2vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.philo-sub {
+  margin-top: 14px;
+  font-weight: 380;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(202, 211, 220, 0.42);
+}
+.philo-sec {
+  margin-top: 104px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(226, 232, 240, 0.09);
+}
+.philo-h {
+  padding-top: 0;
+  font-weight: 360;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--work-title);
+}
+.philo-h::before {
+  top: -41px;
+  width: 32px;
+  height: 1px;
+  background: rgba(234, 238, 242, 0.56);
+}
+.philo-sec p {
+  margin-top: 1.25em;
+  font-size: 15.5px;
+  line-height: 1.94;
+  font-weight: 370;
+  color: var(--work-prose);
+}
+.philo-sec .philo-h + p {
+  margin-top: 28px;
+}
+.philo-sec p a {
+  color: var(--bone);
+  text-decoration-color: rgba(226, 232, 240, 0.34);
+}
+.philo-sec p a:hover {
+  color: #FFFFFF;
+  text-decoration-color: #FFFFFF;
+}
+.philo-sign {
+  margin-top: 104px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(226, 232, 240, 0.10);
+}
+.philo-motto {
+  font-weight: 450;
+  font-size: 11.5px;
+  letter-spacing: 0.36em;
+  color: rgba(216, 223, 230, 0.54);
+}
+.philo-by {
+  margin-top: 10px;
+  font-weight: 380;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--bone);
+}
+
+/* Preserve warm Arrakis brass ONLY when the hidden 'spice' easter egg is active */
+.motto.is-spice,
+.intro-motto.is-spice,
+body.ee-spice .motto,
+body.ee-spice .intro-motto {
+  color: #D9A362 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -659,18 +961,54 @@
     transform: scaleX(1);
   }
   .cap-line .hl-em {
-    background-size: 100% 100%, 100% 1.5px;
+    background-size: 100% 100%, 100% 1px;
   }
+}
+
+/* Seamless #050506 ground on /us so SEELE portrait tiles have zero bottom seam */
+body.us-page {
+  --void: #050506;
 }
 
 /* --------------------------------------------------------------------------
    8. MOBILE (390px+, pure black full-width dropdown, 44px touch targets)
    -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
+  :root {
+    --gutter: 18px;
+    --mast-h: 60px;
+    --deck-h: 54px;
+  }
+  .mast {
+    gap: 12px;
+    padding: 0 18px;
+  }
+  .brand {
+    gap: 9px;
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    margin-right: -0.24em;
+  }
+  .brand img {
+    width: 20px;
+    height: 20px;
+  }
+  .site-nav {
+    margin-right: 2px;
+  }
+  .nav-controls {
+    gap: 16px;
+  }
+  .nav-toggle,
+  .lang-btn {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+  }
   .nav-panel {
     border-left: 0 !important;
     border-right: 0 !important;
-    padding: 18px 20px;
+    padding: 22px 24px;
   }
   :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn) {
     height: 44px;
@@ -679,15 +1017,31 @@
   .plate .scrim {
     background: linear-gradient(
       to top,
-      rgba(5, 5, 6, 0.94) 0%,
-      rgba(5, 5, 6, 0.86) 36%,
-      rgba(5, 5, 6, 0.26) 60%,
-      rgba(5, 5, 6, 0.08) 100%
+      rgba(0, 0, 0, 0.94) 0%,
+      rgba(0, 0, 0, 0.84) 36%,
+      rgba(0, 0, 0, 0.22) 60%,
+      rgba(0, 0, 0, 0.06) 100%
     );
+  }
+  .prod .cap-meta {
+    color: rgba(234, 238, 242, 0.80);
+  }
+  .prod .cap-meta .ch {
+    color: #F4F7FA;
+  }
+  .prod .cap-meta .ch::after {
+    background: rgba(234, 238, 242, 0.48);
   }
   .plate .cap-text {
     font-size: 14px;
-    line-height: 1.72;
+    line-height: 1.78;
+  }
+  .philo {
+    padding: calc(var(--mast-h) + 56px) var(--gutter) 96px;
+  }
+  .philo-sec {
+    margin-top: 72px;
+    padding-top: 28px;
   }
   .thread a:nth-child(3) {
     margin-left: 10px;
