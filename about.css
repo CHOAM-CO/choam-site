@@ -28,36 +28,36 @@ body.us-page {
 .us-page .us-frame {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(var(--mast-h) + 36px) var(--gutter) calc(var(--deck-h) + 54px);
+  padding: calc(var(--mast-h) + 64px) var(--gutter) calc(var(--deck-h) + 64px);
   background: var(--void);
 }
 .us-page .us-wrap { max-width: 1100px; margin: 0 auto; }
 .us-page .us-eyebrow {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.5;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: var(--ember);
+  font-weight: 440;
+  letter-spacing: 0.26em;
+  color: var(--ash);
 }
 .us-page .us-eyebrow span { color: var(--dim); }
 .us-page .us-lead {
   display: flex;
   align-items: flex-end;
-  gap: 24px;
-  padding-bottom: 14px;
+  gap: 28px;
+  padding-bottom: 24px;
 }
-.us-page .us-lead .us-eyebrow { align-self: center; margin-top: 8px; }
+.us-page .us-lead .us-eyebrow { align-self: center; margin-top: 6px; }
 .us-page .us-lead h1 {
-  font-size: clamp(30px, 2.9vw, 46px);
+  font-size: clamp(30px, 2.9vw, 44px);
   line-height: 1.12;
   letter-spacing: 0.14em;
   margin: 0;
-  font-weight: 750;
+  font-weight: 340;
   text-decoration: underline;
-  text-decoration-color: var(--ember);
-  text-decoration-thickness: 0.04em;
-  text-underline-offset: 0.22em;
+  text-decoration-color: rgba(234, 238, 242, 0.42);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
 }
 .us-page .us-lead-note {
   margin: 0 0 9px auto;
