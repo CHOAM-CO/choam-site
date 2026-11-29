@@ -942,30 +942,30 @@
       title: '선잠 DOZE',
       status: 'Web Demo Live · In development',
       headline: 'Does an AI dream of a sunlit classroom?',
-      summary: 'A visual novel where, instead of picking from fixed choices, you talk with Yeji in your own words in the local-history club room on the second floor of the old school building. What you say goes into her diary, and the next day her mood and manner shift a little with what she remembers.',
+      summary: 'Instead of picking from fixed choices, you speak in your own words. Casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day.',
       description: [
-        'Instead of picking from three fixed choices, you talk with Yeji directly in your own words.\nRather than reciting scripted lines, she answers from her own personality and the conversations you have shared.',
-        'What you say today stays in her diary that night, and the next time you meet, her mood and manner shift a little with what she remembers.\nWe built AI memory and personality into the game so that, however long you talk, she stays herself to the end.',
-        'She is waiting on the second floor of the old school building, in the local-history club room.\nWith no install or sign-up, you can step right in from your browser and meet her now.'
+        'Rather than choosing a scripted reply, you say whatever comes to mind.\nShe may laugh it off, but try a clumsy lie and she will call you out on the spot.',
+        'What you say today stays in her diary tonight and quietly reshapes tomorrow.\nGrowing closer brings warmth, yet remembering too much can turn fragile all at once.',
+        'Live development footage showing expressions shifting with your words and a conversation unravelling the moment a lie is caught.\nStill a work in progress, though the web demo is open now if you want to step in and talk.'
       ],
       ko: {
         status: '웹 데모 공개 · 개발 중',
         headline: '인공지능은 햇살 든 교실의 꿈을 꾸는가',
-        summary: '구교사 2층 향토연구부 부실에서 정해진 선택지 대신 내 말로 예지와 대화를 나누며 이어가는 미연시입니다. 오늘 건넨 말은 예지의 일기장에 남고, 다음 날 마주할 때의 기분과 태도가 그 기억을 따라 조금씩 달라집니다.',
+        summary: '정해진 선택지 대신, 직접 말을 걸어 대화를 이어갑니다. 무심코 던진 농담도 어설픈 거짓말도 그날 밤 일기장에 남아, 다음 날 다른 눈빛으로 돌아옵니다.',
         description: [
-          '정해진 선택지 셋 중 하나를 고르는 대신, 내 말로 직접 예지에게 말을 건네며 이어가는 미연시입니다.\n예지는 대본에 적힌 대사를 읊지 않고, 자기 성격과 그동안 나눈 대화를 바탕으로 대답합니다.',
-          '오늘 건넨 말은 그날 밤 일기장에 남고, 다음 날 마주할 때의 기분과 태도가 그 기억을 따라 조금씩 달라집니다.\n대화가 길어져도 캐릭터가 끝까지 자기답게 남도록, AI의 기억과 성격을 게임 안에 심었습니다.',
-          '예지가 기다리고 있는 곳은 구교사 2층 향토연구부 부실입니다.\n설치나 가입 없이 지금 브라우저에서 바로 들어가 만나 볼 수 있습니다.'
+          '대본에 적힌 답을 고르는 대신, 떠오른 말을 그대로 건넵니다.\n가볍게 웃어넘길 때도 있지만, 어설픈 거짓말을 꺼내면 그 자리에서 따져 묻습니다.',
+          '오늘 나눈 말은 그날 밤 일기장에 남아서 다음 날을 바꿉니다.\n가까워질수록 다정해지지만, 때로는 너무 오래 기억하는 쪽이 더 위태로워지기도 합니다.',
+          '건넨 말에 표정이 달라지고, 거짓말이 들키는 순간 대화가 꼬이기 시작하는 실제 개발 화면입니다.\n아직 다듬고 있는 단계지만, 지금 열려 있는 웹 데모에서 바로 들어가 말을 걸어 볼 수 있습니다.'
         ]
       },
       ja: {
         status: 'Web体験版公開中 · 開発中',
         headline: '人工知能は陽だまりの教室の夢を見るか',
-        summary: '旧校舎2階の郷土研究部の部室で、決まった選択肢の代わりに自分の言葉でイェジと語り合いながら進む恋愛アドベンチャーです。今日かけた言葉は日記に残り、次の日に向き合うときの気分や態度がその記憶に沿って少しずつ変わっていきます。',
+        summary: '決まった選択肢の代わりに、自分の言葉でそのまま話しかけていきます。何気ない冗談も下手な嘘もその夜の日記に残り、次の日には少し違う眼差しになって返ってきます。',
         description: [
-          '決まった三つの選択肢から選ぶのではなく、自分の言葉でイェジに直接話しかけながら進む恋愛アドベンチャーです。\nイェジは台本どおりのセリフを並べるのではなく、自分の性格とこれまでの会話をもとに答えます。',
-          '今日かけた言葉はその夜の日記に残り、次に会うときの気分や態度がその記憶に沿って少しずつ変わっていきます。\n会話が長くなっても最後までその子らしくいられるように、AI の記憶と性格をゲームの中に組み込みました。',
-          'イェジが待っているのは、旧校舎2階の郷土研究部の部室です。\nインストールも登録もなしで、いまブラウザからそのまま入って会うことができます。'
+          '台本どおりの返事を選ぶのではなく、浮かんだ言葉をそのまま投げかけます。\n軽く笑い流すこともありますが、下手な嘘をつけばその場で問い詰められます。',
+          '今日交わした言葉はその夜の日記に残り、次の日の空気を変えていきます。\n近づくほど優しくなりますが、覚えすぎているほうが危うくなることもあります。',
+          'かけた言葉で表情が変わり、嘘がばれた瞬間に会話がこじれていく開発中の実機映像です。\nまだ整えている途中ですが、公開中のWeb体験版から今すぐ話しかけてみることができます。'
         ]
       },
       action: { label: 'Try', href: 'https://doze.choam.studio' },
@@ -973,10 +973,10 @@
       /* Homepage stage only: DAT-final key art behind the sunlit curtain, new immutable filename so the old asset and caches stay put. */
       bg: { src: 'assets/seonjam-bg-20261118.webp', pos: '80% 50%', posM: '69% 50%' },
       panels: [
-        { kind: 'art', src: 'assets/seonjam-yeji-window-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 드는 구교사 복도 창가에서 35mm 필름통을 두 손으로 쥔 예지', altJa: '선잠 DOZE のコンセプトアート: 夕陽が差す旧校舎の廊下の窓辺でフィルムケースを両手に持つイェジ', alt: '선잠 DOZE concept art: Yeji holding a 35mm film canister by a sunset wooden hallway window in the old school building', pos: '56% 32%', posM: '50% 24%' },
-        { kind: 'art', src: 'assets/seonjam-seoa-rooftop-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 내려앉은 학교 옥상 철조망에 기대어 바라보는 서아', altJa: '선잠 DOZE のコンセプトアート: 夕陽に染まる校舎の屋上フェンスに寄りかかって見つめるソア', alt: '선잠 DOZE concept art: Seoa leaning against the school rooftop chain-link fence at sunset', pos: '62% 30%', posM: '58% 22%' },
-        /* In-game capture from the 11-19 build (Mino 2026-11-19 00:08); top letterbox bar cropped. Replaces the 11-06 capture. */
-        { kind: 'raw', src: 'assets/seonjam-ingame-20261119.webp', ar: 1920 / 948, altKo: '선잠 DOZE 인게임 화면: 교실에서 돌아보는 예지, 화면 아래쪽에 대사, 오른쪽에 선택지 세 개와 원형 타이머', altJa: '선잠 DOZE のゲーム画面: 教室で振り返るイェジ。下にセリフ、右に選択肢3つと円形タイマー', alt: '선잠 DOZE in-game screen: Yeji looking back in a classroom, her line at the bottom, three choices and a countdown ring on the right', cap: 'Work-in-progress screen. Not final quality.', capKo: '개발 중인 화면입니다. 최종 퀄리티가 아닙니다.', capJa: '開発中の画面です。最終的なクオリティではありません。', pos: '50% 50%', posM: '50% 50%', lift: 0 }
+        { kind: 'art', src: 'assets/seonjam-yeji-window-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 드는 복도 창가에서 35mm 필름통을 두 손으로 쥔 모습', altJa: '선잠 DOZE のコンセプトアート: 夕陽が差す廊下の窓辺でフィルムケースを両手に持つ場面', alt: '선잠 DOZE concept art: holding a 35mm film canister by a sunset wooden hallway window', pos: '56% 32%', posM: '50% 24%' },
+        { kind: 'art', src: 'assets/seonjam-seoa-rooftop-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 내려앉은 학교 옥상 철조망에 기대어 바라보는 모습', altJa: '선잠 DOZE のコンセプトアート: 夕陽に染まる校舎の屋上フェンスに寄りかかって見つめる場面', alt: '선잠 DOZE concept art: leaning against the school rooftop chain-link fence at sunset', pos: '62% 30%', posM: '58% 22%' },
+        /* In-game UI motion flow v5 capture (Mino 2026-11-29 23:35, slide 3) */
+        { kind: 'video', src: 'assets/seonjam-ui-motion-v5-20261129.mp4', poster: 'assets/seonjam-ui-motion-v5-poster-20261129.webp', ar: 16 / 9, altKo: '선잠 DOZE 개발 중인 UI 모션 영상: 자유 입력 대화, 갑작스러운 선택지 전환, 대화 기록이 흔들리는 흐름', altJa: '선잠 DOZE の開発中UIモーション映像: 自由入力の会話、選択肢への切り替え、記録が揺らぐ流れ', alt: '선잠 DOZE work-in-progress UI motion footage: free-text dialogue, sudden choice transition, and shifting memory log', cap: 'Work-in-progress UI motion (KR). Not final quality.', capKo: '개발 중인 UI 모션 화면입니다. 최종 퀄리티가 아닙니다.', capJa: '開発中のUIモーション画面です（韓国語版）。最終的なクオリティではありません。', pos: '50% 50%', posM: '50% 50%', lift: 0 }
       ],
       info: { kind: 'art', src: 'assets/seonjam-yeji-window-20261123.webp', pos: '56% 32%', posM: '50% 24%', side: 'end' }
     },
@@ -987,36 +987,36 @@
       sub_ja: 'どんぐり旅館',  /* 동구리 = どんぐり (Mino ruling 2026-08-12) */
       status: 'Coming soon',
       headline: 'A quiet inn tale, deep in the forest',
-      summary: 'Three fox spirits borrow money from a tanuki to turn their forgotten mountain shrine into a hot-spring inn. Over 100 days you farm, cook and look after the rooms, while watching how the guests behave to find the yokai passing as human.',
+      summary: 'Deep in the forest, three fox sisters light the lanterns of a long-quiet inn. By day they fill the house with warm meals and hot baths; by night they quietly watch for the strangers who aren’t quite human.',
       description: [
-        'Donguri Ryokan is a management game that brings farming, cooking and running an inn together with yokai deduction.',
-        'At a mountain shrine where visitors no longer come, fox spirits borrow money from a tanuki to open a hot-spring inn.',
-        'We wanted to make a game where running the inn and solving the mystery move together all day, keeping your hands happily busy.',
-        'You gather ingredients from the field, serve the meals, and tend the guest rooms and hot-spring baths yourself.',
-        'All the while, you watch how the guests behave and work out before check-out which of them is a yokai passing as human.'
+        'At the end of a rainy mountain path, lights come back on in an inn long left dark.\nA story where warm hospitality and quiet suspicion share the same roof.',
+        'Unable to let their forgotten home fade away, the three sisters make a reckless promise and open the doors.\nThere is no turning back, yet together it feels like they might just pull it off.',
+        'At sunrise they sweep the courtyard and greet each arrival with a warm cup of tea.\nBehind every polite welcome, they watch closely for a step or a phrase that doesn’t quite belong.',
+        'They cook the evening meal from what they’ve grown and tend every steaming bath and guest room by hand.\nThe days are endlessly busy, yet by dusk there is a quiet warmth to the work.',
+        'Once the guests are asleep, they gather by paper lantern to piece together the odd details of the day.\nBefore the doors open at dawn, can they tell who is only pretending to be human?'
       ],
       ko: {
         status: '출시 준비 중',
         headline: '고요한 숲속 여관 이야기',
-        summary: '발길이 끊긴 산속 신사의 여우 신들이 너구리에게 빚을 내 온천 료칸을 엽니다. 100일 동안 밭을 일구고 요리와 객실을 돌보면서, 손님들의 행동을 살펴 인간으로 둔갑한 요괴를 가려내야 합니다.',
+        summary: '오래 비어 있던 숲속 여관에 다시 불을 켜고, 세 여우 자매가 손님을 맞습니다. 낮에는 따뜻한 밥상과 온천으로 하루를 채우고, 밤이 오면 손님들 사이에 섞여 든 낯선 존재를 조용히 가려냅니다.',
         description: [
-          '동구리 료칸은 밭일과 요리, 여관 살림에 요괴 추리를 더한 경영 게임입니다.',
-          '발길이 끊긴 산속 신사의 여우 신들이 너구리에게 빚을 내 온천 료칸을 엽니다.',
-          '하루 동안 여관 일과 추리가 쉼 없이 이어지는, 손이 즐겁게 바쁜 게임을 만들고 싶었습니다.',
-          '직접 밭에서 재료를 거두고 음식을 내며, 객실과 온천탕도 손수 돌봅니다.',
-          '그 와중에 손님들의 행동을 눈여겨보며, 누가 인간으로 둔갑한 요괴인지 체크아웃 전까지 밝혀내야 합니다.'
+          '비 오는 산길 끝, 오래 꺼져 있던 여관에 다시 불이 켜집니다.\n따뜻한 환대와 작은 의심이 한 지붕 아래 나란히 머무는 이야기입니다.',
+          '잊혀 가던 터를 끝내 놓지 못해, 세 자매는 무모한 약속을 걸고 여관을 엽니다.\n되돌릴 수 없는 첫걸음이었지만, 어쩐지 셋이 모이면 해낼 수 있을 것 같습니다.',
+          '해가 뜨면 마당을 쓸고, 찾아온 손님들에게 따뜻한 차를 내어주며 하루를 엽니다.\n다정한 인사 뒤로, 누구의 말과 걸음이 조금 어긋나는지 조용히 눈여겨봅니다.',
+          '직접 거둔 재료로 저녁상을 차리고, 김이 오르는 온천과 방을 손수 돌봅니다.\n손끝이 쉴 틈 없이 바쁜데도, 하루가 저물 때쯤이면 마음까지 느긋하게 데워집니다.',
+          '손님들이 잠든 밤이면 등불 아래 모여 앉아, 오늘 본 이상한 흔적들을 하나씩 맞춥니다.\n내일 아침 문이 열리기 전에, 사람인 척 머물다 가려는 손님을 알아볼 수 있을까요.'
         ]
       },
       ja: {
         status: '近日公開',
         headline: '静かな森の旅館の物語',
-        summary: '参拝客の途絶えた山の神社で、狐の神さまたちが狸に借金をして温泉旅館を開きます。100日のあいだ畑を耕し、料理と客室の世話をしながら、お客さんの振る舞いを観察して、人間に化けた妖怪を見抜かなければなりません。',
+        summary: '長く閉ざされていた森の宿に再び明かりを灯し、三人の狐の姉妹がお客さんを迎えます。昼は温かい食卓と温泉で一日を満たし、夜が来ると客に紛れ込んだ見知らぬ存在を静かに見分けていきます。',
         description: [
-          'どんぐり旅館（Donguri Ryokan）は、畑仕事と料理、宿の経営に妖怪の推理を加えた経営ゲームです。',
-          '参拝客の途絶えた山の神社で、狐の神さまたちが狸に借金をして温泉旅館を開きます。',
-          '一日のなかで経営と推理が休みなく続く、手が休まらないゲームを作りたいと思いました。',
-          'プレイヤーは自分で食材を集めて料理を作り、客室と温泉の手入れもします。',
-          'そのあいだもお客さんの振る舞いをよく観察して、誰が妖怪なのかをチェックアウトまでに突き止めなければなりません。'
+          '雨の山道の先、長く灯りの消えていた宿に再び明かりがともります。\n温かいもてなしと小さな疑いが、同じ屋根の下で並んで息づく物語です。',
+          '忘れられかけていた居場所を手放せず、三姉妹は無謀な約束を背負って宿を開きます。\nもう引き返せない一歩だけれど、三人ならきっとやり遂げられそうな気がしています。',
+          '朝が来れば庭を掃き、訪れたお客さんに温かいお茶を差し出して一日を始めます。\n穏やかな挨拶の奥で、誰の言葉や歩幅が少しずれているのかを静かに見つめています。',
+          '自分たちで育てた食材で夕餉を整え、湯気の立つ温泉と客室を丁寧に手入れします。\n休む間もなく忙しいのに、日が暮れるころには心までふっと温まる毎日です。',
+          'お客さんが寝静まった夜、行灯の下に集まって今日見かけた違和感を一つずつ照らし合わせます。\n明日の朝に戸が開く前に、人のふりをして泊まる客を見抜けるでしょうか。'
         ]
       },
       art: [0, 1, 2, 3, 4],
@@ -1141,6 +1141,18 @@
   const nameOf = (p, base = p.title) => (lang === 'ja' && p.title_ja) || base;
   const subOf = p => (lang === 'ja' && p.sub_ja) || p.title_ko;
   const labelSub = (el, p) => { if (el) { el.textContent = subOf(p); el.lang = lang === 'ja' && p.sub_ja ? 'ja' : 'ko'; } };
+  const setTitle = (el, p, T) => {
+    if (!el) return;
+    if (p.id === 'seonjam') {
+      el.innerHTML = `<span class="wm-seonjam-h"><img src="${url('assets/logo-seonjam.svg')}" alt="" draggable="false"><i class="wm-sep" aria-hidden="true"></i><span class="wm-en" lang="en">DOZE</span></span><span class="sr-only">${esc(T)}</span>`;
+      return;
+    }
+    if (p.id === 'donguri-ryokan') {
+      el.innerHTML = `<img class="wm-donguri" src="${url('assets/logo-donguri-ryokan.webp')}" alt="${esc(T)}" draggable="false">`;
+      return;
+    }
+    el.textContent = T;
+  };
   const ACT_KO = { Get: '받기', Try: '체험하기', Play: '플레이', Contact: '문의하기', 'Docs & Install': '문서 및 설치' };
   const ACT_JA = { Get: '入手', Try: '体験する', Play: 'プレイ', Contact: 'お問い合わせ', 'Docs & Install': 'ドキュメント・導入' };
   const actLabel = a => L(a, ACT_KO[a] || a, ACT_JA[a] || a);
@@ -1744,7 +1756,7 @@
     const label = () => {
       PROJECTS.forEach((p, i) => {
         const el = plates[i], T = nameOf(p, p.heading || p.title);
-        el.querySelector('.cap-title a').textContent = T;
+        setTitle(el.querySelector('.cap-title a'), p, T);
         labelSub(el.querySelector('.cap-ko'), p);
         links[i + 1].querySelector('span').textContent = nameOf(p);
         const st = el.querySelector('[data-status]'); if (st) st.textContent = tr(p, 'status');
@@ -1937,6 +1949,12 @@
     const img = `src="${url(spec.src)}" alt="" draggable="false" ${(reel || !j) ? '' : ' loading="lazy"'}`;
     if (spec.kind === 'fig') return `<figure class="media vis afig${on}" data-art="${i}" style="--ar:${spec.ar}"><img ${img}>${cap}</figure>`;
     if (spec.kind === 'raw') return `<figure class="media vis frame${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><img ${img}>${cap}</figure>`;
+    if (spec.kind === 'video') {
+      const rm = _reducedMotion.matches;
+      const attrs = rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
+      const poster = spec.poster ? ` poster="${url(spec.poster)}"` : '';
+      return `<figure class="media vis frame vis-video${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><video ${attrs}${poster} aria-label=""><source src="${url(spec.src)}" type="video/mp4"></video>${cap}</figure>`;
+    }
     return `<img class="media${on}" data-art="${i}" ${img} style="--pos:${spec.pos};--pos-m:${spec.posM}">`;
   };
   const stage = p => {
@@ -2253,7 +2271,7 @@
     /* DAT counts only the current pipeline's paragraphs (Creative 1-5, Polish 1); slide k still fills slide element k */
     const dk = datSplit(p), dOff = dk > 0 && datPipe === 'polish' ? dk : 0, ps = dk > 0 ? ps0.slice(dOff, datPipe === 'polish' ? dk + 1 : dk) : ps0;
     const st = sec.querySelector('[data-status]'); if (st) st.textContent = tr(p, 'status');
-    const tt = sec.querySelector('.cap-title'); (tt.querySelector('a') || tt).textContent = T;
+    const tt = sec.querySelector('.cap-title'); setTitle(tt.querySelector('a') || tt, p, T);
     labelSub(sec.querySelector('.cap-ko'), p);
     sec.querySelector('.cap-line').innerHTML = esc(tr(p, 'headline')).replace(/(성깔|気性|\bATTITUDE\b)/g, '<u class="hl-em">$1</u>');
     set('[data-rail]', 'aria-label', L(`${T}, ${ps.length} paragraph${ps.length > 1 ? 's' : ''}`, `${T}, 문단 ${ps.length}개`, `${T}、${ps.length}段落`));
@@ -2281,13 +2299,13 @@
     sec.querySelectorAll('[data-art]').forEach(m => {
       const spec = p.panels[m.dataset.art], alt = pick(spec, 'alt');
       if (spec.kind === 'voice') { voice.labelVisual(m, lang); return; }
-      const svg = m.querySelector('svg'), img = m.matches('img') ? m : m.querySelector('img'), cap = m.querySelector('figcaption');
+      const svg = m.querySelector('svg'), img = m.matches('img') ? m : m.querySelector('img'), vid = m.querySelector('video'), cap = m.querySelector('figcaption');
       const cv = m.querySelector('.cv'), lv = m.querySelector('.lv');
       if (spec.kind === 'feat' && svg && FEAT[spec.feat]) svg.innerHTML = FEAT[spec.feat](lang);
       if (cv) { cv.replaceChildren(...chatBlocks(spec[lang] || spec.en)); if (alt) m.setAttribute('aria-label', alt); }
       if (lv) { const activeTab = Number(lv.querySelector('.lv-tab.is-on')?.dataset.lunTab || 0); lv.innerHTML = lunHTML(spec[lang] || spec.en, spec.mode, activeTab); if (alt) m.setAttribute('aria-label', alt); }
       if (spec.items) { if (alt) m.setAttribute('aria-label', alt); m.querySelectorAll('.gi').forEach((g, k) => { const it = spec.items[k]; g.querySelector('img').alt = pick(it, 'alt'); const n = g.querySelector('.gn'); if (n) n.textContent = pick(it, 'name'); }); }
-      else if (svg) svg.setAttribute('aria-label', alt); else if (img) img.alt = alt;
+      else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
       if (cap) cap.textContent = pick(spec, 'cap');
     });
     if (p.id === 'dat' && datInline) { sec._datLabelled = datPipe; updateDat(); }
@@ -2384,6 +2402,11 @@
       const on = Number(m.dataset.art) === p.panels.indexOf(art);
       m.classList.toggle('is-on', on);
       if (on) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true');
+      const vid = m.querySelector('video');
+      if (vid) {
+        if (on && !_reducedMotion.matches) { if (vid.paused) { vid.currentTime = 0; vid.play().catch(() => {}); } }
+        else if (!on && !vid.paused) vid.pause();
+      }
     });
     if (pi !== cur || atIntro) return;
     setText('[data-current-num]', numOf(p));
