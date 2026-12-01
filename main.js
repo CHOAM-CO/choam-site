@@ -223,7 +223,7 @@
       field: 'sch',
       art: [0, 1, 2],
       panels: [
-        { kind: 'video', src: 'assets/video/scheherazade-v4.mp4', ar: 16 / 9, cap: 'Scheherazade · Seoul theme', capKo: '세헤라자드 · 서울 테마 실사용 데모', capJa: 'Scheherazade · ソウルテーマ実機デモ', alt: 'Scheherazade 60fps product film in Seoul theme', altKo: '서울 테마 세헤라자드 60fps 데모 영상', altJa: 'ソウルテーマ Scheherazade 60fps デモ映像' },
+        { kind: 'video', src: 'assets/video/scheherazade-v4.mp4?v=20261202b', ar: 16 / 9, cap: 'Scheherazade · Seoul theme', capKo: '세헤라자드 · 서울 테마 실사용 데모', capJa: 'Scheherazade · ソウルテーマ実機デモ', alt: 'Scheherazade 60fps product film in Seoul theme', altKo: '서울 테마 세헤라자드 60fps 데모 영상', altJa: 'ソウルテーマ Scheherazade 60fps デモ映像' },
         { kind: 'chat',
           cap: 'Real exchange · Remembering a passing remark from yesterday across model swaps',
           capKo: '실제 대화 · 어제 스치듯 흘린 말까지 기억하고 챙겨 주는 순간',
@@ -398,7 +398,7 @@
       field: '602',
       art: [0, 1, 2],
       panels: [
-        { kind: 'video', src: 'assets/video/602-v8.mp4', ar: 16 / 9, cap: '602 · Branching story engine', capKo: '602 · 분기 서사 엔진 데모', capJa: '602 · 分岐シナリオエンジンデモ', alt: '602 60fps product film', altKo: '602 스토리 엔진 60fps 데모 영상', altJa: '602 ストーリーエンジン 60fps デモ映像' },
+        { kind: 'video', src: 'assets/video/602-v8.mp4?v=20261202b', ar: 16 / 9, cap: '602 · Branching story engine', capKo: '602 · 분기 서사 엔진 데모', capJa: '602 · 分岐シナリオエンジンデモ', alt: '602 60fps product film', altKo: '602 스토리 엔진 60fps 데모 영상', altJa: '602 ストーリーエンジン 60fps デモ映像' },
         { kind: 'feat', feat: '602-lost', cap: 'Story outside the codebase · Play right from the line you wrote', capKo: '게임 없이 쓴 자리에서 호감도·주사위 분기까지 바로 돌려보는 작업실', capJa: 'コードの外の作業室 · 書いたその場からすぐ再生',
           alt: 'Poster diagram: Play straight from line 14 in the studio as branching choices expand to 1,024 paths.',
           altKo: '포스터 도면: 14번째 줄에서 바로 돌려보며 1,024갈래 분기를 작업실에서 확인합니다.',
@@ -475,7 +475,7 @@
       field: 'lun',
       art: [0, 1, 2],
       panels: [
-        { kind: 'video', src: 'assets/video/lunasia-v4.mp4', ar: 16 / 9, cap: 'Lunasia · Character LLM', capKo: '루니샤 · 성깔 있는 캐릭터 LLM 데모', capJa: 'Lunasia · キャラクター LLM デモ', alt: 'Lunasia 60fps product film', altKo: '루니샤 캐릭터 LLM 60fps 데모 영상', altJa: 'Lunasia キャラクター LLM デモ映像' },
+        { kind: 'video', src: 'assets/video/lunasia-v4.mp4?v=20261202b', ar: 16 / 9, cap: 'Lunasia · Character LLM', capKo: '루니샤 · 성깔 있는 캐릭터 LLM 데모', capJa: 'Lunasia · キャラクター LLM デモ', alt: 'Lunasia 60fps product film', altKo: '루니샤 캐릭터 LLM 60fps 데모 영상', altJa: 'Lunasia キャラクター LLM デモ映像' },
         {
           kind: 'lun',
           mode: 'ba',
@@ -1732,9 +1732,9 @@
     const plates = PROJECTS.map(p => document.getElementById(p.id)).filter(Boolean);
     /* Seamless in-plate 60fps video cinema for Scheherazade, 602, Lunasia (Mino 2026-12-02) */
     const PLATE_VIDEOS = {
-      scheherazade: 'assets/video/scheherazade-v4.mp4',
-      '602': 'assets/video/602-v8.mp4',
-      lunasia: 'assets/video/lunasia-v4.mp4'
+      scheherazade: 'assets/video/scheherazade-v4.mp4?v=20261202b',
+      '602': 'assets/video/602-v8.mp4?v=20261202b',
+      lunasia: 'assets/video/lunasia-v4.mp4?v=20261202b'
     };
     let activeCinema = null;
     const closeCinema = el => {
