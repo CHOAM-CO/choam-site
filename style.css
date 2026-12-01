@@ -889,7 +889,8 @@ body.v { height: auto; overflow-x: hidden; overflow-y: auto; }
   pointer-events: none;
   background: var(--night);
 }
-.vis img, .vis svg { flex: none; height: auto; width: min(100cqw, calc((100cqh - 34px) * var(--ar))); }
+.vis img, .vis svg, .vis video { flex: none; height: auto; width: min(100cqw, calc((100cqh - 34px) * var(--ar))); }
+.vis video { aspect-ratio: var(--ar, 16 / 9); background: #050506; display: block; border: 0; object-fit: contain; pointer-events: auto; }
 .vis img { aspect-ratio: var(--ar); border: 1px solid var(--line); }
 .feat { --ar: 720 / 540; }
 .feat svg { overflow: visible; font-family: var(--font); background: var(--night); }
@@ -2041,7 +2042,7 @@ body.notfound-page,
     max-height: calc(100dvh - var(--mast-h) - var(--deck-h) - 28px);
     padding-bottom: 8px;
     overflow-y: auto;
-    justify-content: safe flex-start;
+    justify-content: safe flex-end;
   }
   .prod-copy .choam-flywheel {
     margin-top: 10px;
@@ -2422,3 +2423,137 @@ display: none;
     opacity: 1;
   }
 }
+
+
+/* ---------- Seamless In-Plate 60fps Cinema (Home 'Explore' -> In-Place Video) ---------- */
+.plate .stage,
+.plate .caption {
+  transition: opacity 0.38s var(--ease-open), transform 0.38s var(--ease-open);
+}
+.plate.is-cinema .stage,
+.plate.is-cinema .caption {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+.plate-cinema {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #050506;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--mast-h) + 18px) var(--gutter) calc(var(--deck-h) + 18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease-open), visibility 0s linear 0.42s;
+}
+.plate.is-cinema .plate-cinema {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.42s var(--ease-open), visibility 0s linear 0s;
+}
+.cinema-wrap {
+  width: min(92vw, 1520px);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cinema-vid {
+  width: 100%;
+  max-height: calc(100dvh - var(--mast-h) - var(--deck-h) - 102px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050506;
+  display: block;
+}
+.cinema-prog {
+  width: 100%;
+  height: 1px;
+  background: rgba(235, 229, 218, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+.cinema-prog i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--ember);
+  will-change: width;
+}
+.cinema-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cinema-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.cinema-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  color: var(--ash);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease-ui);
+}
+.cinema-btn:hover,
+.cinema-btn:focus-visible {
+  color: var(--bone);
+}
+.cinema-replay.is-ended {
+  color: var(--ember);
+}
+.cinema-act {
+  color: var(--bone);
+  border-bottom: 1px solid rgba(217, 163, 98, 0.55);
+  padding-bottom: 3px;
+}
+.cinema-act:hover,
+.cinema-act:focus-visible {
+  color: var(--ember);
+  border-bottom-color: var(--ember);
+}
+@media (max-width: 767px) {
+  .plate-cinema {
+    padding: calc(var(--mast-h) + 26px) var(--gutter) calc(var(--deck-h) + 18px);
+  }
+  .cinema-wrap {
+    width: 100%;
+    gap: 12px;
+  }
+  .cinema-vid {
+    max-height: 52dvh;
+  }
+  .cinema-btn {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .prod .vis video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+body.has-cinema .index-rail { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }

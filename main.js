@@ -223,6 +223,7 @@
       field: 'sch',
       art: [0, 1, 2],
       panels: [
+        { kind: 'video', src: 'assets/video/scheherazade-v4.mp4', ar: 16 / 9, cap: 'Scheherazade · Seoul theme', capKo: '세헤라자드 · 서울 테마 실사용 데모', capJa: 'Scheherazade · ソウルテーマ実機デモ', alt: 'Scheherazade 60fps product film in Seoul theme', altKo: '서울 테마 세헤라자드 60fps 데모 영상', altJa: 'ソウルテーマ Scheherazade 60fps デモ映像' },
         { kind: 'chat',
           cap: 'Real exchange · Remembering a passing remark from yesterday across model swaps',
           capKo: '실제 대화 · 어제 스치듯 흘린 말까지 기억하고 챙겨 주는 순간',
@@ -397,6 +398,7 @@
       field: '602',
       art: [0, 1, 2],
       panels: [
+        { kind: 'video', src: 'assets/video/602-v8.mp4', ar: 16 / 9, cap: '602 · Branching story engine', capKo: '602 · 분기 서사 엔진 데모', capJa: '602 · 分岐シナリオエンジンデモ', alt: '602 60fps product film', altKo: '602 스토리 엔진 60fps 데모 영상', altJa: '602 ストーリーエンジン 60fps デモ映像' },
         { kind: 'feat', feat: '602-lost', cap: 'Story outside the codebase · Play right from the line you wrote', capKo: '게임 없이 쓴 자리에서 호감도·주사위 분기까지 바로 돌려보는 작업실', capJa: 'コードの外の作業室 · 書いたその場からすぐ再生',
           alt: 'Poster diagram: Play straight from line 14 in the studio as branching choices expand to 1,024 paths.',
           altKo: '포스터 도면: 14번째 줄에서 바로 돌려보며 1,024갈래 분기를 작업실에서 확인합니다.',
@@ -473,6 +475,7 @@
       field: 'lun',
       art: [0, 1, 2],
       panels: [
+        { kind: 'video', src: 'assets/video/lunasia-v4.mp4', ar: 16 / 9, cap: 'Lunasia · Character LLM', capKo: '루니샤 · 성깔 있는 캐릭터 LLM 데모', capJa: 'Lunasia · キャラクター LLM デモ', alt: 'Lunasia 60fps product film', altKo: '루니샤 캐릭터 LLM 60fps 데모 영상', altJa: 'Lunasia キャラクター LLM デモ映像' },
         {
           kind: 'lun',
           mode: 'ba',
@@ -1727,6 +1730,98 @@
       }
     });
     const plates = PROJECTS.map(p => document.getElementById(p.id)).filter(Boolean);
+    /* Seamless in-plate 60fps video cinema for Scheherazade, 602, Lunasia (Mino 2026-12-02) */
+    const PLATE_VIDEOS = {
+      scheherazade: 'assets/video/scheherazade-v4.mp4',
+      '602': 'assets/video/602-v8.mp4',
+      lunasia: 'assets/video/lunasia-v4.mp4'
+    };
+    let activeCinema = null;
+    const closeCinema = el => {
+      const target = el || activeCinema;
+      if (!target || !target.classList.contains('is-cinema')) return;
+      target.classList.remove('is-cinema');
+      const cin = target.querySelector('.plate-cinema');
+      if (cin) cin.setAttribute('aria-hidden', 'true');
+      const vid = target.querySelector('.cinema-vid');
+      if (vid) vid.pause();
+      if (target._cinemaRaf) { cancelAnimationFrame(target._cinemaRaf); target._cinemaRaf = 0; }
+      if (activeCinema === target) { activeCinema = null; body.classList.remove('has-cinema'); }
+    };
+    const openCinema = el => {
+      if (!el) return;
+      if (activeCinema && activeCinema !== el) closeCinema(activeCinema);
+      if (getOpen) setGet(getOpen, false);
+      activeCinema = el;
+      el.classList.add('is-cinema');
+      body.classList.add('has-cinema');
+      const cin = el.querySelector('.plate-cinema');
+      if (cin) cin.setAttribute('aria-hidden', 'false');
+      const vid = el.querySelector('.cinema-vid');
+      const bar = el.querySelector('.cinema-prog i');
+      const rep = el.querySelector('.cinema-replay');
+      if (rep) rep.classList.remove('is-ended');
+      if (bar) bar.style.width = '0%';
+      if (vid) {
+        vid.preload = 'auto';
+        try { vid.currentTime = 0; } catch (e) {}
+        const p = vid.play();
+        if (p && p.catch) p.catch(() => {});
+        const tick = () => {
+          if (!el.classList.contains('is-cinema')) return;
+          if (bar && vid.duration && Number.isFinite(vid.duration)) {
+            bar.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100).toFixed(2)}%`;
+          }
+          if (!vid.paused && !vid.ended) el._cinemaRaf = requestAnimationFrame(tick);
+        };
+        el._cinemaRaf = requestAnimationFrame(tick);
+      }
+    };
+    PROJECTS.forEach(p => {
+      const src = PLATE_VIDEOS[p.id];
+      if (!src) return;
+      const el = document.getElementById(p.id);
+      if (!el || el.querySelector('.plate-cinema')) return;
+      const act = p.action;
+      const actExt = act && /^https?:/.test(act.href);
+      const actHTML = act ? `<a class="cinema-btn cinema-act" href="${url(act.href)}"${actExt ? ' target="_blank" rel="noopener"' : ''}></a>` : '';
+      el.insertAdjacentHTML('beforeend', `<div class="plate-cinema" aria-hidden="true">
+        <div class="cinema-wrap">
+          <video class="cinema-vid" playsinline muted preload="metadata"><source src="${url(src)}" type="video/mp4"></video>
+          <div class="cinema-prog"><i></i></div>
+          <div class="cinema-bar">
+            <button type="button" class="cinema-btn cinema-back"></button>
+            <div class="cinema-actions">
+              <button type="button" class="cinema-btn cinema-replay"></button>
+              ${actHTML}
+              <a class="cinema-btn cinema-full" href="${pageOf(p)}"></a>
+            </div>
+          </div>
+        </div>
+      </div>`);
+      const cin = el.querySelector('.plate-cinema');
+      const vid = el.querySelector('.cinema-vid');
+      const bar = el.querySelector('.cinema-prog i');
+      const rep = el.querySelector('.cinema-replay');
+      const more = el.querySelector('.plate-more');
+      if (more) {
+        more.addEventListener('click', e => {
+          if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          openCinema(el);
+        });
+      }
+      el.querySelector('.cinema-back').addEventListener('click', () => closeCinema(el));
+      cin.addEventListener('click', e => { if (e.target === cin) closeCinema(el); });
+      rep.addEventListener('click', () => openCinema(el));
+      vid.addEventListener('ended', () => {
+        if (bar) bar.style.width = '100%';
+        if (rep) rep.classList.add('is-ended');
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeCinema) { e.preventDefault(); closeCinema(activeCinema); }
+    });
     track.querySelectorAll('.get-wrap').forEach(wireGet);
     /* Measure every plate caption offsetTop so mobile figures (.figure / .get-menu) stay strictly above copy */
     const copyPlates = plates.filter(el => el.querySelector('.caption'));
@@ -1769,6 +1864,10 @@
         if (a) { const l = actLabel(p.action.label); a.textContent = l; a.setAttribute('aria-label', actAria(T, l)); if (p.action.hrefKo || p.action.hrefJa) a.href = pick(p.action, 'href'); }
         const gh = el.querySelector('[data-get-head]'); if (gh) gh.textContent = L('Choose your OS', '설치 파일 선택', 'OSを選択');
         const art = el.querySelector('img.art'); if (art) art.alt = altOf(p.panels[p.art[0]]);
+        const cb = el.querySelector('.cinema-back'); if (cb) cb.textContent = L('← Back', '← 돌아가기', '← 戻る');
+        const cr = el.querySelector('.cinema-replay'); if (cr) cr.textContent = L('Replay', '다시 보기', 'もう一度');
+        const cf = el.querySelector('.cinema-full'); if (cf) cf.textContent = L('Details', '상세 페이지', '詳細ページ');
+        const ca = el.querySelector('.cinema-act'); if (ca && p.action) { ca.textContent = actLabel(p.action.label); if (p.action.hrefKo || p.action.hrefJa) ca.href = pick(p.action, 'href'); }
       });
       rail.setAttribute('aria-label', L('Project index', '프로젝트 목록', 'プロジェクト一覧'));
       thread.setAttribute('aria-label', L('Project index', '프로젝트 목록', 'プロジェクト一覧'));
@@ -1816,6 +1915,9 @@
       if (!e.isIntersecting) return;
       setCurrent(e.target === intro ? 'top' : e.target.id, true);
       if (getOpen && !e.target.contains(getOpen)) setGet(getOpen, false);
+      if (activeCinema && activeCinema !== e.target) closeCinema(activeCinema);
+      const pv = e.target.querySelector && e.target.querySelector('.cinema-vid');
+      if (pv && pv.preload !== 'auto') pv.preload = 'auto';
     }), { rootMargin: '-45% 0px -45% 0px' });
     [intro, ...plates].forEach(el => el && io.observe(el));
 
