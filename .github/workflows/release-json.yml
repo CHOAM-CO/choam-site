@@ -2,7 +2,7 @@ name: release-json
 
 # Keeps release.json (Scheherazade) and 602-release.json (602 Studio & Story Engine) synced to the latest releases.
 # Runs every 6 hours and on demand via workflow_dispatch; commits only when a manifest changed.
-# Pushing to main automatically triggers the GitHub Pages deployment workflow without duplicate API build calls.
+# Triggers deploy-pages.yml when a commit is pushed so CHOAM Cloudflare Pages updates automatically.
 on:
   schedule:
     - cron: '0 */6 * * *'
@@ -21,6 +21,8 @@ env:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,11 +37,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node .github/602-release-json.mjs
       - name: Commit updated release manifests
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "release.json and 602-release.json unchanged"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -61,3 +65,10 @@ jobs:
           git commit -m "${COMMIT_MSG}"
           git pull --rebase --quiet origin main
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+    secrets: inherit

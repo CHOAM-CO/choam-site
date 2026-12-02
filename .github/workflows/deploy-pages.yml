@@ -1,0 +1,46 @@
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-choam-site
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage static site bundle
+        run: |
+          mkdir -p "${RUNNER_TEMP}/choam-site-dist"
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.nojekyll' \
+            --exclude='CNAME' \
+            ./ "${RUNNER_TEMP}/choam-site-dist/"
+      - name: Deploy to CHOAM Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx --yes wrangler@4 pages deploy "${RUNNER_TEMP}/choam-site-dist" \
+            --project-name=choam-site \
+            --branch=main \
+            --commit-hash="${GITHUB_SHA}" \
+            --commit-dirty=true
