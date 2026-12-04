@@ -63,7 +63,7 @@
         dead: '조건이 꼬여 못 들어가는 선택지 · 게임을 켜기 전에 미리 표시',
         ref: '1장 · 비 오는 하굣길 (14~16줄)  ·  AI가 고쳐 본 대사',
         stAsk: '고르기 전', stOk: '원고에 넣음', stNo: '원래대로',
-        d1: '– 기존: “우산 없으면 내 거 같이 쓰고 갈래?”',
+        d1: '- 기존: “우산 없으면 내 거 같이 쓰고 갈래?”',
         d2: '+ 새 대사: “비 오는데 그냥 가려고? 우산 하나니까 이리 와.” (뒤쪽 3장까지 이어짐 ✓)',
         prompt: '마음에 드는 대사를 눌러 원고에 바로 넣어 보세요',
         okLabel: '이걸로 바꾸기', noLabel: '원래대로',
@@ -75,7 +75,7 @@
         dead: '条件が絡んで入れない選択肢 · 実行前に自動で表示',
         ref: '第1章 · 雨の下校道 (14〜16行)  ·  AI エージェントのセリフ修正案',
         stAsk: '確認待ち', stOk: '反映済み', stNo: '差戻し済み',
-        d1: '– 変更前: 「傘がないなら一緒に入ってく？」',
+        d1: '- 変更前: 「傘がないなら一緒に入ってく？」',
         d2: '+ 提案: 「この雨の中を行く気？傘は一本しかないからこっち来て」(第3章まで接続異常なし ✓)',
         prompt: '気に入った修正案をクリックして反映:',
         okLabel: '承認', noLabel: '差戻し',
@@ -85,9 +85,9 @@
         kicker: '02 · CO-WRITE WITH AI & CATCH DEAD ENDS EARLY',
         h1: 'Polish tough lines with AI;', h2: 'catch broken choices before launch',
         dead: 'Unreachable choice flagged automatically before launch',
-        ref: 'Ch.1 · Rainy Walk Home (Ln 14–16)  ·  AI agent line suggestion',
+        ref: 'Ch.1 · Rainy Walk Home (Ln 14-16)  ·  AI agent line suggestion',
         stAsk: 'Pending', stOk: 'Applied', stNo: 'Rejected',
-        d1: '– Old: “Share my umbrella if you forgot yours?”',
+        d1: '- Old: “Share my umbrella if you forgot yours?”',
         d2: '+ New: “Walking out in this rain? I only have one umbrella, get over here.” (Ch.3 links intact ✓)',
         prompt: 'Click Approve or Reject on the suggested line:',
         okLabel: 'Approve', noLabel: 'Reject',
@@ -166,7 +166,7 @@
       title_ko: '',
       status: 'v1.2.5 · Free Desktop Agent & Companion',
       headline: 'An agent that takes a thousand and one nights in stride',
-      summary: 'She doesn’t forget what you said yesterday, helps with your work, and makes hanging out fun. Swap brains anytime while your memory stays as plain files on your PC—a free desktop app right between an agent and a companion.',
+      summary: 'She doesn’t forget what you said yesterday, helps with your work, and makes hanging out fun. Swap brains anytime while your memory stays as plain files on your PC, a free desktop app right between an agent and a companion.',
       description: [
         [
           { display: 'You warm up to someone not because they work hard, but when they don’t forget what you said.' },
@@ -178,7 +178,7 @@
         ],
         [
           { display: 'When she’s helpful and fun to hang out with, even a small slip-up makes you smile.' },
-          'Living on your desktop, she pokes you about yesterday’s promise and checks your schedule and the weather before you head out—somewhere between an agent and a companion, free forever with no account.'
+          'Living on your desktop, she pokes you about yesterday’s promise and checks your schedule and the weather before you head out, somewhere between an agent and a companion, free forever with no account.'
         ]
       ],
       ko: {
@@ -272,7 +272,7 @@
           altKo: '대화 그림: 18:15 밖에서 텔레그램으로 모드팩 업데이트와 서버 실행을 부탁하자 세라가 어제 튕기던 그림자 셰이더까지 미리 끄고 서버를 켜 두어, 19:42 집에 도착해 바로 접속합니다.',
           altJa: 'チャットの図: 18:15 に外から Telegram で Modパック更新とサーバー起動を頼むと、セラが昨日落ちた影シェーダーまでオフにしてサーバーを立てておき、19:42 に帰宅してすぐ参加できます。',
           en: [
-            { t: 'poster', h1: 'More than sweet talk—', h2: 'she actually takes work off your hands.', num: '02 · GENUINELY HELPFUL HANDS' },
+            { t: 'poster', h1: 'More than sweet talk,', h2: 'she actually takes work off your hands.', num: '02 · GENUINELY HELPFUL HANDS' },
             { t: 'bub', side: 'in', time: '18:15 · Telegram', p: [{ s: 'Game night with the crew tonight. Update the modpack and bring the server up before I get home' }] },
             { t: 'sys', k: 'telegram → agent-desktop · direct home PC & browser control', l: [
               { s: 'Modpack v2.4 updated · disabled shadow shader that crashed yesterday', add: 1 },
@@ -307,12 +307,12 @@
           altJa: 'チャットの図: 18:52 にデスクトップのセラが昨日「7時前に帰る」と言った約束を覚えて先に声をかけ、頼まれた要約ファイルを渡しながらタイトルの小さな誤字を愛嬌で許してと笑い、雨予報の傘まで気遣います。',
           en: [
             { t: 'poster', h1: 'When time together is genuinely fun,', h2: 'even a small slip-up makes you smile.', num: '03 · BETWEEN AGENT & COMPANION' },
-            { t: 'bub', side: 'out', time: '18:52 · Desktop Companion', p: [{ s: 'Didn’t you swear yesterday you’d clock out before 7? Your code window’s been open ' }, { s: '4 hours straight', em: 1 }, { s: '—pulling overtime again?' }] },
+            { t: 'bub', side: 'out', time: '18:52 · Desktop Companion', p: [{ s: 'Didn’t you swear yesterday you’d clock out before 7? Your code window’s been open ' }, { s: '4 hours straight', em: 1 }, { s: ', pulling overtime again?' }] },
             { t: 'sys', k: 'companion · screen state · yesterday’s promise · schedule & weather', l: [
               { s: 'memory/daily.md · "Leaving before 7 PM tomorrow for sure" (Yesterday 23:14)', add: 1 },
               { s: '19:30 dinner plan · rain forecast outside right now', add: 1 } ] },
             { t: 'bub', side: 'in', time: '18:53', p: [{ s: 'Haha caught me, 10 more minutes and I’m out. Did that summary file finish?' }] },
-            { t: 'bub', side: 'out', time: '18:53', p: [{ s: 'Left it right on your desktop! Oh, I made one tiny typo in the title—let it slide, okay? Also ' }, { s: 'it’s raining out, grab an umbrella!', em: 1 }] }
+            { t: 'bub', side: 'out', time: '18:53', p: [{ s: 'Left it right on your desktop! Oh, I made one tiny typo in the title, let it slide, okay? Also ' }, { s: 'it’s raining out, grab an umbrella!', em: 1 }] }
           ],
           ko: [
             { t: 'poster', h1: '같이 노는 시간이 즐거워서', h2: '가끔 삐끗해도 웃어넘기는 단짝', num: '03 · 에이전트와 컴패니언, 그 사이' },
@@ -431,7 +431,7 @@
         ],
         [
           { display: 'No SOTA. It just talks brilliantly.' },
-          'We don’t care about benchmark leaderboards—we built this model entirely so a character never loses her own way of speaking. Starting with Yeji in 선잠 DOZE, the characters in CHOAM’s games speak through Lunasia.'
+          'We don’t care about benchmark leaderboards; we built this model entirely so a character never loses her own way of speaking. Starting with Yeji in 선잠 DOZE, the characters in CHOAM’s games speak through Lunasia.'
         ]
       ],
       ko: {
@@ -847,7 +847,7 @@
                 k: '03 · Runs right inside the game',
                 m: '',
                 h: 'Lightweight under-10B model running on your PC',
-                p: 'Runs directly inside the game on your computer without calling external servers—no waiting on network replies, and no outside filters blocking lines.'
+                p: 'Runs directly inside the game on your computer without calling external servers: no waiting on network replies, and no outside filters blocking lines.'
               }
             ]
           },
@@ -879,66 +879,31 @@
       info: { kind: 'lun' }
     },
     {
-      id: 'dat',
-      title: 'DAT',          /* nav, menu and deck keep the project name */
-      heading: 'DAT',        /* keep heading aligned with nav/rail/deck; Our Style shown in subtitle/headline */
-      title_ko: 'Our Style',
-      status: 'Style Model',
-      headline: 'Our house style, built into a model',
-      summary: 'We fine-tune open-source image models on CHOAM’s own illustration style to paint our characters and backgrounds. Muddy generated tones come out, and a clear watercolor wash and lively brushwork go in.',
-      description: [
-        'We fine-tune open-source image models on CHOAM’s own illustration style for character and background art.',
-        'The muddy cast common to generated images comes out, replaced by a clear watercolor wash and crisp brushwork around the eyes.',
-        'Whether it’s a wide classroom or a close portrait, the finish stays the same. Brush marks remain visible instead of blurring into airbrush.',
-        'Light receives a thin, transparent wash; hems and petals carry heavier strokes.',
-        'A sunlit classroom and a ship’s deck out at sea come from the very same model.',
-        'Strips away generative noise and muddy shading, keeping the composition while refinishing every surface in our watercolor wash.'
-      ],
+      id: 'art',
+      title: 'Art',
+      heading: 'Art',
+      title_ko: '',
+      sub_ja: '',
+      status: 'Gallery',
+      headline: 'Concept Arts',
+      summary: '',
+      description: [],
       ko: {
-        status: '자체 스타일 모델',
-        headline: '우리 화풍을 직접 학습한 일러스트 모델',
-        summary: '오픈소스 이미지 모델을 초암의 그림체에 맞춰 직접 다듬어 캐릭터와 배경을 그립니다. 생성 이미지 특유의 탁한 색을 걷어내고, 맑은 수채 번짐과 눈가의 붓 결을 살려 우리 화풍으로 그립니다.',
-        description: [
-          '오픈소스 이미지 모델을 초암 그림체에 맞춰 직접 학습시켜 캐릭터와 배경 원화를 만듭니다.',
-          '생성 이미지에 흔히 끼는 탁한 색감을 걷어내고, 맑은 수채 물감 번짐과 눈가의 붓 결을 올립니다.',
-          '교실 전체를 잡은 풍경이든 가까이 당긴 얼굴이든 같은 손맛으로 마감됩니다. 에어브러시처럼 매끈하게 뭉개지지 않고 붓 자국이 살아 남습니다.',
-          '빛이 닿는 자리에는 투명하고 옅은 수채를, 옷자락과 꽃잎 끝에는 묵직한 붓질을 얹습니다.',
-          '노을 지는 교실도, 바다 위를 가르는 배의 갑판도 모두 한 모델에서 같은 공기로 그려집니다.',
-          '자글거리는 생성 노이즈와 어색한 색감을 걷어내고, 밑그림 구도는 살린 채 초암의 수채화 느낌으로 다시 칠합니다.'
-        ]
+        status: '갤러리',
+        headline: 'Concept Arts',
+        summary: '',
+        description: []
       },
       ja: {
-        status: '自社スタイルモデル',
-        headline: '自分たちの画風を焼き込んだイラストモデル',
-        summary: 'オープンソースの画像生成モデルを CHOAM 独自の絵柄に合わせてファインチューニングし、キャラクターと背景を描いています。生成画像にありがちな濁った色を抜き、澄んだ水彩のにじみと筆のタッチを重ねます。',
-        description: [
-          'オープンソースの画像生成モデルを CHOAM 独自の絵柄に合わせてファインチューニングし、キャラクターと背景の原画を作っています。',
-          '生成画像にありがちな濁った色合いを取り除き、澄んだ水彩の質感と目元の繊細な筆づかいをのせます。',
-          '教室の全景でも顔のアップでも、同じ手触りで仕上がります。筆の跡はエアブラシのようにつぶれず、そのまま残ります。',
-          '光が差す場所には透明な水彩を、服のすそや花びらには重みのある筆づかいを置きます。',
-          '夕暮れの教室も、海を行く船の甲板も、同じモデルから同じ空気感で生まれます。',
-          '生成特有のざらついたノイズや濁りを整え、構図はそのままに CHOAM の水彩タッチで仕上げ直します。'
-        ]
+        status: 'ギャラリー',
+        headline: 'Concept Arts',
+        summary: '',
+        description: []
       },
-      art: [0, 1, 2, 3, 4, 5],
+      art: [0],
       panels: [
-        { kind: 'art', src: 'assets/dat-02.webp', altKo: '선잠 DOZE 일러스트: 교실 책상 사이를 걸어오는 서아', altJa: '선잠 DOZE のイラスト: 教室の机のあいだを歩いてくるソア', alt: '선잠 DOZE illustration: Seoa walking between classroom desks', pos: '50% 40%', posM: '18% 35%' },
-        { kind: 'art', src: 'assets/dat-01.webp', altKo: '선잠 DOZE 일러스트: 수족관 창가 앞 노을빛 교실에 선 예지', altJa: '선잠 DOZE のイラスト: 水族館の窓を背に、夕焼けの教室に立つイェジ', alt: '선잠 DOZE illustration: Yeji standing in the sunset classroom before the aquarium window', pos: '50% 50%', posM: '53% 32%' },
-        { kind: 'art', src: 'assets/dat-03.webp', altKo: '서아 수채화 피니시 일러스트: 맑은 수채 질감과 눈매가 돋보이는 단독 포트레이트', altJa: 'ソアの水彩仕上げイラスト: 澄んだ水彩の質感と目元が際立つポートレート', alt: 'Seoa watercolor finish illustration: portrait with clear watercolor textures and distinct eyes', pos: '50% 50%', posM: '43% 30%' },
-        { kind: 'art', src: 'assets/dat-04.webp', altKo: '예지 수채화 포즈 일러스트: 꽃과 드레스의 섬세한 붓결이 담긴 수채화', altJa: 'イェジの水彩ポーズイラスト: 花とドレスの繊細な筆づかいが残る水彩画', alt: 'Yeji watercolor pose illustration: watercolor with delicate flowers and dress brushwork', pos: '50% 50%', posM: '65% 35%' },
-        { kind: 'art', src: 'assets/dat-05.webp', altKo: '마리나 오디세이 일러스트: 아르고호 갑판의 시험관들과 수평선 너머 바다 풍경', altJa: 'Marina Odyssey のイラスト: アルゴ号の甲板に並ぶ試験管と、水平線の向こうの海', alt: 'Marina Odyssey illustration: Chemistry beakers on the Argo deck overlooking the horizon', pos: '50% 50%', posM: '42% 35%' },
-        { kind: 'compare' }
-      ],
-      /* Existing recorded, aligned source/output pairs; no reprocessing or new image. */
-      comparisons: [
-        { id: 'shrine', label: 'Two-shot', labelKo: '투샷', labelJa: 'ツーショット', beforeLabel: 'GPT Image', beforeLabelKo: 'GPT Image 원본', beforeLabelJa: 'GPT Image 原画', before: 'assets/dat-case-original.webp', after: 'assets/dat-case-dat.webp', width: 1536, height: 1020, pos: '50% 40%', posM: '50% 40%',
-          note: 'DAT 0.15 · Brush texture changes, with some costume and accessory details redrawn.', noteKo: 'DAT 0.15 · 붓 결이 달라지고 의상과 장신구 일부도 바뀐 장면입니다.', noteJa: 'DAT 0.15 · 筆のタッチが変わり、衣装と装身具の一部も描き直された場面' },
-        { id: 'closeup', label: 'Close-up', labelKo: '클로즈업', labelJa: 'クローズアップ', before: 'assets/dat_classroom_before.png', after: 'assets/dat_classroom_after.png', width: 1672, height: 936, pos: '50% 30%', posM: '50% 30%', detailPoint: [.25, .78],
-          note: 'DAT 0.15 · Original 1672×941, shared view 1672×936: 2 px above and 3 px below trimmed, no stretching. Ornament shapes also change.', noteKo: 'DAT 0.15 · 원본 1672×941 → 비교 1672×936. 위 2px와 아래 3px만 제외하고 같은 배율로 보여주며 장신구 모양도 달라집니다.', noteJa: 'DAT 0.15 · 原画 1672×941 → 比較 1672×936。上 2px と下 3px だけを除き、同じ倍率で表示。装身具の形も変わった場面' },
-        { id: 'idea', label: 'Side view', labelKo: '측면', labelJa: '横顔', beforeLabel: 'GPT Image', beforeLabelKo: 'GPT Image 원본', beforeLabelJa: 'GPT Image 原画', before: 'assets/dat_v11_idea_before.png', after: 'assets/dat_v11_idea_after.png', width: 928, height: 1136, pos: '50% 22%', posM: '50% 22%', detailPoint: [.7, .74],
-          note: 'DAT 0.15 · The left, black-haired IDEA, cropped to the identical 928×1136 region. Hair ornaments, jewelry and textile details also change.', noteKo: 'DAT 0.15 · 왼쪽 흑발 IDEA를 같은 위치의 928×1136 영역으로 잘라 비교합니다. 머리 장식과 장신구, 옷의 세부 모양도 달라집니다.', noteJa: 'DAT 0.15 · 左の黒髪の IDEA を、同じ位置の 928×1136 の範囲で切り出して比較。髪飾りや装身具、服の細部の形も変わる' }
-      ],
-      info: { kind: 'art', src: 'assets/dat-03.webp', pos: '50% 50%', posM: '43% 30%', side: 'end' }
+        { kind: 'art', src: 'assets/astra-hero.webp', altKo: '마리나 오디세이 컨셉아트: 어둠 속 금빛 역광 인물화', altJa: 'Marina Odyssey コンセプトアート: 暗がりに金色の逆光が差すキービジュアル', alt: 'Marina Odyssey concept art: dark gold rimlight portrait', pos: '50% 35%', posM: '84% 30%' }
+      ]
     },
     {
       id: 'seonjam',
@@ -1036,7 +1001,7 @@
 
   /* Reorder PROJECTS: Games (seonjam, donguri-ryokan) first, Tools below (Mino 2026-11-26) */
   {
-    const ORDER = ['seonjam', 'donguri-ryokan', 'scheherazade', '602', 'lunasia', 'dat'];
+    const ORDER = ['seonjam', 'donguri-ryokan', 'scheherazade', '602', 'lunasia', 'art'];
     PROJECTS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   }
 
@@ -1062,7 +1027,7 @@
       label: { en: 'Built with', ko: '쓰인 기술', ja: '使った技術' },
       links: [
         { href: 'pages/602', en: '602', ko: '602', ja: '602' },
-        { href: 'pages/dat', en: 'DAT', ko: 'DAT', ja: 'DAT' },
+        { href: 'pages/art', en: 'Art', ko: 'Art', ja: 'Art' },
         { href: 'pages/scheherazade', en: 'Scheherazade', ko: '세헤라자드', ja: 'Scheherazade' }
       ]
     },
@@ -1071,7 +1036,7 @@
       links: [
         { href: 'pages/lunasia', en: 'Lunasia', ko: '루나시아', ja: 'Lunasia' },
         { href: 'pages/602', en: '602', ko: '602', ja: '602' },
-        { href: 'pages/dat', en: 'DAT', ko: 'DAT', ja: 'DAT' }
+        { href: 'pages/art', en: 'Art', ko: 'Art', ja: 'Art' }
       ]
     },
     scheherazade: {
@@ -1092,13 +1057,6 @@
       links: [
         { href: 'pages/seonjam', en: '선잠 DOZE', ko: '선잠 DOZE', ja: '선잠 DOZE' }
       ]
-    },
-    dat: {
-      label: { en: 'Used in', ko: '쓰인 작품', ja: '使われた作品' },
-      links: [
-        { href: 'pages/donguri-ryokan', en: 'Donguri Ryokan', ko: '동구리 료칸', ja: 'どんぐり旅館' },
-        { href: 'pages/seonjam', en: '선잠 DOZE', ko: '선잠 DOZE', ja: '선잠 DOZE' }
-      ]
     }
   };
 
@@ -1111,12 +1069,10 @@
   const numOf = p => pad(PROJECTS.indexOf(p) + 1);
   const pageOf = p => url(`pages/${p.id}`);
 
-  const hash0 = location.hash; /* DAT: /pages/dat#polish (and legacy #6) opens Polish Pipeline */
-  const isDatPolishHash = h => /^#(?:dat\/)?(?:polish|6)$/i.test(decodeURIComponent(h || ''));
-  /* ---------- clean URL: normalize /index(.html) -> / and strip .html extension while preserving /pages/dat#polish ---------- */
+  /* ---------- clean URL: normalize /index(.html) -> / and strip .html extension ---------- */
   const cleanPathname = (p = location.pathname) => (p.replace(/\/index(?:\.html)?$/i, '/').replace(/\.html$/i, '') || '/');
   try {
-    const keepHash = !only ? location.hash : (only === 'dat' && isDatPolishHash(location.hash) ? '#polish' : '');
+    const keepHash = !only ? location.hash : (only === 'art' && location.hash === '#wall' ? '#wall' : '');
     const cleanPath = cleanPathname(location.pathname);
     if (cleanPath !== location.pathname) {
       history.replaceState(history.state, '', cleanPath + location.search + keepHash);
@@ -1199,7 +1155,7 @@
     '/pages/scheherazade': 'Scheherazade | CHOAM',
     '/pages/602': '602 | CHOAM',
     '/pages/lunasia': 'Lunasia | CHOAM',
-    '/pages/dat': 'DAT | CHOAM',
+    '/pages/art': 'Art | CHOAM',
     '/pages/seonjam': '선잠 DOZE | CHOAM',
     '/pages/donguri-ryokan': 'Donguri Ryokan | CHOAM',
     '/people/mino': 'MINO | CHOAM',
@@ -1218,7 +1174,7 @@
     '/pages/scheherazade': '세헤라자드 | CHOAM',
     '/pages/602': '602 | CHOAM',
     '/pages/lunasia': '루나시아 | CHOAM',
-    '/pages/dat': 'DAT | CHOAM',
+    '/pages/art': '아트 | CHOAM',
     '/pages/seonjam': '선잠 DOZE | CHOAM',
     '/pages/donguri-ryokan': '동구리 료칸 | CHOAM',
     '/people/mino': 'MINO | CHOAM',
@@ -1237,7 +1193,7 @@
     '/pages/scheherazade': 'Scheherazade | CHOAM',
     '/pages/602': '602 | CHOAM',
     '/pages/lunasia': 'Lunasia | CHOAM',
-    '/pages/dat': 'DAT | CHOAM',
+    '/pages/art': 'Art | CHOAM',
     '/pages/seonjam': '선잠 DOZE | CHOAM',
     '/pages/donguri-ryokan': 'どんぐり旅館 | CHOAM',
     '/people/mino': 'MINO | CHOAM',
@@ -1320,7 +1276,7 @@
   });
 
   /* ---------- shared Works / About disclosure (every page) ----------
-     Menu membership is deliberately separate from PROJECTS: DAT keeps its primary Works link and landing anchor.
+     Menu membership is deliberately separate from PROJECTS: Art keeps its primary Works link and landing anchor.
      Each trigger opens only its own group on desktop and mobile. No focus trap or scroll lock. */
   if (mast) mast.querySelectorAll('[data-menu-toggle], [data-menu]').forEach(el => el.remove());
   const siteNav = document.createElement('nav');
@@ -1338,7 +1294,7 @@
       <section id="nav-works" aria-labelledby="nav-works-title" hidden>
         <h2 class="nav-group-title" id="nav-works-title">Works</h2>
         <ul class="nav-row nav-row-primary">${workEntry('seonjam')}${workEntry('donguri-ryokan')}</ul>
-        <ul class="nav-row nav-row-tools">${workEntry('scheherazade')}${workEntry('602')}${workEntry('lunasia')}${workEntry('dat')}</ul>
+        <ul class="nav-row nav-row-tools">${workEntry('scheherazade')}${workEntry('602')}${workEntry('lunasia')}${workEntry('art')}</ul>
       </section>
       <section id="nav-about" aria-labelledby="nav-about-title" hidden>
         <h2 class="nav-group-title" id="nav-about-title">About</h2>
@@ -1416,7 +1372,7 @@
       const p = PROJECTS.find(p => p.id === el.dataset.navName);
       el.textContent = p.id === 'seonjam'
         ? '선잠 DOZE'
-        : p.id === 'dat'
+        : p.id === 'art'
           ? p.title
           : L(p.title, p.title_ko || p.title, p.sub_ja || p.title);
     });
@@ -1666,8 +1622,189 @@
   document.addEventListener('click', e => { if (getOpen && !getOpen.contains(e.target)) setGet(getOpen, false); });
   applyLang(lang, false);
 
-  if (!track) return;
+  /* ---------- Concept Art Gallery (/pages/art): a cover plate, then an image-only masonry wall.
+     Wall rule (Mino 2026-12-04): no bar, no count, no captions, no frames. Only the pictures. Data lives in
+     assets/gallery/gallery-data.js (window.CHOAM_GALLERY); alt text is for assistive tech and is never drawn. ---------- */
+  const galleryWall = only === 'art' ? document.querySelector('[data-gallery-wall]') : null;
+  if (galleryWall) {
+    const DATA = window.CHOAM_GALLERY || {};
+    const ITEMS = Array.isArray(DATA.items) ? DATA.items : [];
+    const COVER = DATA.cover || (ITEMS[0] ? { src: ITEMS[0].src, alt: ITEMS[0].alt } : null);
+    const artProj = PROJECTS.find(p => p.id === 'art');
+    let wallOn = null, builtCols = 0, lbIdx = -1, lbOpener = null;
 
+    galleryWall.innerHTML = `<article class="plate gw-cover is-on" data-gw-cover>
+      <div class="stage"><img class="art" src="${COVER ? url(COVER.src) : ''}" alt="" style="--pos:${COVER && COVER.pos ? COVER.pos : '50% 42%'};--pos-m:${COVER && (COVER.posM || COVER.pos) ? (COVER.posM || COVER.pos) : '50% 42%'}" decoding="async"><div class="scrim" aria-hidden="true"></div></div>
+      <div class="caption"><h2 class="cap-title" data-gw-cover-title></h2><div class="cap-acts"><button class="plate-more art-view-btn" type="button" data-gw-view></button></div></div>
+    </article>
+    <div class="gw-masonry" data-gw-masonry hidden></div>`;
+    const cover = galleryWall.querySelector('[data-gw-cover]');
+    const coverImg = cover.querySelector('img.art');
+    const coverTitle = cover.querySelector('[data-gw-cover-title]');
+    const viewBtn = cover.querySelector('[data-gw-view]');
+    const mas = galleryWall.querySelector('[data-gw-masonry]');
+
+    const lb = document.createElement('div');
+    lb.className = 'gw-lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.hidden = true;
+    lb.innerHTML = `<button class="gw-lb-close" type="button" data-gw-close>&times;</button>
+      <button class="gw-lb-nav gw-lb-prev" type="button" data-gw-step="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>
+      <div class="gw-lb-stage" data-gw-stage><img class="gw-lb-img" src="" alt="" draggable="false"></div>
+      <button class="gw-lb-nav gw-lb-next" type="button" data-gw-step="1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>`;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector('.gw-lb-img');
+    const lbCloseBtn = lb.querySelector('[data-gw-close]');
+    const lbPrevBtn = lb.querySelector('[data-gw-step="-1"]');
+    const lbNextBtn = lb.querySelector('[data-gw-step="1"]');
+
+    /* Four columns from 1280px, three from 860px, two below. Each tile goes to the shortest column, by known aspect ratio. */
+    const colCount = () => (innerWidth >= 1280 ? 4 : innerWidth >= 860 ? 3 : 2);
+    const tileHTML = (it, i) => `<button class="gw-tile" type="button" data-gw-idx="${i}"><img src="${url(it.src)}" width="${it.w}" height="${it.h}" style="aspect-ratio: ${it.w} / ${it.h}" alt="${esc(pick(it, 'alt') || '')}" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+    const buildWall = () => {
+      const n = colCount();
+      const gap = parseFloat(getComputedStyle(mas).columnGap) || 10;
+      const cw = Math.max(1, (mas.clientWidth - parseFloat(getComputedStyle(mas).paddingLeft || 0) - parseFloat(getComputedStyle(mas).paddingRight || 0) - gap * (n - 1)) / n);
+      const hs = new Array(n).fill(0);
+      const html = new Array(n).fill('');
+      ITEMS.forEach((it, i) => {
+        let c = 0;
+        for (let k = 1; k < n; k++) if (hs[k] < hs[c]) c = k;
+        hs[c] += cw * it.h / it.w + gap;
+        html[c] += tileHTML(it, i);
+      });
+      mas.innerHTML = html.map(h => `<div class="gw-col">${h}</div>`).join('');
+      builtCols = n;
+    };
+
+    const syncLightbox = () => {
+      const item = ITEMS[lbIdx];
+      if (!item) return;
+      lbImg.src = url(item.src);
+      lbImg.alt = pick(item, 'alt') || '';
+      const prevItem = ITEMS[(lbIdx - 1 + ITEMS.length) % ITEMS.length];
+      const nextItem = ITEMS[(lbIdx + 1) % ITEMS.length];
+      if (prevItem) { const im = new Image(); im.src = url(prevItem.src); }
+      if (nextItem) { const im = new Image(); im.src = url(nextItem.src); }
+    };
+    const openLightbox = (idx, opener) => {
+      if (!ITEMS.length) return;
+      lbOpener = opener || document.activeElement;
+      lbIdx = ((idx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+      syncLightbox();
+      lb.hidden = false;
+      body.classList.add('lb-open');
+      lbCloseBtn.focus({ preventScroll: true });
+    };
+    const closeLightbox = () => {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      body.classList.remove('lb-open');
+      lbIdx = -1;
+      if (lbOpener && lbOpener.focus) lbOpener.focus({ preventScroll: true });
+      lbOpener = null;
+    };
+    const stepLightbox = delta => {
+      if (lb.hidden || !ITEMS.length) return;
+      lbIdx = ((lbIdx + delta) % ITEMS.length + ITEMS.length) % ITEMS.length;
+      syncLightbox();
+    };
+
+    const pageH1 = document.querySelector('h1.sr-only');
+    const labelGallery = () => {
+      const T = artProj ? nameOf(artProj) : 'Art';
+      coverTitle.textContent = 'ART';
+      viewBtn.textContent = L('View', '보기', '見る');
+      viewBtn.setAttribute('aria-label', L('View the art wall', '아트 갤러리 보기', 'アートギャラリーを見る'));
+      if (COVER) coverImg.alt = pick(COVER, 'alt') || '';
+      mas.querySelectorAll('.gw-tile').forEach(btn => {
+        const item = ITEMS[Number(btn.dataset.gwIdx)];
+        const img = btn.querySelector('img');
+        if (item && img) img.alt = pick(item, 'alt') || '';
+      });
+      lb.setAttribute('aria-label', L('Artwork viewer', '작품 크게 보기', '作品ビューア'));
+      lbCloseBtn.setAttribute('aria-label', L('Close', '닫기', '閉じる'));
+      lbPrevBtn.setAttribute('aria-label', L('Previous artwork', '이전 작품', '前の作品'));
+      lbNextBtn.setAttribute('aria-label', L('Next artwork', '다음 작품', '次の作品'));
+      if (!lb.hidden && ITEMS[lbIdx]) lbImg.alt = pick(ITEMS[lbIdx], 'alt') || '';
+      if (pageH1) pageH1.textContent = T;
+      galleryWall.setAttribute('aria-label', T);
+      if (artProj) {
+        document.querySelectorAll('[data-current-num]').forEach(el => { el.textContent = numOf(artProj); });
+        document.querySelectorAll('[data-current-title]').forEach(el => { el.textContent = T; });
+        document.querySelectorAll('[data-current-sub]').forEach(el => { el.textContent = ''; });
+      }
+      const nextCh = document.querySelector('[data-next-chapter]');
+      if (nextCh) nextCh.hidden = true;
+    };
+
+    /* Two modes on one page: no hash is the cover, #wall is the masonry wall. Back returns to the cover. */
+    const setMode = wall => {
+      if (wall === wallOn) return;
+      const first = wallOn === null;
+      wallOn = wall;
+      body.classList.toggle('gw-wall', wall);
+      body.classList.toggle('gw-cover-mode', !wall);
+      cover.hidden = wall;
+      mas.hidden = !wall;
+      if (wall) {
+        if (builtCols !== colCount() || !mas.firstChild) buildWall();
+      } else {
+        closeLightbox();
+      }
+      if (!first) scrollTo(0, 0);
+    };
+    const fromHash = () => setMode(location.hash === '#wall');
+    viewBtn.addEventListener('click', () => {
+      if (location.hash !== '#wall') location.hash = '#wall';
+      setMode(true);
+    });
+    addEventListener('hashchange', fromHash);
+    let rz = 0;
+    addEventListener('resize', () => {
+      if (rz) return;
+      rz = requestAnimationFrame(() => {
+        rz = 0;
+        if (wallOn && builtCols !== colCount()) buildWall();
+      });
+    });
+
+    mas.addEventListener('click', e => {
+      const tile = e.target.closest('.gw-tile[data-gw-idx]');
+      if (!tile) return;
+      openLightbox(Number(tile.dataset.gwIdx), tile);
+    });
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lbPrevBtn.addEventListener('click', () => stepLightbox(-1));
+    lbNextBtn.addEventListener('click', () => stepLightbox(1));
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target.matches('[data-gw-stage]')) closeLightbox();
+    });
+    let touchX = 0, touchY = 0;
+    lb.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    });
+    fromHash();
+    relabel.push(labelGallery);
+    labelGallery();
+    return;
+  }
+
+  if (!track) return;
   /* ---------- vertical product sections, each with a horizontal paragraph rail ---------- */
   body.classList.add('v');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1858,8 +1995,14 @@
         el.querySelector('.cap-line').innerHTML = esc(tr(p, 'headline')).replace(/(성깔|気性|\bATTITUDE\b)/g, '<u class="hl-em">$1</u>');
         el.querySelector('.cap-text').textContent = lineOf(p);
         const more = el.querySelector('.plate-more');
-        more.textContent = L('Explore', '자세히 보기', '詳しく見る');
-        more.setAttribute('aria-label', L(`Explore ${T}`, `${T} 자세히 보기`, `${T}を詳しく見る`));
+        if (p.id === 'art') {
+          more.textContent = L('View', '보기', '見る');
+          more.setAttribute('aria-label', L(`View ${T}`, `${T} 보기`, `${T}を見る`));
+          more.setAttribute('href', 'pages/art#wall');
+        } else {
+          more.textContent = L('Explore', '자세히 보기', '詳しく見る');
+          more.setAttribute('aria-label', L(`Explore ${T}`, `${T} 자세히 보기`, `${T}を詳しく見る`));
+        }
         const a = el.querySelector('.prod-act');
         if (a) { const l = actLabel(p.action.label); a.textContent = l; a.setAttribute('aria-label', actAria(T, l)); if (p.action.hrefKo || p.action.hrefJa) a.href = pick(p.action, 'href'); }
         const gh = el.querySelector('[data-get-head]'); if (gh) gh.textContent = L('Choose your OS', '설치 파일 선택', 'OSを選択');
@@ -1953,11 +2096,7 @@
   const voice = only === 'scheherazade' && window.CHOAMVoice;
   if (voice) voice.extend(shown[0]);
   const paras = p => [].concat(tr(p, 'description')); /* Korean keeps the same paragraph count, so the rail position carries over */
-  /* DAT detail, two pipelines (Mino 2026-10-27 20:47 mockup): Creative steps the artworks before the comparison panel,
-     Polish opens that comparison (the recorded pairs) at once. Same panels, copy and comparison UI as before. */
-  let datPipe = 'creative';
-  const datSplit = p => (p.id === 'dat' && p.comparisons ? p.panels.findIndex(s => s.kind === 'compare') : -1);
-  const steps = p => (p.reel ? p.panels.length : datSplit(p) > 0 ? (datPipe === 'polish' ? 1 : datSplit(p)) : paras(p).length); /* a reel (DAT) steps its artwork under one fixed line of copy */
+  const steps = p => (p.reel ? p.panels.length : paras(p).length);
   const artFor = (p, k) => {
     const art = tr(p, 'art'); /* Korean may order the same visuals to follow its own copy */
     if (!art) return p.panels[0];
@@ -2037,10 +2176,6 @@
   const visual = (spec, j, i, reel) => {
     const on = j === 0 ? ' is-on' : '', cap = spec.cap ? '<figcaption></figcaption>' : '';
     if (spec.kind === 'voice') return voice.visual(on, i);
-    if (spec.kind === 'compare') return `<div class="media vis dat-inline${on}" data-art="${i}" role="group" hidden>
-      <div class="dat-reveal" style="--split:50%"><img data-dat-native draggable="false"><img class="dat-after" data-dat-native draggable="false"><span class="dat-side dat-before-tag">BEFORE</span><span class="dat-side dat-after-tag">AFTER</span><span class="dat-divider" aria-hidden="true"></span><span class="dat-spot" aria-hidden="true" hidden></span></div>
-      <div class="dat-hud"><div class="dat-bar"><div class="dat-cases" role="group"></div><label class="dat-range-label"><span>BEFORE</span><input data-dat-range type="range" min="0" max="100" value="50"><span>AFTER</span></label><button type="button" class="dat-more" data-dat-more aria-expanded="false" aria-controls="dat-detail-panel"></button></div>
-      <div class="dat-panel" id="dat-detail-panel" hidden><div class="dat-zoom" tabindex="0" role="group"><div><span>BEFORE</span><div class="dat-detail" aria-hidden="true"></div></div><div><span>AFTER</span><div class="dat-detail" aria-hidden="true"></div></div></div></div></div></div>`;
     /* gallery: real artwork, as large as the plate allows; cut-out standings stand unframed, a full image sits framed */
     if (spec.kind === 'gallery') { const multi = spec.items.length > 1;
       return `<figure class="media vis gal${multi ? '' : ' gal-one'}${spec.cut ? ' gal-cut' : ''}${spec.pair ? ' gal-pair' : ''}${on}" data-art="${i}"${multi ? ' role="group"' : ''} style="--sar:${spec.items.reduce((a, it) => a + it.ar, 0).toFixed(4)};--n:${spec.items.length}">
@@ -2081,10 +2216,10 @@
         <h2 class="cap-title" id="t-${p.id}">${only ? esc(p.heading || p.title) : `<a href="${pageOf(p)}">${esc(p.heading || p.title)}</a>`}</h2>
         ${p.title_ko ? `<p class="cap-ko" lang="ko">${esc(p.title_ko)}</p>` : ''}
         <p class="cap-line"></p>
-        ${datSplit(p) > 0 ? '<div class="dat-pipes" role="group"><button type="button" data-dat-pipe="creative" aria-pressed="true">Creative Pipeline</button><button type="button" data-dat-pipe="polish" aria-pressed="false">Polish Pipeline</button></div>' : ''}
         <div class="rail" data-rail tabindex="0" role="region" aria-roledescription="carousel">
           ${ps.map(() => '<div class="slide" role="group" aria-roledescription="slide"><p></p></div>').join('')}
         </div>
+        ${p.plateIndex ? `<nav class="art-index" data-art-index aria-label="Gallery plates">${p.plateIndex.map((_, k) => `<button class="art-idx-btn" type="button" data-rail-go="${k}"></button>`).join('')}</nav>` : ''}
         <div class="rail-ctl">
           ${n > 1 ? `<button class="text-btn" type="button" data-rail-step="-1"></button>
           <span class="dots">${Array.from({ length: n }, (_, k) => `<button class="dot" type="button" data-rail-go="${k}"><i></i></button>`).join('')}</span>
@@ -2118,269 +2253,19 @@
     });
   });
 
-  /* DAT compares only recorded image pairs. Display files share one pixel ROI, never a stretched frame. */
-  const datSec = secs.find(sec => sec.dataset.prod === 'dat');
-  const datProject = shown.find(p => p.id === 'dat');
-  const datInline = datSec && datSec.querySelector('.dat-inline');
-  const datFrame = datInline && datInline.querySelector('.dat-reveal');
-  /* datCase = the pair chosen (tab, deck count); datShown = the pair on screen. They differ only while the chosen pair decodes. */
-  let datCase = 0, datShown = -1, datSwap = 0, datLastK = 0, zoomX = .24, zoomY = .49, splitV = .5;
-  const datHud = datInline && datInline.querySelector('.dat-hud'), datPanel = datInline && datInline.querySelector('.dat-panel');
-  const datRange = datInline && datInline.querySelector('[data-dat-range]'), datMore = datInline && datInline.querySelector('[data-dat-more]');
-  const datText = (en, kr, ja) => L(en, kr, ja);
-  const activeCase = () => datProject.comparisons[datShown < 0 ? datCase : datShown];
-  const resetDetail = () => { [zoomX, zoomY] = activeCase().detailPoint || [.24, .49]; };
-  /* each case file is fetched and decoded once per visit and kept, so a pair is swapped in only when both halves can paint */
-  const datPix = {};
-  const datLoad = (src, low) => datPix[src] || (datPix[src] = new Promise(done => {
-    const im = new Image(); im.decoding = 'async'; if (low) im.fetchPriority = 'low'; im.src = url(src);
-    (im.decode ? im.decode() : Promise.reject()).catch(() => new Promise(r => { if (im.complete) r(); else im.onload = im.onerror = r; })).then(() => done(im));
-  }));
-  /* warm-up goes one pair at a time at low priority, so a pair someone actually picks never queues behind all of them */
-  let datWarm = null;
-  const warmDat = () => datWarm || (datWarm = datProject.comparisons.reduce((q, c) => q.then(() => Promise.all([datLoad(c.before, true), datLoad(c.after, true)])), Promise.resolve()));
-  const pauseDat = () => { datSec._manual = true; if (datSec._arm) datSec._arm(); };
-  /* Polish fills the plate (Mino 21:34): both halves are one cover crop of the same frame, same scale and same
-     object-position, so this one box (frame px) is where every image pixel of either half lands */
-  const datBox = () => {
-    const b = datFrame.getBoundingClientRect(), c = activeCase(), s = Math.max(b.width / c.width, b.height / c.height);
-    const op = getComputedStyle(datFrame.querySelector('img')).objectPosition.split(' ').map(v => (v.endsWith('%') ? parseFloat(v) / 100 : .5));
-    const w = c.width * s, h = c.height * s;
-    return { b, s, w, h, x: (b.width - w) * op[0], y: (b.height - h) * (op.length > 1 ? op[1] : .5) };
-  };
-  const clamp01 = v => Math.max(.01, Math.min(.99, v));
-  const updateZoom = () => {
-    if (!datInline || datInline.hidden) return;
-    /* crops: about twice the on-screen scale, never under 1.25x or over 2x the file's own pixels */
-    const c = activeCase(), k = datBox(), z = Math.min(2, Math.max(1.25, k.s * 2)), w = c.width * z, h = c.height * z;
-    datInline.querySelectorAll('.dat-detail').forEach(el => {
-      const b = el.getBoundingClientRect();
-      el.style.backgroundSize = `${w}px ${h}px`;
-      el.style.backgroundPosition = `${b.width / 2 - zoomX * w}px ${b.height / 2 - zoomY * h}px`;
-      el.dataset.x = zoomX.toFixed(4); el.dataset.y = zoomY.toFixed(4);
-    });
-    /* the outline on the plate marks exactly the region the crops show */
-    const spot = datFrame.querySelector('.dat-spot'), d = datInline.querySelector('.dat-detail').getBoundingClientRect();
-    spot.hidden = datPanel.hidden;
-    if (spot.hidden) return;
-    const sw = d.width * k.s / z, sh = d.height * k.s / z;
-    spot.style.cssText = `left:${(k.x + zoomX * k.w - sw / 2).toFixed(1)}px;top:${(k.y + zoomY * k.h - sh / 2).toFixed(1)}px;width:${sw.toFixed(1)}px;height:${sh.toFixed(1)}px`;
-  };
-  /* the pair is the background (Mino 22:28): the boundary runs the plate's whole width, 0 at the left edge and 1 at the
-     right, behind the copy too; splitV is 0..1 of the frame. placeSplit measures (resize, case, details); paintSplit
-     only moves the line from those numbers, so a pointer sweep never forces a layout */
-  let splitK = null;
-  const paintSplit = () => {
-    const k = splitK; if (!k) return;
-    const x = k.w * splitV;
-    datFrame.style.setProperty('--split', `${x.toFixed(1)}px`);
-    /* at either end the handle slides in beside the line instead of hanging half off the screen */
-    datFrame.style.setProperty('--knob-dx', `${(Math.max(22, Math.min(k.w - 22, x)) - x).toFixed(1)}px`);
-    k.bTag.classList.toggle('dat-tag-off', x < k.bRight + 12 || k.bLow);
-    k.aTag.classList.toggle('dat-tag-off', x > k.aLeft - 12 || k.aLow);
-  };
-  const placeSplit = () => {
-    if (!datInline || datInline.hidden) return;
-    /* no room above the bar for the open details (short phones): they drop over the copy until closed */
-    datSec.classList.remove('dat-drop');
-    const line = datFrame.querySelector('.dat-divider').getBoundingClientRect();
-    if (!datPanel.hidden && datPanel.getBoundingClientRect().top < line.top + 8) datSec.classList.add('dat-drop');
-    const f = datFrame.getBoundingClientRect(), h = datHud.getBoundingClientRect();
-    /* the handle rides midway between the top bar and whatever the controls take up, and above the first line of copy,
-       since the line now passes behind it */
-    const top = datSec.classList.contains('dat-drop') ? datInline.querySelector('.dat-bar').getBoundingClientRect().top : h.top;
-    const meta = datSec.querySelector('.prod-copy .cap-meta').getBoundingClientRect().top;
-    const knob = Math.min((Math.min(top, line.bottom) - line.top) / 2, meta - 32 - line.top);
-    datFrame.style.setProperty('--knob', `${Math.max(24, knob).toFixed(1)}px`);
-    const bTag = datFrame.querySelector('.dat-before-tag'), aTag = datFrame.querySelector('.dat-after-tag');
-    const bt = bTag.getBoundingClientRect(), at = aTag.getBoundingClientRect();
-    splitK = { left: f.left, w: f.width, bTag, aTag, bRight: bt.right - f.left, aLeft: at.left - f.left, bLow: bt.bottom + 6 > top, aLow: at.bottom + 6 > top };
-    paintSplit();
-  };
-  /* a pointer within 12px of either edge counts as the edge, so 0 and 100 are reachable without hitting the last pixel */
-  const slideTo = clientX => {
-    if (!splitK) placeSplit();
-    const k = splitK, e = Math.min(12, k.w / 8);
-    splitV = Math.max(0, Math.min(1, (clientX - k.left - e) / (k.w - 2 * e)));
-    datRange.value = Math.round(splitV * 100); paintSplit();
-  };
-  /* the copy column keeps Creative's height in Polish (rail as tall as Creative's tallest paragraph; a taller Polish
-     paragraph eats into the unseen stepper line instead), so the title and the switch do not move between pipelines */
-  const fitDatRail = () => {
-    const rail = datSec.querySelector('[data-rail]'), sl = [...rail.children], off = sl.map(x => x.classList.contains('dat-off'));
-    sl.forEach(x => x.classList.remove('dat-off')); rail.style.alignItems = 'flex-start';
-    const hs = sl.map(x => x.offsetHeight), cut = datSplit(datProject);
-    rail.style.alignItems = ''; sl.forEach((x, j) => x.classList.toggle('dat-off', off[j]));
-    const cre = Math.max(...hs.slice(0, cut)), pol = Math.max(...hs.slice(cut));
-    const ctlH = datSec.querySelector('.rail-ctl')?.offsetHeight || 0;
-    datSec.style.setProperty('--dat-rail-h', `${cre}px`);
-    datSec.style.setProperty('--dat-tuck', `${Math.min(ctlH, Math.max(0, pol - cre))}px`);
-  };
-  const labelMore = () => {
-    datMore.textContent = datPanel.hidden ? datText('View details', '디테일 보기', 'ディテールを見る') : datText('Hide details', '디테일 닫기', 'ディテールを閉じる');
-    datMore.setAttribute('aria-expanded', String(!datPanel.hidden));
-  };
-  const setMore = open => { datPanel.hidden = !open; labelMore(); placeSplit(); updateZoom(); };
-  const updateDat = () => {
-    if (!datSec || !datInline) return;
-    const polish = datPipe === 'polish', split = datSplit(datProject);
-    datSec.classList.toggle('dat-comparing', polish);
-    datInline.hidden = !polish;
-    datInline.inert = !polish;
-    datSec.querySelector('.dat-pipes').setAttribute('aria-label', datText('Pipeline', '파이프라인', 'パイプライン'));
-    datSec.querySelectorAll('[data-dat-pipe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.datPipe === datPipe)));
-    datSec.querySelectorAll('[data-rail] > .slide').forEach((s, j) => s.classList.toggle('dat-off', polish ? j !== split : j >= split));
-    const c = activeCase(), beforeName = pick(c, 'beforeLabel') || L('Original', '원본', '原画');
-    datInline.setAttribute('aria-label', `${pick(c, 'label')} · BEFORE / AFTER`);
-    datInline.querySelector('.dat-cases').setAttribute('aria-label', datText('Comparison cases', '비교 장면', '比較する場面'));
-    datInline.querySelectorAll('[data-dat-case]').forEach((b, i) => {
-      b.textContent = pick(datProject.comparisons[i], 'label');
-      b.setAttribute('aria-pressed', String(i === datCase));
-    });
-    /* the note, alt text and default crop point always describe the pair on screen, never one still decoding */
-    const point = c.detailPoint || [.24, .49];
-    datInline.dataset.defaultX = point[0].toFixed(4); datInline.dataset.defaultY = point[1].toFixed(4);
-    datFrame.querySelectorAll('[data-dat-native]').forEach((img, i) => {
-      img.alt = `${pick(c, 'label')} · ${i ? datText('After DAT', 'DAT 적용 후', 'DAT 適用後') : beforeName}`;
-    });
-    datInline.querySelector('[data-dat-range]').setAttribute('aria-label', datText('Before / after reveal position', 'BEFORE / AFTER 비교 경계 위치', 'BEFORE / AFTER 比較の境界位置'));
-    datInline.querySelector('.dat-zoom').setAttribute('aria-label', datText('Synchronized detail magnifier. Arrow keys move the location, Home resets.', '같은 위치 확대. 방향키로 위치 이동, Home으로 초기 위치', '同じ位置を拡大。矢印キーで位置を移動、Home で最初の位置に戻ります'));
-    labelMore();
-    if (polish) { warmDat(); fitDatRail(); }
-    if (datShown !== datCase) showCase(datCase); else { placeSplit(); updateZoom(); }
-  };
-  /* Swap a pair only once both files are decoded; a later choice cancels an earlier one still loading. On screen the old
-     frame is lifted out as a still copy and fades over the new one (.32s), so the frame never shows a blank, a half-loaded
-     pair or a pair letterboxed in the next pair's shape. First paint, a hidden panel and reduced motion swap without a fade. */
-  const showCase = i => {
-    const tok = ++datSwap, c = datProject.comparisons[i];
-    datFrame.setAttribute('aria-busy', 'true');
-    Promise.all([datLoad(c.before), datLoad(c.after)]).then(() => {
-      if (tok !== datSwap) return;
-      datInline.querySelectorAll('.dat-ghost').forEach(g => g.remove());
-      let ghost = null;
-      if (datShown >= 0 && !datInline.hidden && !reduce.matches) {
-        const a = datFrame.getBoundingClientRect(), o = datInline.getBoundingClientRect();
-        ghost = datFrame.cloneNode(true);
-        ghost.classList.remove('dat-enter'); ghost.classList.add('dat-ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true; ghost.querySelectorAll('[data-dat-native]').forEach(im => im.removeAttribute('data-dat-native'));
-        ghost.style.cssText += `;position:absolute;left:${a.left - o.left}px;top:${a.top - o.top}px;width:${a.width}px;height:${a.height}px;opacity:${getComputedStyle(datFrame).opacity}`;
-        ghost.removeAttribute('aria-busy');
-        datInline.appendChild(ghost);
-        datFrame.classList.add('dat-enter');
-      }
-      datShown = i; resetDetail();
-      datFrame.style.setProperty('--dpos', c.pos || '50% 50%'); datFrame.style.setProperty('--dpos-m', c.posM || c.pos || '50% 50%');
-      splitV = .5; datRange.value = 50;
-      datFrame.querySelectorAll('[data-dat-native]').forEach((img, j) => { img.src = url(j ? c.after : c.before); });
-      datInline.querySelectorAll('.dat-detail').forEach((el, j) => { el.style.backgroundImage = `url("${url(j ? c.after : c.before)}")`; });
-      datFrame.removeAttribute('aria-busy');
-      updateDat();
-      if (!ghost) return;
-      datFrame.getBoundingClientRect(); /* commit the hidden state before fading */
-      requestAnimationFrame(() => {
-        datFrame.classList.remove('dat-enter'); ghost.style.opacity = '0';
-        ghost.addEventListener('transitionend', () => ghost.remove(), { once: true }); setTimeout(() => ghost.remove(), 1500);
-      });
-    });
-  };
-  if (datInline) {
-    datInline.querySelector('.dat-cases').innerHTML = datProject.comparisons.map((_, i) => `<button type="button" data-dat-case="${i}" aria-pressed="${i === 0}"></button>`).join('');
-    datInline.addEventListener('pointerdown', pauseDat);
-    datInline.addEventListener('focusin', pauseDat);
-    datInline.addEventListener('click', e => {
-      const b = e.target.closest('[data-dat-case]'); if (!b) return;
-      pauseDat(); datCase = Number(b.dataset.datCase); /* crop point, slider and --split reset when the pair lands (showCase) */
-      updateDat(); sync(datSec, true);
-    });
-    /* Creative artworks are 2688px files that sit at opacity 0 until their step: decode them up front so the first
-       fade-in does not decode mid-transition */
-    const decodeArt = () => datSec.querySelectorAll('img.media[data-art]').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
-    if (document.readyState === 'complete') decodeArt(); else addEventListener('load', decodeArt, { once: true });
-    /* reaching for the switch starts fetching the pairs, so the first Polish view rarely waits */
-    ['pointerenter', 'focusin'].forEach(t => datSec.querySelector('.dat-pipes').addEventListener(t, warmDat, { once: true }));
-    /* pipeline switch: Creative returns to the artwork it left; Polish has no step of its own, its pairs are the case buttons */
-    datSec.querySelector('.dat-pipes').addEventListener('click', e => {
-      const b = e.target.closest('[data-dat-pipe]'); if (!b || b.dataset.datPipe === datPipe) return;
-      if (datPipe === 'creative') datLastK = slideOf(datSec);
-      datPipe = b.dataset.datPipe;
-      updateDat();
-      if (datPipe === 'creative') goSlide(datSec, datLastK, true);
-      if (only === 'dat') {
-        const nextHash = datPipe === 'polish' ? '#polish' : '';
-        if (location.hash !== nextHash) history.replaceState(null, '', cleanPathname() + location.search + nextHash);
-      }
-      sync(datSec, true);
-      b.scrollIntoView({ block: 'nearest' });
-      const live = document.querySelector('[data-live]');
-      if (live) live.textContent = datPipe === 'polish' ? `DAT, Polish Pipeline, ${pick(activeCase(), 'label')}`
-        : L(`DAT, Creative Pipeline, artwork ${datLastK + 1} of ${datSplit(datProject)}`, `DAT, Creative Pipeline, ${datSplit(datProject)}개 중 ${datLastK + 1}번째 작품`, `DAT、Creative Pipeline、${datSplit(datProject)}件中${datLastK + 1}件目の作品`);
-    });
-    const frame = datFrame;
-    datRange.addEventListener('input', () => { pauseDat(); splitV = datRange.value / 100; paintSplit(); });
-    datMore.addEventListener('click', () => { pauseDat(); setMore(datPanel.hidden); });
-    datPanel.addEventListener('keydown', e => { if (e.key === 'Escape') { setMore(false); datMore.focus(); } });
-    /* the crops follow the pointer over the plate while the details are open */
-    const aim = e => {
-      const k = datBox();
-      zoomX = clamp01((e.clientX - k.b.left - k.x) / k.w); zoomY = clamp01((e.clientY - k.b.top - k.y) / k.h); updateZoom();
-    };
-    /* a mouse moves the boundary just by passing over the section, nothing pressed, over the copy and the controls too:
-       the listener only watches what bubbles up, so every link and button underneath still takes its own click.
-       One update per frame. */
-    let hoverX = null;
-    datSec.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || datInline.hidden) return;
-      if (hoverX === null) requestAnimationFrame(() => { if (hoverX !== null && !datInline.hidden) slideTo(hoverX); hoverX = null; });
-      hoverX = e.clientX;
-    });
-    /* touch and pen drag it on the picture: a finger only after it moves sideways, so a vertical swipe over the
-       full-screen plate still scrolls the page (touch-action: pan-y), and a still tap jumps */
-    let grab = null;
-    frame.addEventListener('pointerdown', e => {
-      if (e.button > 0) return;
-      pauseDat();
-      if (e.pointerType === 'mouse') { slideTo(e.clientX); return; }
-      grab = { id: e.pointerId, x: e.clientX, live: false };
-    });
-    frame.addEventListener('pointermove', e => {
-      const mine = grab && grab.id === e.pointerId;
-      if (mine && !grab.live && Math.abs(e.clientX - grab.x) > 6) { grab.live = true; try { frame.setPointerCapture(e.pointerId); } catch (err) { /* already released */ } }
-      if (mine && grab.live) slideTo(e.clientX);
-      if (!datPanel.hidden && (e.pointerType === 'mouse' || (mine && grab.live))) aim(e);
-    });
-    const drop = e => {
-      if (!grab || grab.id !== e.pointerId) return;
-      if (e.type === 'pointerup' && !grab.live) slideTo(e.clientX);
-      grab = null;
-    };
-    frame.addEventListener('pointerup', drop); frame.addEventListener('pointercancel', drop);
-    datInline.querySelector('.dat-zoom').addEventListener('keydown', e => {
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(e.key)) return;
-      e.preventDefault(); e.stopPropagation(); pauseDat();
-      if (e.key === 'Home') resetDetail();
-      else { zoomX = Math.max(.01, Math.min(.99, zoomX + (e.key === 'ArrowLeft' ? -.02 : e.key === 'ArrowRight' ? .02 : 0))); zoomY = Math.max(.01, Math.min(.99, zoomY + (e.key === 'ArrowUp' ? -.02 : e.key === 'ArrowDown' ? .02 : 0))); }
-      updateZoom();
-    });
-    /* Inline controls never step the reel; Tab and Escape remain native and untrapped. */
-    datInline.addEventListener('keydown', e => { pauseDat(); e.stopPropagation(); });
-    const refit = () => { if (datInline.hidden) return; fitDatRail(); placeSplit(); updateZoom(); };
-    const ro = new ResizeObserver(refit); [datSec, frame, datHud].forEach(el => ro.observe(el));
-  }
 
   /* every word in a section, in the current language; changes text in place so scroll and rail position stay put */
   const labelSec = (sec, p) => {
     const ps0 = paras(p), n = steps(p), T = nameOf(p, p.heading || p.title), set = (sel, attr, v) => { const el = sec.querySelector(sel); if (el) el.setAttribute(attr, v); };
-    /* DAT counts only the current pipeline's paragraphs (Creative 1-5, Polish 1); slide k still fills slide element k */
-    const dk = datSplit(p), dOff = dk > 0 && datPipe === 'polish' ? dk : 0, ps = dk > 0 ? ps0.slice(dOff, datPipe === 'polish' ? dk + 1 : dk) : ps0;
+    const ps = ps0;
     const st = sec.querySelector('[data-status]'); if (st) st.textContent = tr(p, 'status');
     const tt = sec.querySelector('.cap-title'); setTitle(tt.querySelector('a') || tt, p, T);
     labelSub(sec.querySelector('.cap-ko'), p);
     sec.querySelector('.cap-line').innerHTML = esc(tr(p, 'headline')).replace(/(성깔|気性|\bATTITUDE\b)/g, '<u class="hl-em">$1</u>');
     set('[data-rail]', 'aria-label', L(`${T}, ${ps.length} paragraph${ps.length > 1 ? 's' : ''}`, `${T}, 문단 ${ps.length}개`, `${T}、${ps.length}段落`));
-    const unit = p.reel ? L('artwork', '작품', '作品') : L('paragraph', '문단', '段落');
+    const unit = p.reel || p.plateIndex ? L('artwork', '작품', '作品') : L('paragraph', '문단', '段落');
     sec.querySelectorAll('.slide').forEach((s, k) => {
-      const i = k - dOff; /* DAT: position within the current pipeline; the other pipeline's slides are hidden */
-      if (i >= 0 && i < ps.length) s.setAttribute('aria-label', L(`${i + 1} of ${ps.length}`, `${ps.length}개 중 ${i + 1}번째`, `${ps.length}件中${i + 1}件目`));
+      if (k >= 0 && k < ps.length) s.setAttribute('aria-label', L(`${k + 1} of ${ps.length}`, `${ps.length}개 중 ${k + 1}번째`, `${ps.length}件中${k + 1}件目`));
       else s.removeAttribute('aria-label');
       if (voice && artFor(p, k).kind === 'voice') voice.labelSlide(s, sec, lang);
       else s.replaceChildren(...[].concat(ps0[k]).map(blockEl));
@@ -2388,8 +2273,16 @@
     sec.querySelectorAll('[data-rail-step]').forEach(b => { b.textContent = Number(b.dataset.railStep) < 0 ? L('Prev', '이전', '前へ') : L('Next', '다음', '次へ'); });
     set('[data-rail-step="-1"]', 'aria-label', L(`Previous ${unit}, ${T}`, `${T} 이전 ${unit}`, `${T}の前の${unit}`));
     set('[data-rail-step="1"]', 'aria-label', L(`Next ${unit}, ${T}`, `${T} 다음 ${unit}`, `${T}の次の${unit}`));
-    const nd = dk > 0 ? dk : n; /* DAT dots are Creative's steps even while Polish hides them */
-    sec.querySelectorAll('[data-rail-go]').forEach((d, k) => d.setAttribute('aria-label', L(`${T}, ${unit} ${k + 1} of ${nd}`, `${T}, ${nd}개 중 ${k + 1}번째 ${unit}`, `${T}、${nd}件中${k + 1}件目の${unit}`)));
+    sec.querySelectorAll('.dot[data-rail-go]').forEach((d, k) => d.setAttribute('aria-label', L(`${T}, ${unit} ${k + 1} of ${n}`, `${T}, ${n}개 중 ${k + 1}번째 ${unit}`, `${T}、${n}件中${k + 1}件目の${unit}`)));
+    if (p.plateIndex) {
+      const idxNav = sec.querySelector('[data-art-index]');
+      if (idxNav) idxNav.setAttribute('aria-label', L('Gallery plates', '갤러리 도판', 'ギャラリープレート'));
+      sec.querySelectorAll('.art-idx-btn').forEach(b => {
+        const k = Number(b.dataset.railGo);
+        const item = p.plateIndex[k];
+        if (item) b.textContent = item[lang] || item.en;
+      });
+    }
     const a = sec.querySelector('.prod-act');
     if (a) { const l = actLabel(p.action.label); a.textContent = l; a.setAttribute('aria-label', actAria(T, l)); if (p.action.hrefKo || p.action.hrefJa) a.href = pick(p.action, 'href'); }
     const gh = sec.querySelector('[data-get-head]'); if (gh) gh.textContent = L('Choose your OS', '설치 파일 선택', 'OSを選択');
@@ -2410,7 +2303,6 @@
       else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
       if (cap) cap.textContent = pick(spec, 'cap');
     });
-    if (p.id === 'dat' && datInline) { sec._datLabelled = datPipe; updateDat(); }
   };
   /* a product page names itself in its sr-only h1 and the track label (seonjam.html: 선잠 DOZE); Japanese uses title_ja */
   const pageH1 = only && document.querySelector('h1.sr-only'), h1Base = pageH1 && pageH1.textContent, trackBase = track.getAttribute('aria-label');
@@ -2473,7 +2365,7 @@
     return [pi, k];
   };
 
-  const slideOf = sec => { if (sec.dataset.reel != null) return sec._k || 0; if (sec === datSec && datPipe === 'polish') return datSplit(datProject); const r = sec.querySelector('[data-rail]'); return Math.max(0, Math.round(r.scrollLeft / (r.clientWidth || 1))); };
+  const slideOf = sec => { if (sec.dataset.reel != null) return sec._k || 0; const r = sec.querySelector('[data-rail]'); return Math.max(0, Math.round(r.scrollLeft / (r.clientWidth || 1))); };
   const setText = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
   /* deck: the next chapter in PROJECTS order; on a project page it links to that project's page */
   const nextCh = document.querySelector('[data-next-chapter]');
@@ -2493,12 +2385,15 @@
       d.classList.toggle('is-current', j === k);
       if (j === k) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
     });
+    sec.querySelectorAll('.art-idx-btn').forEach(b => {
+      const on = Number(b.dataset.railGo) === k;
+      b.classList.toggle('is-current', on);
+      if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
     sec.querySelectorAll('[data-rail-step]').forEach(b => { b.disabled = Number(b.dataset.railStep) < 0 ? k === 0 : k === n - 1; });
     sec.querySelectorAll('.slide').forEach((el, j) => { el.inert = p.reel ? false : j !== k; });
     const c = sec.querySelector('[data-count]'); if (c) c.textContent = k + 1;
     const art = p.reel ? p.panels[k] : artFor(p, k);
-    /* DAT's labels depend on the pipeline, not the step: relabel on a switch only, never on every frame of a rail scroll */
-    if (p.id === 'dat' && datInline && sec._datLabelled !== datPipe) labelSec(sec, p);
     sec.dataset.vis = art.kind;
     sec.querySelectorAll('.media[data-art]').forEach(m => {
       const on = Number(m.dataset.art) === p.panels.indexOf(art);
@@ -2513,7 +2408,7 @@
     if (pi !== cur || atIntro) return;
     setText('[data-current-num]', numOf(p));
     setText('[data-current-title]', nameOf(p));
-    setText('[data-current-sub]', sec === datSec && datPipe === 'polish' ? `${datCase + 1} / ${datProject.comparisons.length}` : `${k + 1} / ${n}`);
+    setText('[data-current-sub]', `${k + 1} / ${n}`);
     setNext(p);
     document.querySelectorAll('[data-go-project]').forEach(b => {
       const on = b.dataset.goProject === p.id;
@@ -2521,7 +2416,7 @@
       if (on) b.setAttribute('aria-current', only ? 'page' : 'true'); else b.removeAttribute('aria-current');
     });
     if (only) {
-      const wantHash = only === 'dat' && datPipe === 'polish' ? '#polish' : '';
+      const wantHash = '';
       if (location.hash !== wantHash) history.replaceState(null, '', cleanPathname() + location.search + wantHash);
     } else {
       const hash = `#${p.id}/${k + 1}`;
@@ -2541,8 +2436,7 @@
       sync(sec); if (sec._arm) sec._arm();
       return;
     }
-    if (sec === datSec && datPipe === 'polish') return; /* Polish is one view; its pairs step by the case buttons */
-    const r = sec.querySelector('[data-rail]'), n = sec === datSec ? datSplit(datProject) : r.children.length;
+    const r = sec.querySelector('[data-rail]'), n = r.children.length;
     k = Math.max(0, Math.min(n - 1, k));
     r.scrollTo({ left: k * r.clientWidth, behavior: instant ? 'instant' : behavior() });
   };
@@ -2563,12 +2457,6 @@
     dispatchEvent(new Event('choam:chrome-show')); /* a deep link lands with the bars up, not tucked away */
   };
 
-  /* DAT: /pages/dat#polish (plus legacy #6 / #dat/6) opens Polish Pipeline immediately */
-  const datHash = datInline && /(?:^#|\/)(\d+)$/.exec(hash0);
-  if (datInline && (isDatPolishHash(hash0) || (datHash && Number(datHash[1]) - 1 >= datSplit(datProject)))) {
-    datPipe = 'polish';
-    updateDat();
-  }
   const [pi0, k0] = fromHash(); /* read before the first sync rewrites the hash */
   cur = pi0;
   secs.forEach(sec => {
@@ -2646,17 +2534,6 @@
   [track, ...secs.map(sec => sec.querySelector('.prod-copy'))].forEach(el => copyTop.observe(el));
 
   addEventListener('hashchange', () => {
-    if (only === 'dat' && datInline) {
-      const wantPolish = isDatPolishHash(location.hash);
-      if ((datPipe === 'polish') !== wantPolish) {
-        if (datPipe === 'creative') datLastK = slideOf(datSec);
-        datPipe = wantPolish ? 'polish' : 'creative';
-        updateDat();
-        if (!wantPolish) goSlide(datSec, datLastK, true);
-      }
-      sync(datSec, true);
-      return;
-    }
     const [pi, k] = fromHash();
     goProd(pi, k);
   });

@@ -55,22 +55,22 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - **Description**: A house model with ATTITUDE: rather than play-acting menhera from a prompt, attitude, anxiety, and obsession are baked straight into its weights. Shaped under 10B from hand-picked dialogue data and an in-house post-training recipe, she speaks natural Korean without translationese, weighs shared memories inside a hidden `THINK` slot before speaking in 1st-person `REPLY` lines, and runs locally inside the game client.
 - **Proven in**: 선잠 DOZE (https://choam.studio/pages/seonjam)
 
-### 4. DAT (`Our Style`)
-- **Type**: In-house illustration style model (`Creative Pipeline` & `Polish Pipeline`)
-- **URL**: https://choam.studio/pages/dat (Polish Pipeline comparison: https://choam.studio/pages/dat#polish)
-- **Description**: Named after `닻` (`dat`), the Korean word for anchor, keeping art anchored to CHOAM's house illustration style. Pairs a `Creative Pipeline` for character and background art with a `Polish Pipeline` (`/pages/dat#polish`) that clears away generative noise and muddy tones, refinishing every surface in clear watercolor wash and lively brushwork.
-- **Proven in**: Donguri Ryokan (https://choam.studio/pages/donguri-ryokan), 선잠 DOZE (https://choam.studio/pages/seonjam)
+### 4. Art (`Concept Art Gallery`)
+- **Type**: Concept art gallery (replaces retired DAT page)
+- **URL**: https://choam.studio/pages/art
+- **Description**: CHOAM's image-only Concept Art Gallery (replaces the retired DAT page): a cover plate, then a black masonry wall of curated illustrations from 선잠 DOZE, Donguri Ryokan, and Marina Odyssey.
+- **Titles**: 선잠 DOZE (https://choam.studio/pages/seonjam), Donguri Ryokan (https://choam.studio/pages/donguri-ryokan), Marina Odyssey
 
 ### 5. 선잠 DOZE
 - **Type**: Visual novel (Web Demo Live · In development)
 - **URL**: https://choam.studio/pages/seonjam (Playable Web Demo: https://doze.choam.studio)
-- **Powered by**: Lunasia · 602 · DAT
+- **Powered by**: Lunasia · 602 · Art
 - **Description**: "Does an AI dream of a sunlit classroom?" (인공지능은 햇살 든 교실의 꿈을 꾸는가). Instead of picking from fixed choices, you speak in your own words; casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day. A playable web demo is live at https://doze.choam.studio.
 
 ### 6. Donguri Ryokan (동구리 료칸)
 - **Type**: Inn management game with yokai deduction (Coming soon)
 - **URL**: https://choam.studio/pages/donguri-ryokan
-- **Built with**: 602 · DAT · Scheherazade
+- **Built with**: 602 · Art · Scheherazade
 - **Description**: A quiet inn tale, deep in the forest. Three fox sisters light the lanterns of a long-quiet inn; by day they fill the house with warm meals and hot baths, and by night they quietly watch for strangers who aren’t quite human.
 
 ## Key Links & Resources
@@ -97,7 +97,7 @@ Us page: Evangelion.
 Scheherazade: named after the heroine of One Thousand and One Nights, who stayed alive by telling a thousand and one nights' worth of stories. That sounded a lot like an agent's life, so the name stuck. It has the memory to match.
 602: named after the 602nd night of One Thousand and One Nights, as Borges tells it, when Scheherazade starts telling the king her own story, the one that began all the others, and the tale loops back on itself like a repeat sign in a score.
 Lunasia: named after M4A1 of Girls' Frontline, who goes by Lunasia later in the story, a menhera who would twist the world line itself for the protagonist alone. Every model CHOAM is training or will release is named after a woman from fiction.
-DAT: 닻 (dat), the Korean word for anchor. It keeps our art anchored to the house style.
+Art: CHOAM's Concept Art Gallery (replacing the retired DAT page), showcasing concept art across 선잠 DOZE, Donguri Ryokan, and Marina Odyssey.
 Philosophy extra keys: 42 islands of surviving humanity nods to The Hitchhiker Guide to the Galaxy; "giant bundles of IF statements" quotes Ryunosuke from The Pet Girl of Sakurasou.
 Seonjam DOZE: "Does an AI dream of a sunlit classroom?" pays homage to Philip K. Dick Do Androids Dream of Electric Sheep?.
 MINO nine titles on /people/mino (player roles from subculture games, not literal past employers): Griffin & Kryuger (Girls Frontline), Hyperion (Honkai Impact 3rd), Schale (Blue Archive), Rhodes Island (Arknights), Teyvat (Genshin Impact), Astral Express (Honkai: Star Rail), New Eridu (Zenless Zone Zero), Endfield Industries (Arknights: Endfield), Elmo (Girls Frontline 2: Exilium).
