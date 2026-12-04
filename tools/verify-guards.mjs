@@ -28,7 +28,7 @@ const OFFICIAL_HTML_16 = [
   'pages/scheherazade.html',
   'pages/602.html',
   'pages/lunasia.html',
-  'pages/dat.html',
+  'pages/art.html',
   'pages/seonjam.html',
   'pages/donguri-ryokan.html',
   'people/mino.html',
@@ -44,6 +44,7 @@ const REDIRECT_STUBS_12 = [
   'scheherazade.html',
   'lunasia.html',
   'dat.html',
+  'pages/dat.html',
   'seonjam.html',
   'doze.html',
   'pages/doze.html',
@@ -56,7 +57,7 @@ const AGENT_GREETING_PAGES = [
   'pages/scheherazade.html',
   'pages/602.html',
   'pages/lunasia.html',
-  'pages/dat.html',
+  'pages/art.html',
   '602/docs.html',
   '602/download.html',
   'philosophy.html',
@@ -427,7 +428,7 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
   }
 
   // Verify new OG card dimensions
-  for (const ogRel of ['assets/og-lunasia.jpg', 'assets/og-602.jpg']) {
+  for (const ogRel of ['assets/og-lunasia.jpg', 'assets/og-602.jpg', 'assets/og-art.jpg']) {
     if (!existsFile(ogRel)) {
       issues.push(`Missing required OG card: ${ogRel}`);
     } else {
@@ -481,7 +482,7 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
     'P-08',
     issues.length === 0,
     issues.length === 0
-      ? `All 16 routes + 404.html + 12 stubs + OG/local links verified across ${allHtml.length} HTML files`
+      ? `All ${OFFICIAL_HTML_16.length} routes + 404.html + ${REDIRECT_STUBS_12.length} stubs + OG/local links verified across ${allHtml.length} HTML files`
       : `${issues.length} issue(s): ${issues.slice(0, 12).join(' | ')}${issues.length > 12 ? ' ...' : ''}`
   );
 }

@@ -47,7 +47,7 @@
     if (p.endsWith('/pages/scheherazade')) return 'scheherazade';
     if (p.endsWith('/pages/602') || p.startsWith('/602/')) return '602';
     if (p.endsWith('/pages/lunasia')) return 'lunasia';
-    if (p.endsWith('/pages/dat')) return 'dat';
+    if (p.endsWith('/pages/art')) return 'art';
     if (document.body.dataset.page === '404') return '404';
     return 'home';
   };
@@ -74,7 +74,7 @@
     home: [
       { k: 'HERO', ko: '아스트라가 성냥불을 끄며 CHOAM이 열리는 오프닝은 1962년 영화 아라비아의 로렌스 오마주입니다.', en: 'Opening match cut: Lawrence of Arabia (1962).', ja: '冒頭のマッチカットは映画『アラビアのロレンス』(1962)へのオマージュです。' },
       { k: 'CHOAM', ko: '사명과 Culture must flow는 1984년 데이비드 린치판 듄과 이언 뱅크스 컬처 시리즈에서 따왔습니다.', en: 'Name and motto: David Lynch 1984 Dune + Iain M. Banks The Culture.', ja: '社名とモットーは1984年リンチ版『デューン』とバンクス『カルチャー』に由来します。' },
-      { k: 'TOOLS', ko: '세헤라자드(천일야화), 602(보르헤스 602번째 밤), 루나시아(소녀전선 M4A1), DAT(닻).', en: 'Scheherazade (1001 Nights), 602 (Borges 602nd night), Lunasia (Girls Frontline M4A1), DAT (Korean for anchor).', ja: 'Scheherazade(千夜一夜)、602(ボルヘス602夜)、Lunasia(ドルフロM4A1)、DAT(韓国語の錨)。' }
+      { k: 'TOOLS', ko: '세헤라자드(천일야화), 602(보르헤스 602번째 밤), 루나시아(소녀전선 M4A1), Art(초암 컨셉아트 갤러리).', en: 'Scheherazade (1001 Nights), 602 (Borges 602nd night), Lunasia (Girls Frontline M4A1), Art (CHOAM Concept Art Gallery).', ja: 'Scheherazade(千夜一夜)、602(ボルヘス602夜)、Lunasia(ドルフロM4A1)、Art(CHOAMコンセプトアートギャラリー)。' }
     ],
     philosophy: [
       { k: '01', ko: 'Culture Must Flow: 1984년 린치판 듄 + 이언 뱅크스 컬처.', en: 'Culture Must Flow: David Lynch 1984 Dune + Iain M. Banks The Culture.', ja: 'Culture Must Flow: 1984年リンチ版『デューン』+ バンクス『カルチャー』。' },
@@ -110,8 +110,8 @@
     lunasia: [
       { k: 'M4A1', ko: '소녀전선 M4A1의 후기 이름 루나시아에서 왔습니다. 초암의 모델은 전부 픽션 속 여성 인물 이름을 씁니다.', en: 'Named after M4A1 (Lunasia) from Girls Frontline. Every CHOAM model takes its name from a woman in fiction.', ja: '『ドールズフロントライン』M4A1の後の名ルナシアに由来します。' }
     ],
-    dat: [
-      { k: 'ANCHOR', ko: '한국어 닻(dat)에서 왔습니다. 화풍이 흔들리지 않도록 스튜디오 그림체에 닻을 내립니다.', en: 'From the Korean word dat (anchor), anchoring art to the house style.', ja: '韓国語の錨(dat)に由来し、スタジオ固有の画風を繋ぎ止めます。' }
+    art: [
+      { k: 'GALLERY', ko: '선잠 DOZE, 동구리 료칸, 마리나 오디세이의 컨셉아트를 모아 둔 갤러리입니다.', en: 'Concept art gallery spanning Seonjam DOZE, Donguri Ryokan, and Marina Odyssey.', ja: '선잠 DOZE、どんぐり旅館、Marina Odyssey のコンセプトアートを収めたギャラリーです。' }
     ],
     '404': [
       { k: '404', ko: '/42, /arrakis, /seele, /night-602, /project-mo, /yeji 같은 주소에는 짧은 메모를 남겨뒀습니다.', en: 'Paths like /42, /arrakis, /seele, /night-602, /project-mo, and /yeji carry short notes.', ja: '/42、/arrakis、/seele、/night-602、/project-mo、/yejiには短いメモがあります。' }
@@ -439,7 +439,7 @@
       'CAYDE      Co-founder & CAIO (Eunho Jung)',
       'MAGI       IDEA, Caspar, Melchior, Balthazar, Skia, Sirin',
       'WORKS      Seonjam DOZE / Donguri Ryokan',
-      'TOOLS      Scheherazade / 602 / Lunasia / DAT',
+      'TOOLS      Scheherazade / 602 / Lunasia / Art',
       'MOTTO      Go with the Bravery'
     ];
     console.log('%c' + lines.join('\n'), 'color:#EBE5DA;background:#000000;border-left:2px solid #D9A362;padding:10px 14px;font-family:monospace;line-height:1.65;');
