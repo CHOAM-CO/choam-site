@@ -770,6 +770,11 @@
   letter-spacing: -0.02em;
   color: rgba(228, 234, 242, 0.88);
 }
+:lang(zh-TW) .cap-line {
+  font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'SUIT Variable', 'CHOAM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
 :is(.plate[data-plate="seonjam"], .plate[data-plate="donguri-ryokan"], .prod.p-seonjam, .prod.p-donguri-ryokan) .cap-line {
   color: rgba(247, 242, 234, 0.94);
 }
@@ -1096,6 +1101,95 @@ body.ee-spice .intro-motto {
 /* Seamless #050506 ground on /us so SEELE portrait tiles have zero bottom seam */
 body.us-page {
   --void: #050506;
+}
+
+/* Pure CHOAM #050506 ground on /download + frosted-platinum controls */
+body.dl-page {
+  --night: #050506;
+  background: var(--night);
+}
+body.dl-page .dl .dlbtn {
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 20px;
+  gap: 12px;
+  border: 1px solid rgba(234, 238, 242, 0.34);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
+}
+body.dl-page .dl .dlbtn .os-rec[hidden] {
+  display: none;
+}
+body.dl-page .dl .dlbtn.is-rec {
+  border-color: rgba(234, 238, 242, 0.78);
+  background: rgba(234, 238, 242, 0.04);
+}
+body.dl-page .dl .dlbtn.dlbtn-sub {
+  height: 44px;
+  min-height: 44px;
+  border-color: rgba(234, 238, 242, 0.22);
+  font-size: 13px;
+}
+.dl .dlbtn .os-rec {
+  font-family: 'IBM Plex Mono', 'CHOAM Sans', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #D9A362;
+}
+:lang(ko) .dl .dlbtn .os-rec,
+:lang(ja) .dl .dlbtn .os-rec,
+:lang(zh-TW) .dl .dlbtn .os-rec {
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.dl .dlbtn small {
+  color: rgba(216, 223, 230, 0.56);
+  font-weight: 420;
+  letter-spacing: 0.08em;
+}
+.dl .dl-sub {
+  color: rgba(216, 223, 230, 0.66);
+}
+.dl .dl-trust {
+  border-top-color: rgba(226, 232, 240, 0.12);
+  color: var(--bone);
+}
+.dl .dl-note {
+  color: rgba(212, 220, 230, 0.62);
+}
+.dl .dl-note a {
+  font-size: 13px;
+  font-weight: 420;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.72);
+  gap: 10px;
+}
+.dl .dl-note a::before {
+  background:
+    linear-gradient(#EAEEF2, #EAEEF2) left center / 0% 100% no-repeat,
+    rgba(226, 232, 240, 0.22);
+  transition: background-size 0.16s var(--ease-shutter);
+}
+.dl .dl-note a:hover {
+  color: #F4F7FA;
+}
+.dl .dl-note a:hover::before {
+  background-size: 100% 100%;
+}
+body.dl-page:lang(ko) .dl .dlbtn,
+body.dl-page:lang(ja) .dl .dlbtn,
+body.dl-page:lang(zh-TW) .dl .dlbtn {
+  letter-spacing: 0.05em;
+}
+:lang(ko) .dl .dl-sub,
+:lang(ko) .dl .dl-trust,
+:lang(ko) .dl .dl-note {
+  word-break: keep-all;
 }
 
 /* --------------------------------------------------------------------------
