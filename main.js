@@ -183,7 +183,7 @@
       ],
       ko: {
         status: 'v1.2.5 · 무료 데스크톱 에이전트 · 컴패니언',
-        headline: '천 하룻밤도 거뜬한 에이전트',
+        headline: '천하루밤도 거뜬한 에이전트',
         summary: '내가 어제 한 말을 잊지 않고, 옆에서 일도 거들어주며 수다 떨다 보면 어느새 정이 듭니다. 두뇌는 바꿔도 기억은 내 컴퓨터에 그대로 남는 무료 데스크톱 앱입니다.',
         description: [
           [
@@ -1087,15 +1087,16 @@
      Product names, CULTURE MUST FLOW and the copyright line stay as written in both languages. ---------- */
   const LANG_KEY = 'choam-lang';
   const html = document.documentElement;
-  const LANGS = ['ko', 'en', 'ja'];
+  const HAS_ZHTW = body.classList.contains('dl-page');
+  const LANGS = HAS_ZHTW ? ['ko', 'en', 'ja', 'zh-TW'] : ['ko', 'en', 'ja'];
   const norm = v => (LANGS.includes(v) ? v : 'en');
   let lang = norm(html.lang);
   const ko = () => lang === 'ko';
-  /* L(en, ko, ja): the current language's string; Japanese falls back to English only where none is given */
-  const L = (en, k, j) => (lang === 'ko' ? k : lang === 'ja' && j != null ? j : en);
+  /* L(en, ko, ja, zhTW): the current language's string; falls back to English where none is given */
+  const L = (en, k, j, tw) => (lang === 'ko' ? k : lang === 'ja' && j != null ? j : lang === 'zh-TW' && tw != null ? tw : en);
   const tr = (p, f) => (lang !== 'en' && p[lang] && p[lang][f] != null ? p[lang][f] : p[f]);
-  /* a field with Ko / Ja variants on the same object: alt / altKo / altJa, cap / capKo / capJa ... */
-  const pick = (o, f) => (lang === 'ko' && o[f + 'Ko']) || (lang === 'ja' && o[f + 'Ja']) || o[f];
+  /* a field with Ko / Ja / ZhTw variants on the same object: alt / altKo / altJa / altZhTw ... */
+  const pick = (o, f) => (lang === 'ko' && o[f + 'Ko']) || (lang === 'ja' && o[f + 'Ja']) || (lang === 'zh-TW' && o[f + 'ZhTw']) || o[f];
   /* names across languages: 선잠 DOZE stays unified everywhere; sub_ja renders どんぐり旅館 in Japanese */
   const nameOf = (p, base = p.title) => (lang === 'ja' && p.title_ja) || base;
   const subOf = p => (lang === 'ja' && p.sub_ja) || p.title_ko;
@@ -1120,9 +1121,9 @@
     `${T} ${l}`,
     l === 'お問い合わせ' ? `${T}について${l}` : l === 'ドキュメント・導入' ? `${T} の${l}` : `${T}を${l}`
   );
-  /* static text and labels already in the HTML: [selector, attribute or '' for text, Korean, Japanese] */
+  /* static text and labels already in the HTML: [selector, attribute or '' for text, Korean, Japanese, Traditional Chinese] */
   const UI_KO = [
-    ['.brand', 'aria-label', 'CHOAM 홈', 'CHOAM ホーム'],
+    ['.brand', 'aria-label', 'CHOAM 홈', 'CHOAM ホーム', 'CHOAM 首頁'],
     ['.intro-meta span:nth-child(1)', '', '스튜디오', 'スタジオ'],
     ['.intro-meta span:nth-child(2)', '', '서울', 'ソウル'],
     ['.intro-meta span:nth-child(3)', '', '2026년 설립', '2026年設立'],
@@ -1133,15 +1134,18 @@
     ['[data-prev]', '', '이전', '前へ'],
     ['[data-next]', '', '다음', '次へ'],
     ['[data-details]', '', '자세히', '詳しく'],
-    ['.foot a[href="mailto:mino@choam.studio"]', '', '문의', 'お問い合わせ'],
-    ['.dl .sch-icon', 'alt', 'Scheherazade 앱 아이콘', 'Scheherazade のアプリアイコン'],
-    ['.dl .cap-line', '', (PROJECTS.find(x => x.id === 'scheherazade') || PROJECTS[0]).ko.headline, (PROJECTS.find(x => x.id === 'scheherazade') || PROJECTS[0]).ja.headline],
-    ['.dlbtn[data-os="mac"] small', '', 'Apple 실리콘', 'Apple シリコン'],
-    ['.dlbtn[data-os="win"] small', '', '설치 파일', 'インストーラー'],
-    ['.dl-note [data-note]', '', '쓰던 Claude·ChatGPT·Antigravity(Gemini) 구독이나 Ollama, API 키를 그대로 연결해 쓰세요. 두뇌를 바꿔도 내 컴퓨터의 기억은 그대로 남습니다.', '普段お使いの Claude・ChatGPT・Antigravity（Gemini）のサブスクや Ollama、API キーをそのまま接続できます。頭脳を切り替えても手元の記憶はそのまま残ります。'],
-    ['.dl-note [data-dl-guide]', '', '설치 방법', 'インストール方法'],
-    ['.dl-note [data-dl-all]', '', '전체 릴리스', 'すべてのリリース']
-  ].flatMap(([sel, attr, k, j]) => [...document.querySelectorAll(sel)].map(el => ({ el, attr, k, j, en: attr ? el.getAttribute(attr) : el.textContent })));
+    ['.foot a[href="mailto:mino@choam.studio"]', '', '문의', 'お問い合わせ', '聯絡'],
+    ['.dl .sch-icon', 'alt', 'Scheherazade 앱 아이콘', 'Scheherazade のアプリアイコン', 'Scheherazade 應用程式圖示'],
+    ['.dl .cap-line', '', '천하루밤도 거뜬한 에이전트', '千一夜も軽やかにこなすエージェント', '千零一夜也能從容應對的代理'],
+    ['.dl .dl-sub', '', '내 컴퓨터에 기억을 두고 실제 작업까지 처리하는 로컬 AI 에이전트.', '自分のPCに記憶を残し、実際の作業までこなすローカルAIエージェント。', '把記憶留在你的電腦裡，幫你完成實際工作的本地端 AI 代理。'],
+    ['.dl .dl-trust', '', '무료 · 가입 없음 · Apple 공증 및 Windows 서명 완료', '無料 · 登録不要 · Apple公証およびWindows署名済み', '免費 · 免註冊帳號 · Apple 公證與 Windows 數位簽章完成'],
+    ['.dl .dl-more-label', '', '다른 플랫폼', 'その他の環境', '其他平台'],
+    ['.dlbtn[data-os="mac"] small', '', 'Apple 실리콘', 'Apple シリコン', 'Apple 晶片'],
+    ['.dlbtn[data-os="win"] small', '', '설치 파일', 'インストーラー', '安裝程式'],
+    ['.dl-note [data-note]', '', '쓰던 ChatGPT, Claude, Gemini 구독이나 무료 모델을 바로 연결해 쓸 수 있습니다. 기억은 내 컴퓨터에만 남습니다.', 'お使いのChatGPT・Claude・Geminiや無料モデルをそのまま接続できます。記憶は自分のPCだけに保存されます。', '直接連上你原本的 ChatGPT、Claude、Gemini 訂閱或免費模型就能用。所有記憶都只留在你自己的電腦裡。'],
+    ['[data-dl-guide]', '', '설치 방법', 'インストール方法', '安裝教學'],
+    ['[data-dl-all]', '', '전체 릴리스', 'すべてのリリース', '所有版本']
+  ].flatMap(([sel, attr, k, j, tw]) => [...document.querySelectorAll(sel)].map(el => ({ el, attr, k, j, tw, en: attr ? el.getAttribute(attr) : el.textContent })));
 
   /* Canonical <title> dictionaries for all 16 official routes + /404 */
   const TITLE_EN = {
@@ -1201,6 +1205,9 @@
     '/people/magi': 'MAGI | CHOAM',
     '/404': 'ページが見つかりません | CHOAM'
   };
+  const TITLE_ZHTW = {
+    '/download': '下載 Scheherazade | CHOAM'
+  };
   const titleEn = document.title;
   const routeKey = (() => {
     if (body.dataset.page === '404' || body.classList.contains('notfound-page')) return '/404';
@@ -1224,7 +1231,8 @@
     <ul class="lang-menu" id="lang-menu">
       <li><button class="lang-opt" type="button" data-set-lang="ko" lang="ko">한국어<b>KR</b></button></li>
       <li><button class="lang-opt" type="button" data-set-lang="en" lang="en">English<b>ENG</b></button></li>
-      <li><button class="lang-opt" type="button" data-set-lang="ja" lang="ja">日本語<b>JP</b></button></li>
+      <li><button class="lang-opt" type="button" data-set-lang="ja" lang="ja">日本語<b>JP</b></button></li>${HAS_ZHTW ? `
+      <li><button class="lang-opt" type="button" data-set-lang="zh-TW" lang="zh-TW">繁中<b>TW</b></button></li>` : ''}
     </ul>`;
   if (mast) mast.appendChild(picker); /* added by script so a page without it never shows a switch that does nothing */
   const langBtn = picker.querySelector('[data-lang-toggle]');
@@ -1233,10 +1241,10 @@
   const applyLang = (next, save) => {
     lang = norm(next);
     html.lang = lang;
-    UI_KO.forEach(({ el, attr, k, j, en }) => { const v = L(en, k, j); if (attr) el.setAttribute(attr, v); else el.textContent = v; });
-    document.title = routeKey ? L(TITLE_EN[routeKey] || titleEn, TITLE_KO[routeKey] || titleEn, TITLE_JA[routeKey] || titleEn) : titleEn;
-    picker.querySelector('[data-lang-name]').textContent = L('Language ', '언어 ', '言語 ');
-    picker.querySelector('[data-lang-cur]').textContent = L('ENG', 'KR', 'JP');
+    UI_KO.forEach(({ el, attr, k, j, tw, en }) => { const v = L(en, k, j, tw); if (attr) el.setAttribute(attr, v); else el.textContent = v; });
+    document.title = routeKey ? L(TITLE_EN[routeKey] || titleEn, TITLE_KO[routeKey] || titleEn, TITLE_JA[routeKey] || titleEn, TITLE_ZHTW[routeKey] || titleEn) : titleEn;
+    picker.querySelector('[data-lang-name]').textContent = L('Language ', '언어 ', '言語 ', '語言 ');
+    picker.querySelector('[data-lang-cur]').textContent = L('ENG', 'KR', 'JP', 'TW');
     opts.forEach(o => { if (o.dataset.setLang === lang) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
     relabel.forEach(f => f());
     if (save) try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked: this page still switches */ }
@@ -1272,7 +1280,7 @@
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
     let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch (err) { /* blocked */ }
-    if (saved && saved !== lang) applyLang(saved, false);
+    if (saved && norm(saved) !== lang) applyLang(saved, false);
   });
 
   /* ---------- shared Works / About disclosure (every page) ----------
@@ -1364,20 +1372,20 @@
   const pageLangs = [...document.querySelectorAll('[data-page-lang]')];
   pageLangs.forEach(b => b.addEventListener('click', () => applyLang(b.dataset.pageLang, true)));
   relabel.push(() => {
-    siteNav.setAttribute('aria-label', L('Main navigation', '주요 탐색', 'メインナビゲーション'));
-    siteNav.querySelector('[data-nav-philosophy]').textContent = L('Philosophy', '철학', '哲学');
-    siteNav.querySelector('[data-nav-us]').textContent = L('Us', '팀', 'チーム');
-    siteNav.querySelector('[data-nav-contact]').textContent = L('Contact', '문의', 'お問い合わせ');
+    siteNav.setAttribute('aria-label', L('Main navigation', '주요 탐색', 'メインナビゲーション', '主要導覽'));
+    siteNav.querySelector('[data-nav-philosophy]').textContent = L('Philosophy', '철학', '哲学', '理念');
+    siteNav.querySelector('[data-nav-us]').textContent = L('Us', '팀', 'チーム', '團隊');
+    siteNav.querySelector('[data-nav-contact]').textContent = L('Contact', '문의', 'お問い合わせ', '聯絡');
     siteNav.querySelectorAll('[data-nav-name]').forEach(el => {
       const p = PROJECTS.find(p => p.id === el.dataset.navName);
       el.textContent = p.id === 'seonjam'
         ? '선잠 DOZE'
         : p.id === 'art'
           ? p.title
-          : L(p.title, p.title_ko || p.title, p.sub_ja || p.title);
+          : L(p.title, p.title_ko || p.title, p.sub_ja || p.title, p.title);
     });
     pageLangs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pageLang === lang)));
-    document.querySelectorAll('[data-philo-langs]').forEach(g => g.setAttribute('aria-label', L('Language', '언어', '言語')));
+    document.querySelectorAll('[data-philo-langs]').forEach(g => g.setAttribute('aria-label', L('Language', '언어', '言語', '語言')));
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -1396,10 +1404,10 @@
   const REL_PAGE = `${REL_REPO}/releases/latest`;
   const REL_API = 'https://api.github.com/repos/CHOAM-CO/scheherazade-releases/releases/latest';
   const OSES = [
-    { os: 'mac', name: 'Mac', detail: 'Apple silicon', detailKo: 'Apple 실리콘', detailJa: 'Apple シリコン', file: /^Scheherazade-[^/]+-arm64\.dmg$/ },
-    { os: 'win', name: 'Windows', detail: 'Installer', detailKo: '설치 파일', detailJa: 'インストーラー', file: /^Scheherazade-Setup-[^/]+\.exe$/ },
-    { os: 'linux', name: 'Linux', detail: 'x86_64 AppImage', detailKo: 'x86_64 AppImage', detailJa: 'x86_64 AppImage', file: /^Scheherazade-[^/]+-x86_64\.AppImage$/ },
-    { os: 'win-portable', name: 'Windows portable', nameKo: 'Windows 포터블', nameJa: 'Windows ポータブル', detail: 'USB ZIP, NTFS', detailKo: 'USB용 ZIP, NTFS', detailJa: 'USB用 ZIP、NTFS', optional: true, file: /^Scheherazade-Portable-[^/]+-win-x64\.zip$/ }
+    { os: 'mac', name: 'Mac', detail: 'Apple silicon', detailKo: 'Apple 실리콘', detailJa: 'Apple シリコン', detailZhTw: 'Apple 晶片', file: /^Scheherazade-[^/]+-arm64\.dmg$/ },
+    { os: 'win', name: 'Windows', detail: 'Installer', detailKo: '설치 파일', detailJa: 'インストーラー', detailZhTw: '安裝程式', file: /^Scheherazade-Setup-[^/]+\.exe$/ },
+    { os: 'linux', name: 'Linux', detail: 'x86_64 AppImage', detailKo: 'x86_64 AppImage', detailJa: 'x86_64 AppImage', detailZhTw: 'x86_64 AppImage', file: /^Scheherazade-[^/]+-x86_64\.AppImage$/ },
+    { os: 'win-portable', name: 'Windows portable', nameKo: 'Windows 포터블', nameJa: 'Windows ポータブル', nameZhTw: 'Windows 免安裝版', detail: 'USB ZIP, NTFS', detailKo: 'USB용 ZIP, NTFS', detailJa: 'USB用 ZIP、NTFS', detailZhTw: 'USB ZIP, NTFS', optional: true, file: /^Scheherazade-Portable-[^/]+-win-x64\.zip$/ }
   ];
   /* phones, tablets and ChromeOS get no recommendation: none of these installers runs there */
   const myOS = (() => {
@@ -1421,12 +1429,12 @@
       if (d) d.textContent = pick(o, 'detail');
       const nm = a.querySelector('[data-os-name]'); if (nm) nm.textContent = pick(o, 'name');
       a.classList.toggle('is-rec', o.os === myOS);
-      if (rec) { rec.hidden = o.os !== myOS; rec.textContent = L('Recommended', '추천', 'おすすめ'); }
+      if (rec) { rec.hidden = o.os !== myOS; rec.textContent = L('Recommended', '추천', 'おすすめ', '推薦'); }
     });
     root.querySelectorAll('[data-rel-ver]').forEach(el => { el.textContent = rel.tag; });
     root.querySelectorAll('[data-rel-note]').forEach(el => {
       el.hidden = rel.state !== 'failed';
-      el.textContent = L('GitHub didn’t answer, so each choice opens the latest release page.', 'GitHub에 연결하지 못해 각 버튼이 릴리스 페이지로 이동합니다.', 'GitHub に接続できなかったため、各ボタンを押すと最新リリースのページが開きます。');
+      el.textContent = L('GitHub didn’t answer, so each choice opens the latest release page.', 'GitHub에 연결하지 못해 각 버튼이 릴리스 페이지로 이동합니다.', 'GitHub に接続できなかったため、各ボタンを押すと最新リリースのページが開きます。', '無法連線至 GitHub，每個按鈕將改開最新版本頁面。');
     });
   };
   /* release.json (same origin, refreshed by .github/workflows/release-json.yml) is read first. The GitHub API is only the
@@ -1491,6 +1499,8 @@
       a.dataset.relOs = a.dataset.os;
       (a.querySelector('small') || a).insertAdjacentHTML(a.querySelector('small') ? 'beforebegin' : 'beforeend', '<em class="os-rec" data-os-rec hidden></em>');
     });
+    const dlMore = dlBtns.querySelector('.dl-more');
+    if (dlMore && myOS === 'linux') dlMore.open = true;
     relViews.add(document.querySelector('.dl-body'));
     loadRel();
   }
