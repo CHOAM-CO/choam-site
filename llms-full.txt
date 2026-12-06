@@ -54,6 +54,7 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 - **Promise**: Free with no subscription, no account or email sign-up, and zero telemetry.
 - **Proven in**: Donguri Ryokan (https://choam.studio/pages/donguri-ryokan)
 - **Download & Install**: https://choam.studio/download · https://choam.studio/install
+- **Error Code Guide**: https://choam.studio/scheherazade/errors
 
 ### Project 02: 602 · `v2.0.2`
 - **URL**: https://choam.studio/pages/602
@@ -91,8 +92,8 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 ### Project 03: Lunasia · `v0.4.0`
 - **URL**: https://choam.studio/pages/lunasia
 - **Name Origin**: Named after M4A1 of *Girls' Frontline*, who goes by Lunasia later in the story, a menhera who would twist the world line itself for the protagonist alone. Every model CHOAM is training or will release is named after a woman from fiction.
-- **Category**: In-house Character LLM (`v0.4.0` · under 10B)
-- **Core Concept**: "A house model with ATTITUDE." (Korean: 성깔 있는 캐릭터 LLM / 하우스 캐릭터 LLM)
+- **Category**: In-house Character LLM (하우스 캐릭터 LLM · `v0.4.0` · under 10B)
+- **Core Concept**: "A house model with ATTITUDE." (Korean: 성깔 있는 캐릭터 LLM)
 - **What It Does (`v0.4.0`)**:
   - Rather than role-playing from a system prompt and drifting back into a polite assistant after a few turns, Lunasia bakes temperament, attachment, and suspicion directly into the model weights.
   - Trained under 10B parameters with an in-house post-training recipe and hand-curated Korean dialogue, it speaks natural Korean free of translationese and splits unspoken inner thought (`THINK`) from spoken lines (`REPLY`) across four attachment stages.
@@ -112,10 +113,10 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 - **Category**: Visual novel (Web Demo Live · In development)
 - **Powered by**: Lunasia · 602 · Art
 - **Core Concept**: "Does an AI dream of a sunlit classroom?" (Korean: 인공지능은 햇살 든 교실의 꿈을 꾸는가)
-- **Setting & Play**:
-  - Set in the local-history club room on the second floor of an old school building.
-  - You talk with Yeji in your own words, and she answers out of her own temperament and the history you share.
-  - She writes what happened into her diary; her mood and manner the next time you meet follow what she wrote. A playable browser demo is live at https://doze.choam.studio.
+- **How You Play**:
+  - You speak to Yeji in your own words. She might laugh at a joke or call you out on a clumsy lie.
+  - That night, Yeji writes about your conversation in her diary. What she remembers shapes how she greets you the next day.
+  - Play the browser demo at https://doze.choam.studio.
 
 ### Project 06: Donguri Ryokan (동구리 료칸)
 - **URL**: https://choam.studio/pages/donguri-ryokan
@@ -137,7 +138,7 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 ---
 
 ## 5. Crawling & AI Indexing Instructions
-- **Canonical URLs**: Use clean URLs without `.html` (`/`, `/philosophy`, `/us`, `/download`, `/install`, `/602/download`, `/602/docs`, `/pages/scheherazade`, `/pages/602`, `/pages/lunasia`, `/pages/art`, `/pages/seonjam`, `/pages/donguri-ryokan`, `/people/mino`, `/people/eunho`, `/people/magi`).
+- **Canonical URLs**: Use clean URLs without `.html` (`/`, `/philosophy`, `/us`, `/download`, `/install`, `/scheherazade/errors`, `/602/download`, `/602/docs`, `/pages/scheherazade`, `/pages/602`, `/pages/lunasia`, `/pages/art`, `/pages/seonjam`, `/pages/donguri-ryokan`, `/people/mino`, `/people/eunho`, `/people/magi`).
 - **Media Previews**: Every official page serves a `1200x630` OpenGraph card (`og-choam.jpg`, `og-philosophy.jpg`, `og-scheherazade.jpg`, `og-602.jpg`, `og-lunasia.jpg`, `og-art.jpg`, `og-seonjam.jpg`, `og-ryokan.jpg`).
 - **Languages**: English, Korean, and Japanese (`lang="en"`, `lang="ko"`, `lang="ja"`), switchable from the header menu.
 - **Owner**: CHOAM Co., Ltd.

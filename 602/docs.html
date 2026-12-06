@@ -306,8 +306,8 @@
 
         <h3 class="p602-h3">핵심 설계 원칙</h3>
         <ul>
-          <li><strong>로컬 마크다운 폴더 집필 (Git 친화적 구조)</strong>: 원고는 <code>project.json</code>, 전역 선언 파일 <code>declarations.md</code>, 장면별 원고 <code>events/*.md</code>, 다국어 번역 표 <code>translations.json</code>이 담긴 일반 폴더입니다. 별도 서버나 데이터베이스 없이 바로 글을 쓰고 Git으로 버전을 관리할 수 있습니다.</li>
-          <li><strong>호스트가 부를 때만 도는 결정론적 실행</strong>: 602 Story Engine은 백그라운드 스레드나 자체 틱 루프를 돌리지 않습니다. 마크다운 분석(<code>story_v2_analyze</code>), 1턴 시뮬레이션(<code>story_v2_simulate</code> / <code>story_v2_execute_play</code>), 정적 진단(<code>story_v2_check</code>), 역방향 도달 경로 계산(<code>story_v2_reach</code>) 모두 호스트가 호출한 순간에만 돌며, 입력이 같으면 언제나 똑같은 결과를 돌려줍니다.</li>
+          <li><strong>로컬 마크다운 폴더에서 원고 쓰기 (Git 친화적 구조)</strong>: 원고는 <code>project.json</code>, 전역 선언 파일 <code>declarations.md</code>, 장면별 원고 <code>events/*.md</code>, 다국어 번역 표 <code>translations.json</code>이 담긴 일반 폴더입니다. 별도 서버나 데이터베이스 없이 바로 글을 쓰고 Git으로 버전을 관리할 수 있습니다.</li>
+          <li><strong>호스트가 호출할 때만 실행</strong>: 602 Story Engine은 백그라운드 스레드나 자체 틱 루프를 돌리지 않습니다. 마크다운 분석(<code>story_v2_analyze</code>), 1턴 시뮬레이션(<code>story_v2_simulate</code> / <code>story_v2_execute_play</code>), 정적 진단(<code>story_v2_check</code>), 역방향 도달 경로 계산(<code>story_v2_reach</code>) 모두 호스트가 호출한 순간에만 돌며, 입력이 같으면 언제나 똑같은 결과를 돌려줍니다.</li>
           <li><strong>에디터와 런타임이 공유하는 단일 엔진 코어</strong>: 데스크톱 앱인 602 Studio와 게임 클라이언트에 넣는 네이티브 라이브러리가 똑같은 C11 엔진 코어를 씁니다. 스튜디오의 1턴 플레이어에서 확인한 분기, 인터럽트, 외부 계약 결과는 실제 게임 빌드(<code>.602.json</code> 런타임 번들)에서도 한 치의 차이 없이 그대로 움직입니다.</li>
           <li><strong>줄 밀림 없는 AI 에이전트 협업 (Hashline + Base Revision)</strong>: 줄 내용에서 뽑은 2글자 체크섬 <code>hashline</code>(예: <code>14#K2</code>)과 파일 리비전 해시(<code>base_revision</code>)를 함께 대조합니다. 사람 작가와 로컬 MCP 에이전트(Claude Desktop, Claude Code, Cursor, Codex 등)가 같은 원고를 함께 고쳐도 줄 번호가 밀리거나 남의 수정을 덮어쓰는 사고를 막아 줍니다.</li>
         </ul>
@@ -470,18 +470,18 @@
       <div data-lang-block="ko" lang="ko">
         <h2 class="p602-h2">02 · 설치와 링크 가이드</h2>
         <h3 class="p602-h3">1) SHA-256 체크섬 확인과 602 Studio 실행</h3>
-        <p>내려받은 설치 파일과 <code>.sha256</code> 파일을 같은 폴더에 두고 아래 명령으로 무결성을 확인할 수 있습니다. macOS 배포판(<code>.dmg</code>와 엔진 바이너리)은 모두 Apple Developer ID 코드 서명과 공증(Notarization)을 마쳤습니다.</p>
-<pre class="inst-code p602-code"><code># macOS (arm64) 무결성 검증 및 마운트
+        <p>내려받은 설치 파일과 <code>.sha256</code> 파일을 같은 폴더에 두고 아래 명령으로 설치 파일의 해시값을 확인할 수 있습니다. macOS 배포판(<code>.dmg</code>와 엔진 바이너리)은 모두 Apple Developer ID 코드 서명과 공증(Notarization)을 마쳤습니다.</p>
+<pre class="inst-code p602-code"><code># macOS (arm64) 해시값 확인 후 마운트
 shasum -a 256 -c 602-Studio-v2.0.2-macos-arm64.dmg.sha256
 hdiutil attach 602-Studio-v2.0.2-macos-arm64.dmg
 cp -R "/Volumes/602 Studio/602 Studio.app" /Applications/
 
-# Windows (x86_64 PowerShell) 무결성 검증 및 설치 프로그램 실행
+# Windows (x86_64 PowerShell) 해시값 확인 후 설치 프로그램 실행
 Get-FileHash .\602-Studio-v2.0.2-windows-x86_64-setup.exe -Algorithm SHA256
 .\602-Studio-v2.0.2-windows-x86_64-setup.exe
 &amp; "$env:LOCALAPPDATA\Programs\602 Studio\602-studio.exe" --smoke-test
 
-# Linux (x86_64) 무결성 검증 및 실행
+# Linux (x86_64) 해시값 확인 후 실행
 sha256sum -c 602-Studio-v2.0.2-linux-x86_64.zip.sha256
 unzip -q 602-Studio-v2.0.2-linux-x86_64.zip
 ./602-Studio-linux-x86_64/602-studio --smoke-test
@@ -2307,7 +2307,7 @@ public static class StoryEngineV2
         </ul>
 
         <h3 class="p602-h3">2) 로컬 MCP 서버 (<code>602-studio --mcp</code>)와 원클릭 스킬 설치</h3>
-        <p>602 Studio 상단 툴바에서 <strong>AI 에이전트 연동 / 스킬 설치</strong> 버튼을 누르면 Claude Desktop, Claude Code, Cursor, Codex 같은 로컬 AI 도구에 <code>602-studio --mcp</code> 서버와 전용 집필 스킬(<code>602-studio</code>)이 한 번에 등록됩니다. 설정 파일을 직접 적어 넣을 때는 아래 예시를 참고하세요.</p>
+        <p>602 Studio 상단 툴바에서 <strong>AI 에이전트 연동 / 스킬 설치</strong> 버튼을 누르면 Claude Desktop, Claude Code, Cursor, Codex 같은 로컬 AI 도구에 <code>602-studio --mcp</code> 서버와 원고 편집용 스킬(<code>602-studio</code>)이 한 번에 등록됩니다. 설정 파일을 직접 적어 넣을 때는 아래 예시를 참고하세요.</p>
 <pre class="inst-code p602-code"><code>{
   "mcpServers": {
     "602-studio": {
@@ -2641,7 +2641,7 @@ public static class StoryEngineV2
         <div data-release-history>
           <h3 class="p602-h3">602 v2.0.0 주요 변경점</h3>
           <ul>
-            <li><strong>로컬 마크다운 폴더 기반 집필 구조</strong>: <code>project.json</code>, <code>declarations.md</code>, <code>events/*.md</code>, <code>translations.json</code>이 담긴 일반 폴더나 <code>.602.zip</code> 아카이브로 원고를 쓰고, 배포할 때는 작가 메모(<code>//</code>)를 뺀 단일 <code>.602.json</code> 런타임 번들로 컴파일합니다.</li>
+            <li><strong>로컬 마크다운 폴더에서 원고 쓰기</strong>: <code>project.json</code>, <code>declarations.md</code>, <code>events/*.md</code>, <code>translations.json</code>이 담긴 일반 폴더나 <code>.602.zip</code> 아카이브로 원고를 쓰고, 배포할 때는 작가 메모(<code>//</code>)를 뺀 단일 <code>.602.json</code> 런타임 번들로 컴파일합니다.</li>
             <li><strong>C ABI v2 (<code>story_engine_v2.h</code>)</strong>: 마크다운 원문을 바로 다루는 Group B 함수 5종(<code>story_v2_hashline</code>, <code>story_v2_analyze</code>, <code>story_v2_simulate</code>, <code>story_v2_reach</code>, <code>story_v2_free</code>)과 구조화된 프로젝트·번들 JSON을 다루는 Group A 함수 5종(<code>story_v2_compute_hash</code>, <code>story_v2_execute_play</code>, <code>story_v2_check</code>, <code>story_v2_summarize_scene</code>, <code>story_v2_free_string</code>)으로 정리했습니다.</li>
             <li><strong>602 Studio v2.0.0 데스크톱 워크스페이스</strong>: 3단 레이아웃, 4글자 배지 레일과 자동 줄바꿈 내어쓰기(Hanging Indent), 1턴 시뮬레이션 플레이어, 5블록 Choicebox 시뮬레이션 설정, 역방향 도달 추적(Backward Reachability), 1:1 줄 해시 번역 뷰를 담았습니다.</li>
             <li><strong>로컬 MCP 서버 (<code>--mcp</code>)와 <code>hashline</code> 편집</strong>: 로컬 MCP 도구 8종과 <code>hashline</code> + <code>base_revision</code> 대조 방식으로 줄 밀림 걱정 없이 AI 에이전트와 함께 원고를 다듬을 수 있습니다.</li>

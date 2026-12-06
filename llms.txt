@@ -79,6 +79,7 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - Us (People: MINO, CAYDE, MAGI): https://choam.studio/us
 - Scheherazade Downloads: https://choam.studio/download
 - How to Install Scheherazade: https://choam.studio/install
+- Scheherazade Error Code Guide: https://choam.studio/scheherazade/errors
 - 602 Developer Downloads & License: https://choam.studio/602/download
 - 602 Technical Documentation: https://choam.studio/602/docs
 - Full Documentation for LLMs: https://choam.studio/llms-full.txt
