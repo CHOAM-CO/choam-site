@@ -150,7 +150,7 @@
 
 .deck {
   border-top: 1px solid rgba(226, 232, 240, 0.08) !important;
-  gap: 28px;
+  gap: 20px;
 }
 
 .now-num {
@@ -172,20 +172,20 @@
 }
 
 .foot {
-  gap: 26px;
-  font-size: 11.5px;
+  gap: 16px;
+  font-size: 11px;
   font-weight: 420;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.10em;
   color: rgba(202, 211, 220, 0.34);
 }
 .foot a {
   font-weight: 480;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: rgba(216, 223, 230, 0.56);
 }
 
 .next-ch {
-  padding-left: 26px;
+  padding-left: 20px;
   border-left: 1px solid rgba(226, 232, 240, 0.10);
 }
 .next-ch small {
@@ -300,6 +300,22 @@
 .nav-row li:last-child .nav-entry,
 .lang-menu li:last-child .lang-opt,
 .get-opt:last-of-type {
+  border-bottom-color: transparent;
+}
+.nav-socials {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(226, 232, 240, 0.08);
+}
+.nav-sub-title {
+  margin-bottom: 8px;
+}
+.nav-social-link {
+  padding: 10px 8px 10px 14px;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+}
+.nav-social-grid li:nth-last-child(-n+2) .nav-entry {
   border-bottom-color: transparent;
 }
 
@@ -1231,7 +1247,13 @@ body.dl-page:lang(zh-TW) .dl .dlbtn {
   .nav-panel {
     border-left: 0 !important;
     border-right: 0 !important;
+    width: auto;
     padding: 22px 24px;
+  }
+  .nav-social-link {
+    min-height: 44px;
+    padding: 11px 8px 11px 14px;
+    font-size: 14px;
   }
   :is(.v21-cta, .plate .cap-acts .prod-act, .prod .prod-act, .dlbtn) {
     height: 44px;

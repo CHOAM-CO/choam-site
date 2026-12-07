@@ -369,6 +369,10 @@ input[type="range"]::-moz-range-thumb {
 .nav-pending small { font-size: 12px; font-weight: 450; letter-spacing: 0.06em; color: var(--ash); }
 .nav-entry:focus-visible { outline-offset: 2px; }
 :lang(ko) .nav-entry { letter-spacing: 0.02em; word-break: keep-all; }
+.nav-socials { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.nav-sub-title { margin-bottom: 8px; }
+.nav-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+.nav-social-link { min-height: 40px; padding: 8px 0 8px 10px; font-size: 14px; }
 
 .lang { flex: none; }
 .lang-btn {
@@ -453,7 +457,8 @@ input[type="range"]::-moz-range-thumb {
 .foot {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-shrink: 0;
+  gap: 16px;
   margin-left: auto;
   font-size: 12px;
   font-weight: 500;
@@ -485,6 +490,9 @@ input[type="range"]::-moz-range-thumb {
 .next-ch span { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; transition: color var(--dur-2) var(--ease-ui); }
 .next-ch:hover span { color: var(--ember); }
 .next-ch[hidden] { display: none; }
+@media (max-width: 1360px) {
+  .deck:not(.dl-foot) .foot .foot-sns-ext { display: none; }
+}
 
 /* ---------- Continuous Vertical Track & Plates ---------- */
 html:has(body.v) { background: var(--void); }
@@ -2110,6 +2118,9 @@ body.notfound-page,
   }
   .motto { display: none; }
   .index-rail { display: none; }
+  .deck:not(.dl-foot) .foot .foot-sns { display: none; }
+  .deck.dl-foot .foot { flex-shrink: 1; min-width: 0; max-width: 100%; flex-wrap: wrap; white-space: normal; justify-content: flex-end; gap: 2px 14px; }
+  .deck.dl-foot { height: auto; min-height: var(--deck-h); padding-top: 8px; padding-bottom: 8px; }
 }
 
 /* Tablet (768px .. 1079px) and short-height desktop (<= 860px): unlock detail clipping */
@@ -2169,6 +2180,7 @@ body.notfound-page,
   }
   .nav-row + .nav-row { margin-top: 10px; padding-top: 10px; }
   .nav-entry { min-height: 52px; font-size: 16px; }
+  .nav-social-link { min-height: 44px; font-size: 14px; }
   .lang-btn { gap: 4px; min-width: 44px; min-height: 44px; font-size: 12px; letter-spacing: 0.08em; }
 
   .thread { display: flex; }
@@ -2191,11 +2203,17 @@ body.notfound-page,
     padding-bottom: 10px;
   }
   .deck.dl-foot .foot {
+    flex-shrink: 1;
+    min-width: 0;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
     white-space: normal;
     flex-wrap: wrap;
-    gap: 4px 14px;
+    gap: 2px 14px;
     line-height: 1.35;
   }
+  .deck.dl-foot .foot a { min-height: 32px; }
 
   .intro-title { top: calc(var(--mast-h) + (100% - var(--mast-h) - var(--deck-h)) * 0.17); }
   .intro-wm { font-size: 15.5vw; letter-spacing: 0.26em; margin-right: -0.26em; }

@@ -1308,6 +1308,10 @@
         <h2 class="nav-group-title" id="nav-about-title">About</h2>
         <ul class="nav-row nav-row-primary"><li><a class="nav-entry" href="${url('philosophy')}"${body.dataset.page === 'philosophy' ? ' aria-current="page"' : ''} data-nav-philosophy></a></li><li><a class="nav-entry" href="${url('us')}"${body.dataset.page === 'us' ? ' aria-current="page"' : ''} data-nav-us></a></li></ul>
         <ul class="nav-row"><li><a class="nav-entry" href="https://github.com/CHOAM-CO" target="_blank" rel="noopener">GitHub</a></li><li><a class="nav-entry" href="mailto:mino@choam.studio" data-nav-contact></a></li></ul>
+        <div class="nav-socials" aria-labelledby="nav-socials-title">
+          <h3 class="nav-group-title nav-sub-title" id="nav-socials-title" data-nav-channels>Channels</h3>
+          <ul class="nav-social-grid"><li><a class="nav-entry nav-social-link" href="https://x.com/microdurian" target="_blank" rel="noopener">X</a></li><li><a class="nav-entry nav-social-link" href="https://www.youtube.com/@choamstudio" target="_blank" rel="noopener">YouTube</a></li><li><a class="nav-entry nav-social-link" href="https://www.tiktok.com/@choamstudio" target="_blank" rel="noopener">TikTok</a></li><li><a class="nav-entry nav-social-link" href="https://www.instagram.com/microdurian/" target="_blank" rel="noopener">Instagram</a></li><li><a class="nav-entry nav-social-link" href="https://www.threads.com/@microdurian" target="_blank" rel="noopener">Threads</a></li><li><a class="nav-entry nav-social-link" href="https://www.pixiv.net/en/users/131647310" target="_blank" rel="noopener">pixiv</a></li></ul>
+        </div>
       </section>
     </div>`;
   if (mast) mast.insertBefore(siteNav, picker);
@@ -1376,6 +1380,7 @@
     siteNav.querySelector('[data-nav-philosophy]').textContent = L('Philosophy', '철학', '哲学', '理念');
     siteNav.querySelector('[data-nav-us]').textContent = L('Us', '팀', 'チーム', '團隊');
     siteNav.querySelector('[data-nav-contact]').textContent = L('Contact', '문의', 'お問い合わせ', '聯絡');
+    siteNav.querySelector('[data-nav-channels]').textContent = L('Channels', '채널', 'チャンネル', '頻道');
     siteNav.querySelectorAll('[data-nav-name]').forEach(el => {
       const p = PROJECTS.find(p => p.id === el.dataset.navName);
       el.textContent = p.id === 'seonjam'

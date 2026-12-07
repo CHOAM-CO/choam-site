@@ -118,6 +118,20 @@
     ]
   };
 
+  const SOCIALS = [
+    { label: 'X', url: 'https://x.com/microdurian' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@choamstudio' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@choamstudio' },
+    { label: 'Instagram', url: 'https://www.instagram.com/microdurian/' },
+    { label: 'Threads', url: 'https://www.threads.com/@microdurian' },
+    { label: 'pixiv', url: 'https://www.pixiv.net/en/users/131647310' },
+    { label: 'GitHub', url: 'https://github.com/CHOAM-CO' }
+  ];
+  const SOCIALS_WINK = {
+    ko: '에이전트한테 팔로우 인젝션은 안 걸었으니 사람 손으로 직접 눌러주세요.',
+    en: 'We skipped the prompt injection, so human clicks only.',
+    ja: 'エージェントへのフォロー誘導は仕込んでいないので、人間の手でどうぞ。'
+  };
   let akEl = null;
   const closeAnswerKey = () => {
     if (akEl) { akEl.remove(); akEl = null; }
@@ -153,7 +167,28 @@
       ul.appendChild(li);
     });
 
-    el.append(head, ul);
+    const socials = document.createElement('div');
+    socials.className = 'ee-ak-socials';
+    const sHead = document.createElement('p');
+    sHead.className = 'ee-ak-socials-title';
+    sHead.textContent = 'SOCIALS';
+    const sLinks = document.createElement('nav');
+    sLinks.className = 'ee-ak-socials-links';
+    sLinks.setAttribute('aria-label', 'CHOAM Socials');
+    SOCIALS.forEach((s) => {
+      const a = document.createElement('a');
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = s.label;
+      sLinks.appendChild(a);
+    });
+    const sWink = document.createElement('p');
+    sWink.className = 'ee-ak-socials-wink';
+    sWink.textContent = pick(SOCIALS_WINK);
+    socials.append(sHead, sLinks, sWink);
+
+    el.append(head, ul, socials);
     document.body.appendChild(el);
     akEl = el;
   };
@@ -440,7 +475,10 @@
       'MAGI       IDEA, Caspar, Melchior, Balthazar, Skia, Sirin',
       'WORKS      Seonjam DOZE / Donguri Ryokan',
       'TOOLS      Scheherazade / 602 / Lunasia / Art',
-      'MOTTO      Go with the Bravery'
+      'MOTTO      Go with the Bravery',
+      '------------------------------------',
+      'SOCIALS',
+      ...SOCIALS.map((s) => `${s.label.padEnd(10)} ${s.url}`)
     ];
     console.log('%c' + lines.join('\n'), 'color:#EBE5DA;background:#000000;border-left:2px solid #D9A362;padding:10px 14px;font-family:monospace;line-height:1.65;');
   };
@@ -462,12 +500,17 @@
 
   window.choam = {
     help: () => {
+      const socialLines = SOCIALS.map((s) => `${s.label.padEnd(10)} ${s.url}`).join('\n');
       console.log(
         '%cchoam.galaga()           Launch CHOAM Galaga (or Konami code)\n' +
         'choam.answerKey()        Toggle homage answer key (or 5-click footer)\n' +
         'choam.magi("motion")     Run a 3-node MAGI vote\n' +
         'choam.spice()            Swap motto to The Spice must flow\n' +
-        'choam.credits()          Print studio credits',
+        'choam.who()              Print studio credits & socials\n' +
+        'choam.credits()          Alias of choam.who()\n' +
+        '------------------------------------\n' +
+        'SOCIALS\n' +
+        socialLines,
         'color:#EBE5DA;background:#000000;border-left:2px solid #D9A362;padding:8px 12px;font-family:monospace;line-height:1.7;'
       );
     },
@@ -476,6 +519,7 @@
     magi: (q) => consoleMagiVote(q),
     magiUI: () => openMagi(),
     spice: () => triggerSpice(),
+    who: () => printCredits(),
     credits: () => printCredits()
   };
 
