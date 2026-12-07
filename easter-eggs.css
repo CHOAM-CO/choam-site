@@ -13,9 +13,11 @@ html.ee-spice-mode .intro-motto {
 .ee-answer-key {
   position: fixed;
   right: 22px;
-  bottom: 54px;
+  bottom: calc(var(--deck-h, 60px) + 14px);
   z-index: 9500;
-  width: min(380px, calc(100vw - 32px));
+  width: min(392px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--mast-h, 72px) - var(--deck-h, 60px) - 28px);
+  overflow-y: auto;
   background: #000000;
   color: #EBE5DA;
   border: 1px solid rgba(235, 229, 218, 0.18);
@@ -80,13 +82,57 @@ html.ee-spice-mode .intro-motto {
   margin-right: 7px;
   letter-spacing: 0.04em;
 }
+.ee-ak-socials {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(235, 229, 218, 0.14);
+}
+.ee-ak-socials-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #D9A362;
+}
+.ee-ak-socials-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.ee-ak-socials-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ash, rgba(235, 229, 218, 0.62));
+  text-decoration: none;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.ee-ak-socials-links a:hover,
+.ee-ak-socials-links a:focus-visible {
+  color: var(--ember, #D9A362);
+  border-bottom-color: var(--ember, #D9A362);
+  outline: none;
+}
+.ee-ak-socials-wink {
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(235, 229, 218, 0.48);
+  word-break: keep-all;
+}
 
 @media (max-width: 600px) {
   .ee-answer-key {
     right: 14px;
     left: 14px;
     width: auto;
-    bottom: 50px;
+    bottom: calc(var(--deck-h, 54px) + 12px);
   }
 }
 

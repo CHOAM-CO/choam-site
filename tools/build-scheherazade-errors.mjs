@@ -296,7 +296,8 @@ ${jsonLd}
 </script>
 <script>(function(){try{document.documentElement.classList.remove('no-js');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')document.documentElement.lang=l}catch(e){}})()</script>
 <link rel="preload" href="../assets/choam-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=v22-20261118a">
+<link rel="stylesheet" href="../style.css?v=v22-20261207a">
+<link rel="stylesheet" href="../polish.css?v=v22-20261207a">
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41a26481130d49e68d4af392c45ef969"}'></script>
 </head>
 <body class="philo-page err-page" data-page="scheherazade-errors">
@@ -324,9 +325,9 @@ ${data.groups.map((g) => renderGroup(g, copy, ids)).join('\n\n')}
 
   <p class="philo-close">${closingBlocks}</p>
 </main>
-<footer class="deck dl-foot"><span class="foot"><a href="https://github.com/CHOAM-CO" target="_blank" rel="noopener">GitHub</a><a href="mailto:mino@choam.studio">Contact</a><span>&copy; 2026 CHOAM Co., Ltd. All rights reserved.</span></span></footer>
+<footer class="deck dl-foot"><span class="foot"><a class="foot-sns" href="https://x.com/microdurian" target="_blank" rel="noopener">X</a><a class="foot-sns" href="https://www.youtube.com/@choamstudio" target="_blank" rel="noopener">YouTube</a><a class="foot-sns foot-sns-ext" href="https://www.instagram.com/microdurian/" target="_blank" rel="noopener">Instagram</a><a class="foot-sns foot-sns-ext" href="https://www.threads.com/@microdurian" target="_blank" rel="noopener">Threads</a><a class="foot-sns foot-sns-ext" href="https://www.tiktok.com/@choamstudio" target="_blank" rel="noopener">TikTok</a><a href="https://github.com/CHOAM-CO" target="_blank" rel="noopener">GitHub</a><a href="mailto:mino@choam.studio">Contact</a><span>&copy; 2026 CHOAM Co., Ltd. All rights reserved.</span></span></footer>
 <div class="grain" aria-hidden="true"></div>
-<script src="../main.js?v=v22-20261123c"></script>
+<script src="../main.js?v=v22-20261207a"></script>
 </body>
 </html>
 `;
