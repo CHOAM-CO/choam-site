@@ -799,9 +799,9 @@
         {
           kind: 'lun',
           mode: 'ship',
-          cap: 'How Lunasia 0.4.0 is built and runs right inside the game',
-          capKo: '설명 그림 · Lunasia 0.4.0이 게임 안에서 돌아가는 방식',
-          capJa: '説明図 · Lunasia 0.4.0 の仕組みとゲーム内での動作',
+          cap: 'How Lunasia 0.4.0 is built and how it runs',
+          capKo: '설명 그림 · Lunasia 0.4.0을 만든 방식과 돌아가는 방식',
+          capJa: '説明図 · Lunasia 0.4.0 の仕組みと動かし方',
           alt: 'How Lunasia is built as CHOAM’s house character LLM.',
           altKo: '초암의 캐릭터 LLM 루나시아를 만든 방식입니다.',
           altJa: 'CHOAM のキャラクター LLM Lunasia の仕組み。',
@@ -821,10 +821,10 @@
                 p: '처음 만났을 때의 어색한 거리감부터 기억이 쌓인 뒤의 집착까지, 사이가 가까워지는 과정이 모델 안에 그대로 들어 있습니다.'
               },
               {
-                k: '03 · 내 컴퓨터에서 바로 실행',
+                k: '03 · 지금 돌아가는 방식',
                 m: '',
-                h: '10B 미만의 가벼운 크기로 게임 안에서 바로 실행',
-                p: '외부 서버를 거치지 않고 내 컴퓨터의 게임 안에서 바로 돌아갑니다. 서버 응답을 기다릴 필요도 없고, 외부 검열 때문에 대사가 막힐 일도 없습니다.'
+                h: '10B 미만의 가벼운 크기, 설치 없이 브라우저에서 바로',
+                p: '무료 브라우저 체험판은 직접 파인튠한 경량 모델을 서버에서 API로 불러 써서, 설치 없이 바로 해 볼 수 있습니다. 본편과 12월 테크니컬 테스트용으로는 더 가볍고 빠른 모델을 준비해 두었습니다.'
               }
             ]
           },
@@ -844,10 +844,10 @@
                 p: 'From awkward first-meeting distance to obsession built on shared memories, the shift as you grow closer lives right inside the model.'
               },
               {
-                k: '03 · Runs right inside the game',
+                k: '03 · How it runs today',
                 m: '',
-                h: 'Lightweight under-10B model running on your PC',
-                p: 'Runs directly inside the game on your computer without calling external servers: no waiting on network replies, and no outside filters blocking lines.'
+                h: 'Lightweight under-10B model, playable in your browser',
+                p: 'The free browser demo calls a lightweight model we fine-tuned over an API, so there is nothing to install. A lighter, faster model is ready for the full game and the December technical test.'
               }
             ]
           },
@@ -867,10 +867,10 @@
                 p: '初対面のぎこちない距離感から記憶が重なった後の執着まで、距離が縮まっていく過程がモデルの中にそのまま入っています。'
               },
               {
-                k: '03 · 手元の PC でそのまま動く',
+                k: '03 · いまの動かし方',
                 m: '',
-                h: '10B 未満の軽さでゲームの中でそのまま動く',
-                p: '外部サーバーを呼ばずに手元のゲームのなかで直接動くため、通信待ちもなく、外部の検閲でセリフが止まることもありません。'
+                h: '10B 未満の軽さで、ブラウザからすぐ遊べる',
+                p: '無料のブラウザ体験版は、直接ファインチューニングした軽量モデルを API で呼び出しているので、インストールなしですぐ遊べます。本編と12月のテクニカルテスト向けには、さらに軽くて速いモデルを用意してあります。'
               }
             ]
           }
@@ -910,18 +910,18 @@
       title: '선잠 DOZE',
       status: 'Web Demo Live · In development',
       headline: 'Does an AI dream of a sunlit classroom?',
-      summary: 'Instead of picking from fixed choices, you speak in your own words. Casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day.',
+      summary: 'You speak in your own words, and pick from choices when it matters. Casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day.',
       description: [
-        'Rather than choosing a scripted reply, you say whatever comes to mind.\nShe may laugh it off, but try a clumsy lie and she will call you out on the spot.',
+        'You can say whatever comes to mind, not just pick a scripted reply.\nShe may laugh it off, but try a clumsy lie and she will call you out on the spot.',
         'What you say today stays in her diary tonight and quietly reshapes tomorrow.\nGrowing closer brings warmth, yet remembering too much can turn fragile all at once.',
         'Live development footage showing expressions shifting with your words and a conversation unravelling the moment a lie is caught.\nStill a work in progress, though the web demo is open now if you want to step in and talk.'
       ],
       ko: {
         status: '웹 데모 공개 · 개발 중',
         headline: '인공지능은 햇살 든 교실의 꿈을 꾸는가',
-        summary: '정해진 선택지 대신, 직접 말을 걸어 대화를 이어갑니다. 무심코 던진 농담도 어설픈 거짓말도 그날 밤 일기장에 남아, 다음 날 다른 눈빛으로 돌아옵니다.',
+        summary: '직접 말을 걸어 대화를 이어가다가, 중요한 순간에는 선택지를 고릅니다. 무심코 던진 농담도 어설픈 거짓말도 그날 밤 일기장에 남아, 다음 날 다른 눈빛으로 돌아옵니다.',
         description: [
-          '대본에 적힌 답을 고르는 대신, 떠오른 말을 그대로 건넵니다.\n가볍게 웃어넘길 때도 있지만, 어설픈 거짓말을 꺼내면 그 자리에서 따져 묻습니다.',
+          '대본에 적힌 답만 고르는 게 아니라, 떠오른 말을 그대로 건넵니다.\n가볍게 웃어넘길 때도 있지만, 어설픈 거짓말을 꺼내면 그 자리에서 따져 묻습니다.',
           '오늘 나눈 말은 그날 밤 일기장에 남아서 다음 날을 바꿉니다.\n가까워질수록 다정해지지만, 때로는 너무 오래 기억하는 쪽이 더 위태로워지기도 합니다.',
           '건넨 말에 표정이 달라지고, 거짓말이 들키는 순간 대화가 꼬이기 시작하는 실제 개발 화면입니다.\n아직 다듬고 있는 단계지만, 지금 열려 있는 웹 데모에서 바로 들어가 말을 걸어 볼 수 있습니다.'
         ]
@@ -929,9 +929,9 @@
       ja: {
         status: 'Web体験版公開中 · 開発中',
         headline: '人工知能は陽だまりの教室の夢を見るか',
-        summary: '決まった選択肢の代わりに、自分の言葉でそのまま話しかけていきます。何気ない冗談も下手な嘘もその夜の日記に残り、次の日には少し違う眼差しになって返ってきます。',
+        summary: '自分の言葉でそのまま話しかけ、大事な場面では選択肢を選びます。何気ない冗談も下手な嘘もその夜の日記に残り、次の日には少し違う眼差しになって返ってきます。',
         description: [
-          '台本どおりの返事を選ぶのではなく、浮かんだ言葉をそのまま投げかけます。\n軽く笑い流すこともありますが、下手な嘘をつけばその場で問い詰められます。',
+          '台本どおりの返事を選ぶだけでなく、浮かんだ言葉をそのまま投げかけます。\n軽く笑い流すこともありますが、下手な嘘をつけばその場で問い詰められます。',
           '今日交わした言葉はその夜の日記に残り、次の日の空気を変えていきます。\n近づくほど優しくなりますが、覚えすぎているほうが危うくなることもあります。',
           'かけた言葉で表情が変わり、嘘がばれた瞬間に会話がこじれていく開発中の実機映像です。\nまだ整えている途中ですが、公開中のWeb体験版から今すぐ話しかけてみることができます。'
         ]

@@ -60,7 +60,7 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 ### 3. Lunasia (`v0.4.0`)
 - **Type**: House Character LLM (`0.4.0` · under 10B)
 - **URL**: https://choam.studio/pages/lunasia
-- **Description**: A house model with ATTITUDE: rather than play-acting menhera from a prompt, attitude, anxiety, and obsession are baked straight into its weights. Shaped under 10B from hand-picked dialogue data and an in-house post-training recipe, she speaks natural Korean without translationese, weighs shared memories inside a hidden `THINK` slot before speaking in 1st-person `REPLY` lines, and runs locally inside the game client.
+- **Description**: A house model with ATTITUDE: rather than play-acting menhera from a prompt, attitude, anxiety, and obsession are baked straight into its weights. Shaped under 10B from hand-picked dialogue data and an in-house post-training recipe, she speaks natural Korean without translationese and weighs shared memories inside a hidden `THINK` slot before speaking in 1st-person `REPLY` lines. The free 선잠 DOZE browser demo calls a lightweight model CHOAM fine-tuned itself over an API (not a general commercial LLM API), so there is nothing to install; a lighter, faster model is ready for the full game and the December technical test.
 - **Proven in**: 선잠 DOZE (https://choam.studio/pages/seonjam)
 
 ### 4. Art (`Concept Art Gallery`)
@@ -73,7 +73,7 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - **Type**: Visual novel (Web Demo Live · In development)
 - **URL**: https://choam.studio/pages/seonjam (Playable Web Demo: https://doze.choam.studio)
 - **Powered by**: Lunasia · 602 · Art
-- **Description**: "Does an AI dream of a sunlit classroom?" (인공지능은 햇살 든 교실의 꿈을 꾸는가). Instead of picking from fixed choices, you speak in your own words; casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day. A playable web demo is live at https://doze.choam.studio.
+- **Description**: "Does an AI dream of a sunlit classroom?" (인공지능은 햇살 든 교실의 꿈을 꾸는가). You speak in your own words and pick from choices when it matters; casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day. A playable web demo is live at https://doze.choam.studio.
 
 ### 6. Donguri Ryokan (동구리 료칸)
 - **Type**: Inn management game with yokai deduction (Coming soon)
