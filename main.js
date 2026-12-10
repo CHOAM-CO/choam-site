@@ -419,7 +419,7 @@
       title_ko: '',
       status: 'House Character LLM',
       headline: 'A house model with ATTITUDE',
-      summary: 'A character LLM with menhera baked straight into its weights, not acted out from a prompt. Trained under 10B on hand-picked Korean lines, she speaks natural Korean and keeps her temper to the very end.',
+      summary: 'A character LLM with menhera baked straight into its weights, not acted out from a prompt. Trained as a lightweight model on hand-picked Korean lines, she speaks natural Korean and keeps her temper to the very end.',
       description: [
         [
           { display: 'Not acting menhera: a model whose weights themselves are menhera.' },
@@ -437,7 +437,7 @@
       ko: {
         status: '하우스 캐릭터 LLM',
         headline: '성깔 있는 캐릭터 LLM',
-        summary: '멘헤라를 ‘연기’하는 게 아니라 가중치 자체가 멘헤라인 캐릭터 LLM입니다. 손으로 직접 고른 한국어 대사로 학습시킨 10B 미만의 가벼운 모델이라, 번역 투 없이 끝까지 자기 성깔대로 말합니다.',
+        summary: '멘헤라를 ‘연기’하는 게 아니라 가중치 자체가 멘헤라인 캐릭터 LLM입니다. 손으로 직접 고른 한국어 대사로 학습시킨 경량 모델이라, 번역 투 없이 끝까지 자기 성깔대로 말합니다.',
         description: [
           [
             { display: '멘헤라를 ‘연기’하는 게 아니라, 가중치 자체가 멘헤라인 모델입니다.' },
@@ -456,7 +456,7 @@
       ja: {
         status: 'ハウスキャラクター LLM',
         headline: '気性のあるキャラクター LLM',
-        summary: 'メンヘラを「演技」するのではなく、重みそのものにメンヘラを焼き込んだキャラクター LLM です。手で選んだ韓国語のセリフで学習させた 10B 未満の軽いモデルで、翻訳調のない自然な言葉で最後まで自分の気性のまま話します。',
+        summary: 'メンヘラを「演技」するのではなく、重みそのものにメンヘラを焼き込んだキャラクター LLM です。手で選んだ韓国語のセリフで学習させた軽量モデルで、翻訳調のない自然な言葉で最後まで自分の気性のまま話します。',
         description: [
           [
             { display: 'メンヘラを「演技」するのではなく、重みそのものがメンヘラのモデルです。' },
@@ -823,8 +823,8 @@
               {
                 k: '03 · 지금 돌아가는 방식',
                 m: '',
-                h: '10B 미만의 가벼운 크기, 설치 없이 브라우저에서 바로',
-                p: '무료 브라우저 체험판은 직접 파인튠한 경량 모델을 서버에서 API로 불러 써서, 설치 없이 바로 해 볼 수 있습니다. 본편과 12월 테크니컬 테스트용으로는 더 가볍고 빠른 모델을 준비해 두었습니다.'
+                h: '경량 모델, 설치 없이 브라우저에서 바로',
+                p: '무료 브라우저 체험판은 직접 파인튠한 모델을 서버에서 API로 불러 씁니다. 본편과 테크니컬 테스트용으로는 더 가볍고 빠른 모델을 준비해 두었습니다.'
               }
             ]
           },
@@ -846,8 +846,8 @@
               {
                 k: '03 · How it runs today',
                 m: '',
-                h: 'Lightweight under-10B model, playable in your browser',
-                p: 'The free browser demo calls a lightweight model we fine-tuned over an API, so there is nothing to install. A lighter, faster model is ready for the full game and the December technical test.'
+                h: 'Lightweight model, playable in your browser',
+                p: 'The free browser demo calls a model we fine-tuned over an API, so there is nothing to install. A lighter, faster model is ready for the full game and technical test.'
               }
             ]
           },
@@ -869,8 +869,8 @@
               {
                 k: '03 · いまの動かし方',
                 m: '',
-                h: '10B 未満の軽さで、ブラウザからすぐ遊べる',
-                p: '無料のブラウザ体験版は、直接ファインチューニングした軽量モデルを API で呼び出しているので、インストールなしですぐ遊べます。本編と12月のテクニカルテスト向けには、さらに軽くて速いモデルを用意してあります。'
+                h: '軽量モデルで、ブラウザからすぐ遊べる',
+                p: '無料のブラウザ体験版は、直接ファインチューニングしたモデルを API で呼び出しているので、インストールは要りません。本編とテクニカルテスト向けには、さらに軽くて速いモデルを用意してあります。'
               }
             ]
           }

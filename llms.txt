@@ -58,9 +58,9 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - **Contacts**: mino@choam.studio (licensing & commercial / royalty self-reporting), cayde@choam.studio (bug reports, feature requests & technical inquiries)
 
 ### 3. Lunasia (`v0.4.0`)
-- **Type**: House Character LLM (`0.4.0` · under 10B)
+- **Type**: House Character LLM (`0.4.0` · lightweight)
 - **URL**: https://choam.studio/pages/lunasia
-- **Description**: A house model with ATTITUDE: rather than play-acting menhera from a prompt, attitude, anxiety, and obsession are baked straight into its weights. Shaped under 10B from hand-picked dialogue data and an in-house post-training recipe, she speaks natural Korean without translationese and weighs shared memories inside a hidden `THINK` slot before speaking in 1st-person `REPLY` lines. The free 선잠 DOZE browser demo calls a lightweight model CHOAM fine-tuned itself over an API (not a general commercial LLM API), so there is nothing to install; a lighter, faster model is ready for the full game and the December technical test.
+- **Description**: A house model with ATTITUDE: rather than play-acting menhera from a prompt, attitude, anxiety, and obsession are baked straight into its weights. Shaped as a lightweight model from hand-picked dialogue data and an in-house post-training recipe, she speaks natural Korean without translationese and weighs shared memories inside a hidden `THINK` slot before speaking in 1st-person `REPLY` lines. The free 선잠 DOZE browser demo calls a model CHOAM fine-tuned itself over an API (not a general commercial LLM API), so there is nothing to install; a lighter, faster model is ready for the full game and technical test.
 - **Proven in**: 선잠 DOZE (https://choam.studio/pages/seonjam)
 
 ### 4. Art (`Concept Art Gallery`)

@@ -100,12 +100,12 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 ### Project 03: Lunasia · `v0.4.0`
 - **URL**: https://choam.studio/pages/lunasia
 - **Name Origin**: Named after M4A1 of *Girls' Frontline*, who goes by Lunasia later in the story, a menhera who would twist the world line itself for the protagonist alone. Every model CHOAM is training or will release is named after a woman from fiction.
-- **Category**: In-house Character LLM (하우스 캐릭터 LLM · `v0.4.0` · under 10B)
+- **Category**: In-house Character LLM (하우스 캐릭터 LLM · `v0.4.0` · lightweight)
 - **Core Concept**: "A house model with ATTITUDE." (Korean: 성깔 있는 캐릭터 LLM)
 - **What It Does (`v0.4.0`)**:
   - Rather than role-playing from a system prompt and drifting back into a polite assistant after a few turns, Lunasia bakes temperament, attachment, and suspicion directly into the model weights.
-  - Trained under 10B parameters with an in-house post-training recipe and hand-curated Korean dialogue, it speaks natural Korean free of translationese and splits unspoken inner thought (`THINK`) from spoken lines (`REPLY`) across four attachment stages.
-  - Drives Yeji in *선잠 DOZE*. The free browser demo (https://doze.choam.studio) calls a lightweight model CHOAM fine-tuned itself over an API (not a general commercial LLM API), so there is nothing to install. A lighter, faster model is ready for the full game and the December technical test.
+  - Trained as a lightweight model with an in-house post-training recipe and hand-curated Korean dialogue, it speaks natural Korean free of translationese and splits unspoken inner thought (`THINK`) from spoken lines (`REPLY`) across four attachment stages.
+  - Drives Yeji in *선잠 DOZE*. The free browser demo (https://doze.choam.studio) calls a model CHOAM fine-tuned itself over an API (not a general commercial LLM API), so there is nothing to install. A lighter, faster model is ready for the full game and technical test.
 - **Proven in**: 선잠 DOZE (https://choam.studio/pages/seonjam)
 
 ### Project 04: Art (`Concept Art Gallery`)
