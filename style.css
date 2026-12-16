@@ -2727,6 +2727,26 @@ body.page-gallery.gw-wall .deck .now { display: none; }
 .plate.gw-cover .scrim {
   background: var(--art-caption-scrim), linear-gradient(to top, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 28%);
 }
+@media (min-width: 768px) {
+  .plate[data-plate="art"],
+  .plate.gw-cover {
+    --art-caption-scrim: radial-gradient(ellipse 20% 28% at 98% 80%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.16) 54%, transparent 86%);
+  }
+  .plate[data-plate="art"] .caption,
+  .plate.gw-cover .caption {
+    right: clamp(24px, 2.8vw, 44px);
+    bottom: calc(var(--deck-h) + 20px);
+    width: auto;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .plate[data-plate="art"] .cap-meta,
+  .plate.gw-cover .cap-meta,
+  .plate[data-plate="art"] .cap-acts,
+  .plate.gw-cover .cap-acts {
+    justify-content: flex-end;
+  }
+}
 .plate .cap-acts :is(a, button).art-view-btn {
   display: inline-flex;
   align-items: center;
