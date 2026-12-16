@@ -102,7 +102,7 @@ body.seonjam-archive-reading .deck { visibility: hidden; }
 }
 @media (max-width: 767px) {
   .seonjam-lobby :is(.lobby-still, .lobby-video) { object-position: 40.5% 30%; }
-  .prod.p-seonjam .media-film video { object-position: 20.5% 50%; }
+  .prod.p-seonjam .media-film video { object-position: 18% 50%; }
   /* The portrait crop ends at the copy, so the baked widescreen text does not sit under it. */
   .prod.p-seonjam:has(.media-film.is-on) .prod-copy::before {
     content: '';
@@ -117,7 +117,7 @@ body.seonjam-archive-reading .deck { visibility: hidden; }
     gap: 4px;
     position: absolute;
     left: 0;
-    bottom: calc(100% + 14px);
+    bottom: calc(100% + 24px);
     width: min(35vw, 140px);
     color: rgba(234,238,242,.78);
     font-size: 10px;
@@ -168,7 +168,6 @@ body.seonjam-archive-reading .deck { visibility: hidden; }
   .prod.p-seonjam .rail { margin-top: 10px; padding-top: 10px; }
   .prod.p-seonjam .slide p { font-size: 13px; line-height: 1.62; }
   .prod.p-seonjam .choam-flywheel { margin-top: 9px; padding-top: 7px; }
-  .prod.p-seonjam .media-film video { object-position: 18.5% 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(body[data-project="seonjam"]) { scroll-behavior: auto; }

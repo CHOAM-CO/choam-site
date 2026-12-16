@@ -498,6 +498,11 @@ input[type="range"]::-moz-range-thumb {
 html:has(body.v) { background: var(--void); }
 body.v { height: auto; overflow-x: hidden; overflow-y: auto; }
 .track { display: block; }
+@media (min-height: 560px) {
+  html:has(> body > main#projects.track) { scroll-snap-type: y mandatory; }
+  html:has(> body > main#projects.track) > body > .intro,
+  main#projects.track > .plate { scroll-snap-align: start; scroll-snap-stop: always; }
+}
 .prod, .intro {
   position: relative;
   height: 100vh;

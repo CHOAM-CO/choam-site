@@ -35,13 +35,13 @@ export const LOBBY_OPTICS_CONFIG = Object.freeze({
   sampleRadiusPx: 28,
   depthBufferWidth: 256,
   depthBufferHeight: 144,
-  maxCoC: 0.0245,
-  faceHoverMaxCoC: 0.041,
+  maxCoC: 0.019,
+  faceHoverMaxCoC: 0.027,
   fgCoCScale: 0.95,
-  cocDeadzone: 0.042,
-  faceHoverDeadzone: 0.018,
-  cocRange: 0.50,
-  faceHoverCocRange: 0.38,
+  cocDeadzone: 0.11,
+  faceHoverDeadzone: 0.08,
+  cocRange: 0.625,
+  faceHoverCocRange: 0.525,
   faceHoverNearDepthMax: 0.22,
   faceSharpen: 0.26,
   grainAmount: 0.036,
@@ -50,7 +50,7 @@ export const LOBBY_OPTICS_CONFIG = Object.freeze({
   dustEnabled: false,
   desktopFocal: Object.freeze([0.60, 0.38]),
   portraitFocal: Object.freeze([0.405, 0.30]),
-  depthMapUrl: new URL('./assets/seonjam-lobby/W11_R1_depth.png', import.meta.url).href
+  depthMapUrl: new URL('./assets/seonjam-lobby/W11_R1_depth.png?v=20261216r2', import.meta.url).href
 });
 
 const LOCK_SELECTOR = '.caption, .prod-copy, .mast, .deck, .index-rail, .thread';
@@ -396,12 +396,10 @@ void main() {
       float ang = (p < 8) ? (fp * 0.78539816) : ((fp - 7.5) * 0.78539816);
       vec2 pUV = clamp(uv + vec2(cos(ang), sin(ang)) * (ringFrac * maxFgRad), vec2(0.001), vec2(0.999));
       float pDepth = sampleAux(pUV).r;
-      if (pDepth < centerDepth - 0.14 && pDepth < uFocusDepth - 0.08) {
-        float pCoC = calcCoC(pDepth);
-        if (pCoC >= ringFrac * maxFgCoC * 0.75) {
-          fgProbeCoC = max(fgProbeCoC, pCoC);
-        }
-      }
+      float pCoC = calcCoC(pDepth);
+      float reach = ringFrac * maxFgCoC * 0.75;
+      float nearLayer = smoothstep(0.10, 0.20, centerDepth - pDepth) * smoothstep(0.06, 0.16, uFocusDepth - pDepth);
+      fgProbeCoC = max(fgProbeCoC, pCoC * nearLayer * smoothstep(reach - 0.10, reach + 0.10, pCoC));
     }
   }
 
@@ -452,13 +450,9 @@ void main() {
       // Background & focal-plane layer
       float bgW = 1.0 - tapFgMask;
       // Guard 1: Sharp foreground (Yeji) must NEVER bleed dark halo outward onto blurred corridor bokeh
-      if (sDepth < centerDepth - 0.12) {
-        bgW *= smoothstep(0.08, 0.36, sCoC);
-      }
-      // Guard 2: Blurred background must NEVER bleed onto sharp foreground Yeji
-      if (sDepth > centerDepth + 0.12) {
-        bgW *= smoothstep(0.06, 0.28, centerCoC);
-      }
+      bgW *= mix(1.0, smoothstep(0.08, 0.36, sCoC), smoothstep(0.08, 0.19, centerDepth - sDepth));
+      // Blurred background stays out of the in-focus portrait.
+      bgW *= mix(1.0, smoothstep(0.06, 0.28, centerCoC), smoothstep(0.08, 0.19, sDepth - centerDepth));
       // Keep corridor outside foreground fringe razor-sharp while melting depth-ramp hair seam cleanly
       float bgReach = (fringeSoftCoC > 0.02)
         ? smoothstep(fringeSoftCoC + 0.06, max(fringeSoftCoC - 0.04, 0.0), tapDist)
@@ -495,12 +489,11 @@ void main() {
     float bgWinFinal = (bgAccWeight > 0.0001) ? clamp(bgAccWin / max(bgAccWeight, 0.0001), 0.0, 1.0) : centerWinMask;
 
     float fgAlpha = clamp(fgCovSum / (float(TAPS) + 0.85), 0.0, 1.0);
-    float blurMix = smoothstep(0.015, 0.11, gatherCoC);
-    vec3 composed = mix(bgFinal, fgFinal, fgAlpha);
-    float composedWin = mix(bgWinFinal, fgWinFinal, fgAlpha);
-
-    color = mix(color, composed, blurMix);
-    winMask = mix(centerWinMask, composedWin, blurMix);
+    // A soft fringe pass keeps stray hairs from snapping sharp as the focus crosses the depth ramp.
+    float centerMix = smoothstep(0.015, 0.13, max(centerCoC, fgProbeCoC * 0.62));
+    float scatterMix = fgAlpha * smoothstep(0.015, 0.11, gatherCoC);
+    color = mix(mix(color, bgFinal, centerMix), fgFinal, scatterMix);
+    winMask = mix(mix(centerWinMask, bgWinFinal, centerMix), fgWinFinal, scatterMix);
   }
 
   // Subtle 4-tap clamped luminance unsharp micro-contrast on Yeji's face ONLY when focus is locked on her

@@ -921,26 +921,26 @@
       title: '선잠 DOZE',
       status: 'Web demo live',
       headline: 'Asleep, or only pretending?',
-      summary: 'Somewhere by a cold sea. Pick a reply or say it your way in the free 10-minute browser demo.',
+      summary: 'Chat-based interactive movie',
       description: [
-        'Pick a reply, or type what you really want to say.\nThe free 10-minute demo runs in your browser.',
+        'Chat-based interactive movie',
         ...seonjamMemos, seonjamWip.en
       ],
       ko: {
         status: '웹 데모 공개',
         headline: '자니, 자는 척하니?',
-        summary: '찬 바람이 부는 바닷가 마을. 무료 10분 웹 데모에서 답을 고르거나 하고 싶은 말을 직접 써 보세요.',
+        summary: '채팅 기반 인터랙티브 무비',
         description: [
-          '답을 골라도, 하고 싶은 말을 직접 써도 돼요.\n브라우저에서 10분, 무료로 해 볼 수 있어요.',
+          '채팅 기반 인터랙티브 무비',
           ...seonjamMemos, seonjamWip.ko
         ]
       },
       ja: {
         status: 'Web体験版公開中',
         headline: '寝てるの、寝たふりしてるの？',
-        summary: '冷たい風が吹く海辺の町。無料の10分Web体験版で、返事を選んでも、自分の言葉で話しても。',
+        summary: 'チャット型インタラクティブムービー',
         description: [
-          '返事を選んでも、言いたいことをそのまま打ち込んでも。\nブラウザで遊べる、無料の10分体験版。',
+          'チャット型インタラクティブムービー',
           ...seonjamMemos, seonjamWip.ja
         ]
       },
@@ -1889,7 +1889,7 @@
   </div>`;
   const mountLobby = () => {
     const el = track.querySelector('[data-lobby]');
-    if (el) import(url('lobby-optics.js?v=20261216r1')).then(({ mountLobbyOptics }) => mountLobbyOptics(el));
+    if (el) import(url('lobby-optics.js?v=20261216r2')).then(({ mountLobbyOptics }) => mountLobbyOptics(el));
   };
 
   /* ---------- landing (2026-10-13, Mino): one plate per project and an index rail on the left, the format of the
@@ -2008,7 +2008,7 @@
       const actHTML = act ? `<a class="cinema-btn cinema-act" href="${url(act.href)}"${actExt ? ' target="_blank" rel="noopener"' : ''}></a>` : '';
       el.insertAdjacentHTML('beforeend', `<div class="plate-cinema" aria-hidden="true">
         <div class="cinema-wrap">
-          <video class="cinema-vid" playsinline muted preload="metadata"><source src="${url(src)}" type="video/mp4"></video>
+          <video class="cinema-vid" playsinline muted preload="none"><source src="${url(src)}" type="video/mp4"></video>
           <div class="cinema-prog"><i></i></div>
           <div class="cinema-bar">
             <button type="button" class="cinema-btn cinema-back"></button>
@@ -2146,15 +2146,48 @@
       const pv = e.target.querySelector && e.target.querySelector('.cinema-vid');
       if (pv && pv.preload !== 'auto') pv.preload = 'auto';
     }), { rootMargin: '-45% 0px -45% 0px' });
-    [intro, ...plates].forEach(el => el && io.observe(el));
+    const stops = [intro, ...plates].filter(Boolean);
+    stops.forEach(el => io.observe(el));
 
     /* #id, the older #id/k, or #top */
     const parse = h => { const [id, sub] = decodeURIComponent(h.replace(/^#/, '')).split('/'); return [PROJECTS.some(p => p.id === id) ? id : 'top', parseInt(sub, 10) || 1]; };
+    let landingFrame = 0;
     const go = (id, k, instant) => {
       const el = id === 'top' ? null : document.getElementById(id);
-      scrollTo({ top: el ? el.offsetTop : 0, behavior: instant ? 'instant' : behavior() });
-      dispatchEvent(new Event('choam:chrome-show')); /* a jump lands with the bars up, not tucked away */
+      const top = el ? el.offsetTop : 0;
+      const motion = instant ? 'instant' : behavior();
+      cancelAnimationFrame(landingFrame);
+      scrollTo({ top, behavior: motion });
+      const showBars = () => dispatchEvent(new Event('choam:chrome-show'));
+      showBars();
+      if (motion === 'smooth' && Math.abs(scrollY - top) > 1) {
+        const until = performance.now() + 1200;
+        const land = now => {
+          if (Math.abs(scrollY - top) <= 1) showBars();
+          else if (now < until) landingFrame = requestAnimationFrame(land);
+        };
+        landingFrame = requestAnimationFrame(land);
+      }
     };
+    /* CSS owns touch / keyboard snap. One desktop wheel gesture advances only one stop. */
+    const wheelSnap = matchMedia('(min-height: 560px) and (hover: hover) and (pointer: fine)');
+    let lastWheel = -Infinity, wheelGoal = null, wheelStarted = 0;
+    addEventListener('wheel', e => {
+      if (!wheelSnap.matches || e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey ||
+          !e.deltaY || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || body.classList.contains('menu-open') ||
+          langOpen() || getOpen || activeCinema || document.querySelector('dialog[open], [role="dialog"]:not([hidden]):not([aria-hidden="true"])')) return;
+      e.preventDefault();
+      const now = performance.now();
+      const sameGesture = now - lastWheel < 170;
+      lastWheel = now;
+      if (sameGesture || (wheelGoal != null && Math.abs(scrollY - wheelGoal) > 1 && now - wheelStarted < 1000)) return;
+      const tops = stops.map(el => el.offsetTop);
+      const nearest = tops.reduce((j, top, i) => Math.abs(top - scrollY) < Math.abs(tops[j] - scrollY) ? i : j, 0);
+      const next = Math.max(0, Math.min(stops.length - 1, nearest + Math.sign(e.deltaY)));
+      wheelGoal = tops[next];
+      wheelStarted = now;
+      go(stops[next] === intro ? 'top' : stops[next].id);
+    }, { passive: false });
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
