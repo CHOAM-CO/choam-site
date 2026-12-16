@@ -162,9 +162,13 @@
   const seonjamMemos = [
     '02 / 28mm f/2.0 · 1/250s · ISO 1600',
     '03 / 28mm f/1.4 · 1/125s · ISO 800',
-    '04 / 28mm f/2.8 · 1/12s · ISO 1600',
-    '05 / IN-GAME · WIP'
+    '04 / 28mm f/2.8 · 1/12s · ISO 1600'
   ].map(memo => ({ memo }));
+  const seonjamWip = {
+    en: { memo: 'Work in progress. Does not represent final game quality.', wip: true },
+    ko: { memo: '개발 중인 화면으로 게임의 최종 퀄리티가 아닙니다', wip: true },
+    ja: { memo: '開発中の画面です。最終的なクオリティではありません。', wip: true }
+  };
 
   const PROJECTS = [
     {
@@ -920,7 +924,7 @@
       summary: 'Somewhere by a cold sea. Pick a reply or say it your way in the free 10-minute browser demo.',
       description: [
         'Pick a reply, or type what you really want to say.\nThe free 10-minute demo runs in your browser.',
-        ...seonjamMemos
+        ...seonjamMemos, seonjamWip.en
       ],
       ko: {
         status: '웹 데모 공개',
@@ -928,7 +932,7 @@
         summary: '찬 바람이 부는 바닷가 마을. 무료 10분 웹 데모에서 답을 고르거나 하고 싶은 말을 직접 써 보세요.',
         description: [
           '답을 골라도, 하고 싶은 말을 직접 써도 돼요.\n브라우저에서 10분, 무료로 해 볼 수 있어요.',
-          ...seonjamMemos
+          ...seonjamMemos, seonjamWip.ko
         ]
       },
       ja: {
@@ -937,7 +941,7 @@
         summary: '冷たい風が吹く海辺の町。無料の10分Web体験版で、返事を選んでも、自分の言葉で話しても。',
         description: [
           '返事を選んでも、言いたいことをそのまま打ち込んでも。\nブラウザで遊べる、無料の10分体験版。',
-          ...seonjamMemos
+          ...seonjamMemos, seonjamWip.ja
         ]
       },
       action: { label: 'Try', href: 'https://doze.choam.studio' },
@@ -947,7 +951,7 @@
         { kind: 'art', src: 'assets/seonjam-20261216/W11_R4_rough55_yeji_cold_shore_wind_16x9.webp', alt: 'Wind sweeps a girl’s hair across her face on a rocky shore', altKo: '바위 해안에서 머리카락이 바람에 날리는 소녀', altJa: '岩場の海岸で髪を風になびかせる少女', pos: '72% 50%', posM: '58% 50%' },
         { kind: 'art', src: 'assets/seonjam-20261216/W6_C2_opt25_yeji_chiaroscuro_corridor_16x9.webp', alt: 'A girl stands where sunlight reaches into a dark hall', altKo: '어두운 복도에서 햇빛을 받으며 서 있는 소녀', altJa: '暗い廊下で日差しを浴びて立つ少女', pos: '42% 50%', posM: '29% 50%' },
         { kind: 'art', src: 'assets/seonjam-20261216/W12_K3_k50_yeji_kinetic_shore_whipturn_16x9.webp', alt: 'A girl looks back as a wave breaks behind her', altKo: '등 뒤에서 파도가 부서질 때 돌아보는 소녀', altJa: '背後で波が砕ける中、振り向く少女', pos: '65% 50%', posM: '59% 50%' },
-        { kind: 'video', activeOnly: true, src: 'assets/seonjam-20261216/seonjam-ingame-rain-20261216.mp4', poster: 'assets/seonjam-20261216/seonjam-ingame-rain-poster-20261216.webp', alt: 'Dialogue over a rain-streaked window', altKo: '빗물이 흐르는 창가의 대화 화면', altJa: '雨粒が流れる窓辺での会話シーン', cap: 'Work-in-progress footage · Free web demo live', capKo: '개발 중 화면 · 무료 웹 데모 공개', capJa: '開発中画面 · 無料Web体験版公開中' }
+        { kind: 'video', fullBleed: true, activeOnly: true, src: 'assets/seonjam-20261216/seonjam-ingame-rain-20261216.mp4', poster: 'assets/seonjam-20261216/seonjam-ingame-rain-poster-20261216.webp', alt: 'Dialogue over a rain-streaked window', altKo: '빗물이 흐르는 창가의 대화 화면', altJa: '雨粒が流れる窓辺での会話シーン' }
       ]
     },
     {
@@ -1646,25 +1650,37 @@
   const galleryWall = only === 'art' ? document.querySelector('[data-gallery-wall]') : archiveWall;
   if (galleryWall) {
     const DATA = window.CHOAM_GALLERY || {};
-    const SEONJAM_ARCHIVE_ITEMS = [
-      ['W11_R4_rough55_yeji_cold_shore_wind_16x9', 1078, 'Wind sweeps her hair across her face on a rocky shore', '바위 해안에서 머리카락이 바람에 날리는 소녀', '岩場の海岸で髪を風になびかせる少女'],
-      ['W7_A1_opt25_yeji_rain_glass_fg_4x3', 1440, 'She rests her cheek on her hand behind rain-streaked glass', '빗방울 맺힌 유리 너머로 턱을 괸 소녀', '雨粒のついたガラス越しに頬杖をつく少女'],
-      ['W6_C2_opt25_yeji_chiaroscuro_corridor_16x9', 1078, 'She stands where sunlight reaches into a dark hall', '어두운 복도에서 햇빛을 받으며 서 있는 소녀', '暗い廊下で日差しを浴びて立つ少女'],
-      ['W11_R2_rough55_yeji_tunnel_turn_4x3', 1440, 'She glances back inside a tunnel', '터널 안에서 뒤를 돌아보는 소녀', 'トンネルの中で振り向く少女'],
-      ['W12_K4_k50_yeji_kinetic_car_wind_4x3', 1440, 'Wind tosses her hair at an open car window', '열린 차창 옆에서 머리카락이 날리는 소녀', '開いた車窓のそばで髪が風になびく少女'],
-      ['W6_C3_opt25_yeji_f12_camellia_macro_4x3', 1440, 'Her face appears between dark leaves', '어두운 잎 사이로 보이는 소녀의 얼굴', '暗い葉の間からのぞく少女の顔'],
-      ['W12_K3_k50_yeji_kinetic_shore_whipturn_16x9', 1078, 'She turns as a wave breaks behind her', '등 뒤에서 파도가 부서질 때 돌아보는 소녀', '背後で波が砕ける中、振り向く少女'],
-      ['W7_A2_opt25_yeji_fluorescent_stairwell_16x9', 1078, 'She stands below a fluorescent light by the stairs', '계단 옆 형광등 아래 서 있는 소녀', '階段脇の蛍光灯の下に立つ少女'],
-      ['W7_A4_opt25_yeji_dappled_forest_16x9', 1078, 'Sunlight through the leaves lands on her face', '나뭇잎 사이로 비친 햇살을 얼굴에 받는 소녀', '木漏れ日が顔に差す少女'],
-      ['W11_R3_rough55_yeji_rainy_transit_4x3', 1440, 'She sits beside a rainy bus window', '빗물이 흐르는 버스 창가에 앉은 소녀', '雨が流れるバスの窓辺に座る少女'],
-      ['W11_R1_rough55_yeji_dark_corridor_16x9', 1078, 'She looks back in a dark hall lined with windows', '창이 늘어선 어두운 복도에서 돌아보는 소녀', '窓が並ぶ暗い廊下で振り向く少女'],
-      ['W12_K2_k50_yeji_kinetic_rain_dash_4x3', 1440, 'She runs down a wet lane between stone walls', '젖은 돌담길을 달리는 소녀', '濡れた石垣の路地を駆ける少女'],
-      ['W9_H2_opt25_yeji_sheer_curtain_4x3', 1440, 'A sheer curtain billows beside her', '얇은 커튼이 바람에 부푸는 창가의 소녀', '薄いカーテンが風にふくらむ窓辺の少女'],
-      ['W7_A3_opt25_yeji_sunstar_silhouette_4x3', 1440, 'Her profile is silhouetted against the glittering sea', '반짝이는 바다를 등진 소녀의 옆모습', 'きらめく海を背にした少女の横顔'],
-      ['W12_K1_k50_yeji_kinetic_corridor_run_16x9', 1078, 'She runs past the hall windows', '복도 창문 옆을 달려가는 소녀', '廊下の窓のそばを駆ける少女'],
-      ['W4_R1A_film55_yeji_classroom_1row_16x9', 1078, 'She sits at a desk beside the classroom windows', '교실 창가의 책상에 앉은 소녀', '教室の窓際の机に座る少女']
-    ].map(([file, h, alt, altKo, altJa]) => ({ src: `assets/seonjam-20261216/${file}.webp`, w: 1920, h, alt, altKo, altJa }));
-    const ITEMS = archiveWall ? SEONJAM_ARCHIVE_ITEMS : (Array.isArray(DATA.items) ? DATA.items : []);
+    const spreads = [
+      ['left',
+        ['W11_R4_rough55_yeji_cold_shore_wind_16x9', 'Wind sweeps her hair across her face on a rocky shore', '바위 해안에서 머리카락이 바람에 날리는 소녀', '岩場の海岸で髪を風になびかせる少女']],
+      ['pair',
+        ['W7_A1_opt25_yeji_rain_glass_fg_4x3', 'She rests her cheek on her hand behind rain-streaked glass', '빗방울 맺힌 유리 너머로 턱을 괸 소녀', '雨粒のついたガラス越しに頬杖をつく少女'],
+        ['W11_R2_rough55_yeji_tunnel_turn_4x3', 'She glances back inside a tunnel', '터널 안에서 뒤를 돌아보는 소녀', 'トンネルの中で振り向く少女']],
+      ['pair',
+        ['W6_C2_opt25_yeji_chiaroscuro_corridor_16x9', 'She stands where sunlight reaches into a dark hall', '어두운 복도에서 햇빛을 받으며 서 있는 소녀', '暗い廊下で日差しを浴びて立つ少女'],
+        ['W12_K3_k50_yeji_kinetic_shore_whipturn_16x9', 'She turns as a wave breaks behind her', '등 뒤에서 파도가 부서질 때 돌아보는 소녀', '背後で波が砕ける中、振り向く少女']],
+      ['right',
+        ['W12_K1_k50_yeji_kinetic_corridor_run_16x9', 'She runs past the hall windows', '복도 창문 옆을 달려가는 소녀', '廊下の窓のそばを駆ける少女']],
+      ['pair',
+        ['W6_C3_opt25_yeji_f12_camellia_macro_4x3', 'Her face appears between dark leaves', '어두운 잎 사이로 보이는 소녀의 얼굴', '暗い葉の間からのぞく少女の顔'],
+        ['W12_K2_k50_yeji_kinetic_rain_dash_4x3', 'She runs down a wet lane between stone walls', '젖은 돌담길을 달리는 소녀', '濡れた石垣の路地を駆ける少女']],
+      ['pair',
+        ['W7_A2_opt25_yeji_fluorescent_stairwell_16x9', 'She stands below a fluorescent light by the stairs', '계단 옆 형광등 아래 서 있는 소녀', '階段脇の蛍光灯の下に立つ少女'],
+        ['W7_A4_opt25_yeji_dappled_forest_16x9', 'Sunlight through the leaves lands on her face', '나뭇잎 사이로 비친 햇살을 얼굴에 받는 소녀', '木漏れ日が顔に差す少女']],
+      ['pair',
+        ['W11_R3_rough55_yeji_rainy_transit_4x3', 'She sits beside a rainy bus window', '빗물이 흐르는 버스 창가에 앉은 소녀', '雨が流れるバスの窓辺に座る少女'],
+        ['W12_K4_k50_yeji_kinetic_car_wind_4x3', 'Wind tosses her hair at an open car window', '열린 차창 옆에서 머리카락이 날리는 소녀', '開いた車窓のそばで髪が風になびく少女']],
+      ['pair',
+        ['W7_A3_opt25_yeji_sunstar_silhouette_4x3', 'Her profile is silhouetted against the glittering sea', '반짝이는 바다를 등진 소녀의 옆모습', 'きらめく海を背にした少女の横顔'],
+        ['W9_H2_opt25_yeji_sheer_curtain_4x3', 'A sheer curtain billows beside her', '얇은 커튼이 바람에 부푸는 창가의 소녀', '薄いカーテンが風にふくらむ窓辺の少女']],
+      ['pair',
+        ['W11_R1_rough55_yeji_dark_corridor_16x9', 'She looks back in a dark hall lined with windows', '창이 늘어선 어두운 복도에서 돌아보는 소녀', '窓が並ぶ暗い廊下で振り向く少女'],
+        ['W4_R1A_film55_yeji_classroom_1row_16x9', 'She sits at a desk beside the classroom windows', '교실 창가의 책상에 앉은 소녀', '教室の窓際の机に座る少女']]
+    ];
+    const ITEMS = archiveWall ? spreads.flatMap(([, ...frames]) => frames.map(([file, alt, altKo, altJa]) => {
+      const wide = file.endsWith('_16x9');
+      return { src: `assets/seonjam-20261216/${file}.webp`, w: 1920, h: wide ? 1078 : 1440, ratio: wide ? '16 / 9' : '4 / 3', alt, altKo, altJa };
+    })) : (Array.isArray(DATA.items) ? DATA.items : []);
     const COVER = DATA.cover || (ITEMS[0] ? { src: ITEMS[0].src, alt: ITEMS[0].alt } : null);
     const artProj = PROJECTS.find(p => p.id === 'art');
     let wallOn = null, builtCols = 0, lbIdx = -1, lbOpener = null;
@@ -1678,7 +1694,7 @@
     const coverImg = cover?.querySelector('img.art');
     const coverTitle = cover?.querySelector('[data-gw-cover-title]');
     const viewBtn = cover?.querySelector('[data-gw-view]');
-    const mas = galleryWall.querySelector('[data-gw-masonry]');
+    const plates = galleryWall.querySelector(archiveWall ? '[data-seonjam-photobook]' : '[data-gw-masonry]');
 
     const lb = document.createElement('div');
     lb.className = 'gw-lb';
@@ -1697,11 +1713,15 @@
 
     /* Four columns from 1280px, three from 860px, two below. Each tile goes to the shortest column, by known aspect ratio. */
     const colCount = () => (innerWidth >= 1280 ? 4 : innerWidth >= 860 ? 3 : 2);
-    const tileHTML = (it, i) => `<button class="gw-tile" type="button" data-gw-idx="${i}"><img src="${url(it.src)}" width="${it.w}" height="${it.h}" style="aspect-ratio: ${it.w} / ${it.h}" alt="${esc(pick(it, 'alt') || '')}" loading="${archiveWall || i >= 8 ? 'lazy' : 'eager'}" decoding="async"></button>`;
+    const tileHTML = (it, i) => `<button class="gw-tile" type="button" data-gw-idx="${i}"><img src="${url(it.src)}" width="${it.w}" height="${it.h}" style="aspect-ratio: ${it.ratio || `${it.w} / ${it.h}`}" alt="${esc(pick(it, 'alt') || '')}" loading="${archiveWall || i >= 8 ? 'lazy' : 'eager'}" decoding="async">${archiveWall ? `<span class="seonjam-frame-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>` : ''}</button>`;
+    const buildPhotobook = () => {
+      let i = 0;
+      plates.innerHTML = spreads.map(([layout, ...frames]) => `<div class="seonjam-spread seonjam-spread--${layout}">${frames.map(() => tileHTML(ITEMS[i], i++)).join('')}</div>`).join('');
+    };
     const buildWall = () => {
       const n = colCount();
-      const gap = parseFloat(getComputedStyle(mas).columnGap) || 10;
-      const cw = Math.max(1, (mas.clientWidth - parseFloat(getComputedStyle(mas).paddingLeft || 0) - parseFloat(getComputedStyle(mas).paddingRight || 0) - gap * (n - 1)) / n);
+      const gap = parseFloat(getComputedStyle(plates).columnGap) || 10;
+      const cw = Math.max(1, (plates.clientWidth - parseFloat(getComputedStyle(plates).paddingLeft || 0) - parseFloat(getComputedStyle(plates).paddingRight || 0) - gap * (n - 1)) / n);
       const hs = new Array(n).fill(0);
       const html = new Array(n).fill('');
       ITEMS.forEach((it, i) => {
@@ -1710,7 +1730,7 @@
         hs[c] += cw * it.h / it.w + gap;
         html[c] += tileHTML(it, i);
       });
-      mas.innerHTML = html.map(h => `<div class="gw-col">${h}</div>`).join('');
+      plates.innerHTML = html.map(h => `<div class="gw-col">${h}</div>`).join('');
       builtCols = n;
     };
 
@@ -1760,7 +1780,7 @@
         viewBtn.setAttribute('aria-label', L('View the art wall', '아트 갤러리 보기', 'アートギャラリーを見る'));
         if (COVER) coverImg.alt = pick(COVER, 'alt') || '';
       }
-      mas.querySelectorAll('.gw-tile').forEach(btn => {
+      plates.querySelectorAll('.gw-tile').forEach(btn => {
         const item = ITEMS[Number(btn.dataset.gwIdx)];
         const img = btn.querySelector('img');
         if (item && img) img.alt = pick(item, 'alt') || '';
@@ -1790,9 +1810,9 @@
       body.classList.toggle('gw-wall', wall);
       body.classList.toggle('gw-cover-mode', !wall);
       cover.hidden = wall;
-      mas.hidden = !wall;
+      plates.hidden = !wall;
       if (wall) {
-        if (builtCols !== colCount() || !mas.firstChild) buildWall();
+        if (builtCols !== colCount() || !plates.firstChild) buildWall();
       } else {
         closeLightbox();
       }
@@ -1800,8 +1820,7 @@
     };
     const fromHash = () => setMode(location.hash === '#wall');
     if (archiveWall) {
-      wallOn = true;
-      buildWall();
+      buildPhotobook();
       new IntersectionObserver(([entry]) => body.classList.toggle('seonjam-archive-reading', entry.isIntersecting), {
         rootMargin: '0px 0px -64px 0px'
       }).observe(archiveWall);
@@ -1812,17 +1831,17 @@
       });
       addEventListener('hashchange', fromHash);
       fromHash();
-    }
-    let rz = 0;
-    addEventListener('resize', () => {
-      if (rz) return;
-      rz = requestAnimationFrame(() => {
-        rz = 0;
-        if (wallOn && builtCols !== colCount()) buildWall();
+      let rz = 0;
+      addEventListener('resize', () => {
+        if (rz) return;
+        rz = requestAnimationFrame(() => {
+          rz = 0;
+          if (wallOn && builtCols !== colCount()) buildWall();
+        });
       });
-    });
+    }
 
-    mas.addEventListener('click', e => {
+    plates.addEventListener('click', e => {
       const tile = e.target.closest('.gw-tile[data-gw-idx]');
       if (!tile) return;
       openLightbox(Number(tile.dataset.gwIdx), tile);
@@ -2173,7 +2192,7 @@
     if (b && b.display != null) { el.className = 'display'; b = b.display; }
     else if (b && b.kicker != null) { el.className = 'kicker'; b = b.kicker; } /* 602 mockup: ENGINE / EDITOR line above a display */
     else if (b && b.aside != null) { el.className = 'aside'; b = b.aside; }   /* 602 mockup: the naming note, set small */
-    else if (b && b.memo != null) { el.className = 'contact-memo'; b = b.memo; }
+    else if (b && b.memo != null) { el.className = b.wip ? 'contact-memo seonjam-wip' : 'contact-memo'; b = b.memo; }
     String(b).split('\n').forEach((line, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(line)); });
     return el;
   };
@@ -2257,7 +2276,9 @@
       const rm = _reducedMotion.matches;
       const attrs = spec.activeOnly ? 'data-active-video muted playsinline loop preload="none"' : rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
       const poster = spec.poster ? ` poster="${url(spec.poster)}"` : '';
-      return `<figure class="media vis frame vis-video${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><video ${attrs}${poster} aria-label=""><source src="${url(spec.src)}" type="video/mp4"></video>${cap}</figure>`;
+      const video = `<video ${attrs}${poster} aria-label=""><source src="${url(spec.src)}" type="video/mp4"></video>`;
+      if (spec.fullBleed) return `<div class="media media-film${on}" data-art="${i}">${video}</div>`;
+      return `<figure class="media vis frame vis-video${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}">${video}${cap}</figure>`;
     }
     return `<img class="media${on}" data-art="${i}" ${img} style="--pos:${spec.pos};--pos-m:${spec.posM}">`;
   };
@@ -2279,6 +2300,7 @@
       <div class="stage">${stage(p)}</div>
       <div class="prod-veil" aria-hidden="true"></div>
       <div class="prod-copy">
+        ${p.id === 'seonjam' ? '<div class="seonjam-film-dialogue" lang="ko"><p>비 냄새가 유리 안쪽까지 스며든다.</p><p class="seonjam-film-speaker">예지</p><p>창문 닫아. 비 들어오잖아.</p></div>' : ''}
         <p class="cap-meta"><span class="ch">${numOf(p)}</span><span aria-hidden="true">/ ${pad(PROJECTS.length)}</span>${p.status ? '<span data-status></span>' : ''}</p>
         <h2 class="cap-title" id="t-${p.id}">${only ? esc(p.heading || p.title) : `<a href="${pageOf(p)}">${esc(p.heading || p.title)}</a>`}</h2>
         ${p.title_ko ? `<p class="cap-ko" lang="ko">${esc(p.title_ko)}</p>` : ''}
@@ -2482,7 +2504,7 @@
     sec.querySelectorAll('.slide').forEach((el, j) => { el.inert = p.reel ? false : j !== k; });
     const c = sec.querySelector('[data-count]'); if (c) c.textContent = k + 1;
     const art = p.reel ? p.panels[k] : artFor(p, k);
-    sec.dataset.vis = art.kind;
+    sec.dataset.vis = art.fullBleed ? 'art' : art.kind;
     sec.querySelectorAll('.media[data-art]').forEach(m => {
       const on = Number(m.dataset.art) === p.panels.indexOf(art);
       m.classList.toggle('is-on', on);
