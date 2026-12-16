@@ -913,7 +913,7 @@
       },
       art: [0],
       panels: [
-        { kind: 'art', src: 'assets/astra-hero.webp', altKo: '마리나 오디세이 컨셉아트: 어둠 속 금빛 역광 인물화', altJa: 'Marina Odyssey コンセプトアート: 暗がりに金色の逆光が差すキービジュアル', alt: 'Marina Odyssey concept art: dark gold rimlight portrait', pos: '50% 35%', posM: '84% 30%' }
+        { kind: 'art', src: 'assets/gallery/seonjam-dof-20261216/T3_twoshot_dof_bgdesat.webp', altKo: '비 갠 푸른 저녁, 빗방울 맺힌 항구 대합실에 나란히 앉은 두 소녀', altJa: '雨上がりの青い夕方、雨粒のついた港の待合室に並んで座る二人の少女', alt: 'Two girls sitting inside a rain-streaked harbor waiting room at blue hour', pos: '42% 52%', posM: '45% 52%' }
       ]
     },
     {
