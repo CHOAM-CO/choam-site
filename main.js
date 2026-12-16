@@ -159,6 +159,13 @@
   };
   /* Anatomy-guided figures (kind 'fig', 2026-10-12) */
 
+  const seonjamMemos = [
+    '02 / 28mm f/2.0 · 1/250s · ISO 1600',
+    '03 / 28mm f/1.4 · 1/125s · ISO 800',
+    '04 / 28mm f/2.8 · 1/12s · ISO 1600',
+    '05 / IN-GAME · WIP'
+  ].map(memo => ({ memo }));
+
   const PROJECTS = [
     {
       id: 'scheherazade',
@@ -913,10 +920,7 @@
       summary: 'Somewhere by a cold sea. Pick a reply or say it your way in the free 10-minute browser demo.',
       description: [
         'Pick a reply, or type what you really want to say.\nThe free 10-minute demo runs in your browser.',
-        'A cold wind comes off the sea.\nShe stands with her hair in her eyes.',
-        'Sunlight falls across the hall.\nShe stops at the edge of the light.',
-        'A wave breaks behind her.\nShe turns to look back.',
-        ''
+        ...seonjamMemos
       ],
       ko: {
         status: '웹 데모 공개',
@@ -924,10 +928,7 @@
         summary: '찬 바람이 부는 바닷가 마을. 무료 10분 웹 데모에서 답을 고르거나 하고 싶은 말을 직접 써 보세요.',
         description: [
           '답을 골라도, 하고 싶은 말을 직접 써도 돼요.\n브라우저에서 10분, 무료로 해 볼 수 있어요.',
-          '바다에서 찬 바람이 불어와요.\n머리카락이 눈앞을 가려요.',
-          '복도 바닥에 햇빛이 들어요.\n그 빛 끝에 가만히 서 있어요.',
-          '등 뒤에서 파도가 부서져요.\n그 애가 고개를 돌려요.',
-          ''
+          ...seonjamMemos
         ]
       },
       ja: {
@@ -936,10 +937,7 @@
         summary: '冷たい風が吹く海辺の町。無料の10分Web体験版で、返事を選んでも、自分の言葉で話しても。',
         description: [
           '返事を選んでも、言いたいことをそのまま打ち込んでも。\nブラウザで遊べる、無料の10分体験版。',
-          '海から冷たい風が吹いてくる。\n髪が目にかかる。',
-          '廊下の床に日が差す。\n光の端にじっと立っている。',
-          '背中の向こうで波が砕ける。\n彼女が振り向く。',
-          ''
+          ...seonjamMemos
         ]
       },
       action: { label: 'Try', href: 'https://doze.choam.studio' },
@@ -949,7 +947,7 @@
         { kind: 'art', src: 'assets/seonjam-20261216/W11_R4_rough55_yeji_cold_shore_wind_16x9.webp', alt: 'Wind sweeps a girl’s hair across her face on a rocky shore', altKo: '바위 해안에서 머리카락이 바람에 날리는 소녀', altJa: '岩場の海岸で髪を風になびかせる少女', pos: '72% 50%', posM: '58% 50%' },
         { kind: 'art', src: 'assets/seonjam-20261216/W6_C2_opt25_yeji_chiaroscuro_corridor_16x9.webp', alt: 'A girl stands where sunlight reaches into a dark hall', altKo: '어두운 복도에서 햇빛을 받으며 서 있는 소녀', altJa: '暗い廊下で日差しを浴びて立つ少女', pos: '42% 50%', posM: '29% 50%' },
         { kind: 'art', src: 'assets/seonjam-20261216/W12_K3_k50_yeji_kinetic_shore_whipturn_16x9.webp', alt: 'A girl looks back as a wave breaks behind her', altKo: '등 뒤에서 파도가 부서질 때 돌아보는 소녀', altJa: '背後で波が砕ける中、振り向く少女', pos: '65% 50%', posM: '59% 50%' },
-        { kind: 'video', activeOnly: true, src: 'assets/seonjam-ui-motion-v5-20261129.mp4', poster: 'assets/seonjam-ui-motion-v5-poster-20261129.webp', alt: 'A typed reply and dialogue choices', altKo: '직접 답을 쓰고 선택지를 고르는 화면', altJa: '自分で返事を書き、選択肢を選ぶ画面', cap: 'In development · Free web demo open', capKo: '개발 중 화면 · 무료 웹 데모 공개', capJa: '開発中の映像 · 無料Web体験版公開中' }
+        { kind: 'video', activeOnly: true, src: 'assets/seonjam-20261216/seonjam-ingame-rain-20261216.mp4', poster: 'assets/seonjam-20261216/seonjam-ingame-rain-poster-20261216.webp', alt: 'Dialogue over a rain-streaked window', altKo: '빗물이 흐르는 창가의 대화 화면', altJa: '雨粒が流れる窓辺での会話シーン', cap: 'Work-in-progress footage · Free web demo live', capKo: '개발 중 화면 · 무료 웹 데모 공개', capJa: '開発中画面 · 無料Web体験版公開中' }
       ]
     },
     {
@@ -2175,6 +2173,7 @@
     if (b && b.display != null) { el.className = 'display'; b = b.display; }
     else if (b && b.kicker != null) { el.className = 'kicker'; b = b.kicker; } /* 602 mockup: ENGINE / EDITOR line above a display */
     else if (b && b.aside != null) { el.className = 'aside'; b = b.aside; }   /* 602 mockup: the naming note, set small */
+    else if (b && b.memo != null) { el.className = 'contact-memo'; b = b.memo; }
     String(b).split('\n').forEach((line, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(line)); });
     return el;
   };
