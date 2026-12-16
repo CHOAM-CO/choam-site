@@ -95,9 +95,6 @@
     magi: [
       { k: 'MAGI', ko: '왼쪽 MAGI 초상화를 세 번 누르면 멜키오르·발타자르·카스파르 3대 표결이 열립니다.', en: 'Click the MAGI portrait three times to open the 3-node MAGI vote.', ja: '左のMAGIポートレートを3回押すと3台採決が開きます。' }
     ],
-    seonjam: [
-      { k: 'PKD', ko: '인공지능은 햇살 든 교실의 꿈을 꾸는가: 필립 K. 딕 안드로이드는 전기양의 꿈을 꾸는가 오마주입니다.', en: 'Does an AI dream of a sunlit classroom?: Philip K. Dick Do Androids Dream of Electric Sheep?.', ja: '『AIは陽の差す教室の夢を見るか』はフィリップ・K・ディック作品へのオマージュです。' }
-    ],
     donguri: [
       { k: 'INN', ko: '여우 셋이 너구리에게 빚을 져 여는 100일 온천 료칸과 요괴 감별 이야기입니다.', en: 'Three fox spirits, a tanuki loan, 100 days of inn management and yokai deduction.', ja: '狐3匹が狸から借金して始める100日間の温泉旅館と妖怪判別の物語です。' }
     ],

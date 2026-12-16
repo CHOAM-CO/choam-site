@@ -82,10 +82,19 @@
 <script>(function(){try{document.documentElement.classList.remove('no-js');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')document.documentElement.lang=l}catch(e){}})()</script>
 <link rel="preload" href="assets/choam-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/astra-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="style.css?v=v22-20261207a">
-<link rel="stylesheet" href="polish.css?v=v22-20261207a">
+<link rel="stylesheet" href="style.css?v=v22-20261216r2">
+<link rel="stylesheet" href="polish.css?v=v22-20261216r1">
+<link rel="stylesheet" href="seonjam.css?v=20261216r1">
 <link rel="stylesheet" href="easter-eggs.css?v=v22-20261207a">
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41a26481130d49e68d4af392c45ef969"}'></script>
+<script type="module">
+  if (['choam.studio', 'www.choam.studio'].includes(location.hostname)) {
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = '{"token":"41a26481130d49e68d4af392c45ef969"}';
+    document.head.append(beacon);
+  }
+</script>
 </head>
 <body>
 <div class="sr-only" lang="en" data-agent-greeting>
@@ -149,10 +158,10 @@
 <main class="track" id="projects" data-track aria-label="Ours" aria-roledescription="carousel">
   <article class="plate" id="seonjam" data-plate="seonjam" aria-labelledby="t-seonjam">
     <div class="caption">
-      <p class="cap-meta"><span class="num">01 / 06</span><span class="status" data-status>Web Demo Live · In development</span></p>
-      <h2 class="cap-title" id="t-seonjam"><a href="pages/seonjam">선잠 DOZE</a></h2>
-      <p class="cap-line">Does an AI dream of a sunlit classroom?</p>
-      <p class="cap-text">You speak in your own words, and pick from choices when it matters. Casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day.</p>
+      <p class="cap-meta"><span class="num">01 / 06</span><span class="status" data-status>Web demo live</span></p>
+      <h2 class="cap-title" id="t-seonjam"><a href="pages/seonjam"><img class="wm-seonjam" src="assets/seonjam-lobby/seonjam_logo_A_white.png" width="1774" height="726" alt="선잠 DOZE"></a></h2>
+      <p class="cap-line">Asleep, or only pretending?</p>
+      <p class="cap-text">Chat-based interactive movie</p>
       <div class="cap-acts"><a class="plate-more" href="pages/seonjam" aria-label="Explore 선잠 DOZE">Explore</a><a class="prod-act" href="https://doze.choam.studio" target="_blank" rel="noopener" aria-label="Try 선잠 DOZE">Try</a></div>
     </div>
   </article>
@@ -211,9 +220,9 @@
 
 <p class="sr-only" aria-live="polite" data-live></p>
 <div class="grain" aria-hidden="true"></div>
-<script src="main.js?v=v22-20261210a"></script>
+<script src="main.js?v=v22-20261216r5"></script>
 <script src="text-reveal.js?v=v22-20261118a"></script>
 <script src="astra-hero.js?v=v22-20261118a"></script>
-<script src="easter-eggs.js?v=v22-20261207a"></script>
+<script src="easter-eggs.js?v=v22-20261216r1"></script>
 </body>
 </html>
