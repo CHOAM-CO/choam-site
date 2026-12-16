@@ -913,9 +913,9 @@
       summary: 'Somewhere by a cold sea. Pick a reply or say it your way in the free 10-minute browser demo.',
       description: [
         'Pick a reply, or type what you really want to say.\nThe free 10-minute demo runs in your browser.',
-        'Her hand is warm in the sea mist. Then something feels off.\nIn the full game, what she writes in her diary changes tomorrow.',
-        'The last light turns red behind the fence.\nIt looks like any other evening, but it’s a little too still.',
-        'Snow falls on yellow flowers by the sea.\nSpring feels close here, even when it’s still cold.',
+        'A cold wind comes off the sea.\nShe stands with her hair in her eyes.',
+        'Sunlight falls across the hall.\nShe stops at the edge of the light.',
+        'A wave breaks behind her.\nShe turns to look back.',
         ''
       ],
       ko: {
@@ -924,9 +924,9 @@
         summary: '찬 바람이 부는 바닷가 마을. 무료 10분 웹 데모에서 답을 고르거나 하고 싶은 말을 직접 써 보세요.',
         description: [
           '답을 골라도, 하고 싶은 말을 직접 써도 돼요.\n브라우저에서 10분, 무료로 해 볼 수 있어요.',
-          '바다 안개 속에서 잡은 손은 따뜻한데, 문득 서늘해져요.\n본편에선 오늘 일기장에 남은 말이 내일을 바꿔요.',
-          '철망 너머로 저녁이 붉게 물들어요.\n늘 보던 풍경인데, 오늘은 너무 조용해요.',
-          '바닷가 노란 유채꽃 위로 눈이 내려요.\n아직 추운데, 여기선 봄이 가까운 것 같아요.',
+          '바다에서 찬 바람이 불어와요.\n머리카락이 눈앞을 가려요.',
+          '복도 바닥에 햇빛이 들어요.\n그 빛 끝에 가만히 서 있어요.',
+          '등 뒤에서 파도가 부서져요.\n그 애가 고개를 돌려요.',
           ''
         ]
       },
@@ -936,9 +936,9 @@
         summary: '冷たい風が吹く海辺の町。無料の10分Web体験版で、返事を選んでも、自分の言葉で話しても。',
         description: [
           '返事を選んでも、言いたいことをそのまま打ち込んでも。\nブラウザで遊べる、無料の10分体験版。',
-          '海霧の中、つないだ手はあたたかい。なのに、ふと背筋が冷える。\n本編では、今日の日記に残った言葉が明日を変える。',
-          '金網の向こうで夕暮れが赤く染まる。\n見慣れた景色なのに、今日はやけに静か。',
-          '海辺の黄色い菜の花に雪が降る。\nまだ寒いのに、ここでは春が近い気がする。',
+          '海から冷たい風が吹いてくる。\n髪が目にかかる。',
+          '廊下の床に日が差す。\n光の端にじっと立っている。',
+          '背中の向こうで波が砕ける。\n彼女が振り向く。',
           ''
         ]
       },
@@ -946,9 +946,9 @@
       art: [0, 1, 2, 3, 4],
       panels: [
         { kind: 'art', optics: true, src: 'assets/seonjam-lobby/W11_R1_dark_corridor.webp', alt: 'A girl in the foreground of a dark corridor', altKo: '어두운 복도에 서 있는 소녀', altJa: '暗い廊下に立つ少女' },
-        { kind: 'art', src: 'assets/seonjam-archive/breakwater-handhold.webp', alt: 'Holding hands in the sea mist', altKo: '바다 안개 속에서 맞잡은 손', altJa: '海霧の中でつなぐ手', pos: '50% 47%', posM: '43% 47%' },
-        { kind: 'art', src: 'assets/seonjam-archive/chainlink-sunset.webp', alt: 'Crimson dusk behind a chain-link fence', altKo: '철망 너머 붉은 저녁', altJa: '金網越しの赤い夕暮れ', pos: '84% 45%', posM: '76% 45%' },
-        { kind: 'art', src: 'assets/seonjam-archive/snow-canola.webp', alt: 'Snow over yellow canola', altKo: '눈 내리는 노란 유채꽃밭', altJa: '雪が降る黄色い菜の花畑', pos: '50% 43%', posM: '43% 43%' },
+        { kind: 'art', src: 'assets/seonjam-20261216/W11_R4_rough55_yeji_cold_shore_wind_16x9.webp', alt: 'Wind sweeps a girl’s hair across her face on a rocky shore', altKo: '바위 해안에서 머리카락이 바람에 날리는 소녀', altJa: '岩場の海岸で髪を風になびかせる少女', pos: '72% 50%', posM: '58% 50%' },
+        { kind: 'art', src: 'assets/seonjam-20261216/W6_C2_opt25_yeji_chiaroscuro_corridor_16x9.webp', alt: 'A girl stands where sunlight reaches into a dark hall', altKo: '어두운 복도에서 햇빛을 받으며 서 있는 소녀', altJa: '暗い廊下で日差しを浴びて立つ少女', pos: '42% 50%', posM: '29% 50%' },
+        { kind: 'art', src: 'assets/seonjam-20261216/W12_K3_k50_yeji_kinetic_shore_whipturn_16x9.webp', alt: 'A girl looks back as a wave breaks behind her', altKo: '등 뒤에서 파도가 부서질 때 돌아보는 소녀', altJa: '背後で波が砕ける中、振り向く少女', pos: '65% 50%', posM: '59% 50%' },
         { kind: 'video', activeOnly: true, src: 'assets/seonjam-ui-motion-v5-20261129.mp4', poster: 'assets/seonjam-ui-motion-v5-poster-20261129.webp', alt: 'A typed reply and dialogue choices', altKo: '직접 답을 쓰고 선택지를 고르는 화면', altJa: '自分で返事を書き、選択肢を選ぶ画面', cap: 'In development · Free web demo open', capKo: '개발 중 화면 · 무료 웹 데모 공개', capJa: '開発中の映像 · 無料Web体験版公開中' }
       ]
     },
@@ -1648,7 +1648,25 @@
   const galleryWall = only === 'art' ? document.querySelector('[data-gallery-wall]') : archiveWall;
   if (galleryWall) {
     const DATA = window.CHOAM_GALLERY || {};
-    const ITEMS = archiveWall ? (window.SEONJAM_ARCHIVE_ITEMS || []) : (Array.isArray(DATA.items) ? DATA.items : []);
+    const SEONJAM_ARCHIVE_ITEMS = [
+      ['W11_R4_rough55_yeji_cold_shore_wind_16x9', 1078, 'Wind sweeps her hair across her face on a rocky shore', '바위 해안에서 머리카락이 바람에 날리는 소녀', '岩場の海岸で髪を風になびかせる少女'],
+      ['W7_A1_opt25_yeji_rain_glass_fg_4x3', 1440, 'She rests her cheek on her hand behind rain-streaked glass', '빗방울 맺힌 유리 너머로 턱을 괸 소녀', '雨粒のついたガラス越しに頬杖をつく少女'],
+      ['W6_C2_opt25_yeji_chiaroscuro_corridor_16x9', 1078, 'She stands where sunlight reaches into a dark hall', '어두운 복도에서 햇빛을 받으며 서 있는 소녀', '暗い廊下で日差しを浴びて立つ少女'],
+      ['W11_R2_rough55_yeji_tunnel_turn_4x3', 1440, 'She glances back inside a tunnel', '터널 안에서 뒤를 돌아보는 소녀', 'トンネルの中で振り向く少女'],
+      ['W12_K4_k50_yeji_kinetic_car_wind_4x3', 1440, 'Wind tosses her hair at an open car window', '열린 차창 옆에서 머리카락이 날리는 소녀', '開いた車窓のそばで髪が風になびく少女'],
+      ['W6_C3_opt25_yeji_f12_camellia_macro_4x3', 1440, 'Her face appears between dark leaves', '어두운 잎 사이로 보이는 소녀의 얼굴', '暗い葉の間からのぞく少女の顔'],
+      ['W12_K3_k50_yeji_kinetic_shore_whipturn_16x9', 1078, 'She turns as a wave breaks behind her', '등 뒤에서 파도가 부서질 때 돌아보는 소녀', '背後で波が砕ける中、振り向く少女'],
+      ['W7_A2_opt25_yeji_fluorescent_stairwell_16x9', 1078, 'She stands below a fluorescent light by the stairs', '계단 옆 형광등 아래 서 있는 소녀', '階段脇の蛍光灯の下に立つ少女'],
+      ['W7_A4_opt25_yeji_dappled_forest_16x9', 1078, 'Sunlight through the leaves lands on her face', '나뭇잎 사이로 비친 햇살을 얼굴에 받는 소녀', '木漏れ日が顔に差す少女'],
+      ['W11_R3_rough55_yeji_rainy_transit_4x3', 1440, 'She sits beside a rainy bus window', '빗물이 흐르는 버스 창가에 앉은 소녀', '雨が流れるバスの窓辺に座る少女'],
+      ['W11_R1_rough55_yeji_dark_corridor_16x9', 1078, 'She looks back in a dark hall lined with windows', '창이 늘어선 어두운 복도에서 돌아보는 소녀', '窓が並ぶ暗い廊下で振り向く少女'],
+      ['W12_K2_k50_yeji_kinetic_rain_dash_4x3', 1440, 'She runs down a wet lane between stone walls', '젖은 돌담길을 달리는 소녀', '濡れた石垣の路地を駆ける少女'],
+      ['W9_H2_opt25_yeji_sheer_curtain_4x3', 1440, 'A sheer curtain billows beside her', '얇은 커튼이 바람에 부푸는 창가의 소녀', '薄いカーテンが風にふくらむ窓辺の少女'],
+      ['W7_A3_opt25_yeji_sunstar_silhouette_4x3', 1440, 'Her profile is silhouetted against the glittering sea', '반짝이는 바다를 등진 소녀의 옆모습', 'きらめく海を背にした少女の横顔'],
+      ['W12_K1_k50_yeji_kinetic_corridor_run_16x9', 1078, 'She runs past the hall windows', '복도 창문 옆을 달려가는 소녀', '廊下の窓のそばを駆ける少女'],
+      ['W4_R1A_film55_yeji_classroom_1row_16x9', 1078, 'She sits at a desk beside the classroom windows', '교실 창가의 책상에 앉은 소녀', '教室の窓際の机に座る少女']
+    ].map(([file, h, alt, altKo, altJa]) => ({ src: `assets/seonjam-20261216/${file}.webp`, w: 1920, h, alt, altKo, altJa }));
+    const ITEMS = archiveWall ? SEONJAM_ARCHIVE_ITEMS : (Array.isArray(DATA.items) ? DATA.items : []);
     const COVER = DATA.cover || (ITEMS[0] ? { src: ITEMS[0].src, alt: ITEMS[0].alt } : null);
     const artProj = PROJECTS.find(p => p.id === 'art');
     let wallOn = null, builtCols = 0, lbIdx = -1, lbOpener = null;
