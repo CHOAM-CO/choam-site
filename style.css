@@ -2730,12 +2730,13 @@ body.page-gallery.gw-wall .deck .now { display: none; }
 @media (min-width: 768px) {
   .plate[data-plate="art"],
   .plate.gw-cover {
-    --art-caption-scrim: radial-gradient(ellipse 20% 28% at 98% 80%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.16) 54%, transparent 86%);
+    --art-caption-right: clamp(64px, 5.4vw, 84px);
+    --art-caption-scrim: radial-gradient(ellipse 20% 28% at calc(100% - var(--art-caption-right) + 12px) 80%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.16) 54%, transparent 86%);
   }
   .plate[data-plate="art"] .caption,
   .plate.gw-cover .caption {
-    right: clamp(24px, 2.8vw, 44px);
-    bottom: calc(var(--deck-h) + 20px);
+    right: var(--art-caption-right);
+    bottom: calc(var(--deck-h) + 24px);
     width: auto;
     align-items: flex-end;
     text-align: right;
