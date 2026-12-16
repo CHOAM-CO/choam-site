@@ -2684,7 +2684,7 @@ body.has-cinema .index-rail { opacity: 0; pointer-events: none; transition: opac
 /* ==========================================================================
    /pages/art: cover plate, then an image-only masonry wall (Mino 2026-12-04)
    Wall: #000000 ground, pictures only. No bar, count, caption, frame, shadow, radius or translate.
-   Cover: horizontally mirrored Astra bookend (left portrait, right void) with standard right-column caption and one square hairline [View] button.
+   Cover: Seonjam harbor waiting room in its original orientation, with one square hairline [View] button.
    ========================================================================== */
 html:has(body.page-gallery),
 body.page-gallery {
@@ -2717,15 +2717,15 @@ body.page-gallery.gw-wall .deck .now { display: none; }
 .gallery-wall { display: block; background: var(--void); }
 .gw-cover[hidden],
 .gw-masonry[hidden] { display: none !important; }
-.plate[data-plate="art"] .art,
-.plate.gw-cover .art {
-  transform: scaleX(-1);
+.plate[data-plate="art"],
+.plate.gw-cover {
+  --art-caption-scrim: radial-gradient(ellipse 26% 28% at 71% 80%, rgba(5, 5, 6, 0.64), rgba(5, 5, 6, 0.34) 52%, transparent 86%);
 }
 .plate[data-plate="art"] .scrim {
-  background: linear-gradient(to right, rgba(5, 5, 6, 0.86) 0%, rgba(5, 5, 6, 0.72) 14%, rgba(5, 5, 6, 0.30) 20%, rgba(5, 5, 6, 0.06) 26%, rgba(5, 5, 6, 0) 30%), linear-gradient(to top, rgba(5, 5, 6, 0.42) 0%, rgba(5, 5, 6, 0) 28%);
+  background: var(--art-caption-scrim), linear-gradient(to right, rgba(5, 5, 6, 0.86) 0%, rgba(5, 5, 6, 0.72) 14%, rgba(5, 5, 6, 0.30) 20%, rgba(5, 5, 6, 0.06) 26%, rgba(5, 5, 6, 0) 30%), linear-gradient(to top, rgba(5, 5, 6, 0.42) 0%, rgba(5, 5, 6, 0) 28%);
 }
 .plate.gw-cover .scrim {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 28%);
+  background: var(--art-caption-scrim), linear-gradient(to top, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 28%);
 }
 .plate .cap-acts :is(a, button).art-view-btn {
   display: inline-flex;
@@ -2766,12 +2766,19 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   outline: 1px solid #EAEEF2;
   outline-offset: 4px;
 }
-@media (max-width: 767px) {
-  .plate[data-plate="art"] .scrim {
-    background: linear-gradient(to top, rgba(5, 5, 6, 0.92) 0%, rgba(5, 5, 6, 0.78) 38%, rgba(5, 5, 6, 0.24) 48%, rgba(5, 5, 6, 0) 58%);
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .plate[data-plate="art"],
+  .plate.gw-cover {
+    /* Keep both faces inside the portrait crop. Fade into the caption below the image. */
+    --art-image-end: min(86%, 200vw);
   }
+  .plate[data-plate="art"] .art,
+  .plate.gw-cover .art {
+    height: var(--art-image-end);
+  }
+  .plate[data-plate="art"] .scrim,
   .plate.gw-cover .scrim {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.18) 32%, rgba(0, 0, 0, 0) 48%);
+    background: linear-gradient(to bottom, transparent calc(var(--art-image-end) - 180px), rgba(5, 5, 6, 0.46) calc(var(--art-image-end) - 85px), var(--night) var(--art-image-end));
   }
 }
 
