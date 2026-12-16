@@ -1,0 +1,108 @@
+.seonjam-lobby {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.seonjam-lobby :is(.lobby-still, .lobby-video, .lobby-canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.seonjam-lobby :is(.lobby-still, .lobby-video) {
+  object-fit: cover;
+  object-position: 60% 38%;
+}
+.seonjam-lobby:not([data-lobby-mode="video"]) .lobby-video,
+.seonjam-lobby:not([data-lobby-mode="optics"]) .lobby-canvas {
+  visibility: hidden;
+}
+.p-seonjam .prod-copy { pointer-events: none; }
+.p-seonjam .prod-copy > * { pointer-events: auto; }
+.prod.p-seonjam .vis-video { background: transparent; }
+
+/* The cue is out of the copy flow, so the rail stays on the shared grid. */
+.seonjam-archive-link {
+  position: absolute;
+  right: calc(var(--gutter) + var(--col) + 24px);
+  bottom: calc(var(--deck-h) + 28px);
+  z-index: 2;
+  padding: 6px 0;
+  color: rgba(234,238,242,.68);
+  font: 400 10px/1.4 'IBM Plex Mono', monospace;
+  letter-spacing: .09em;
+  text-decoration: none;
+}
+.seonjam-archive-link:hover, .seonjam-archive-link:focus-visible { color: var(--bone); }
+
+html:has(body[data-project="seonjam"]), body[data-project="seonjam"] { background: #000000; }
+html:has(body[data-project="seonjam"]) { scroll-behavior: smooth; }
+#seonjam-archive {
+  padding: 24px clamp(12px, 2.4vw, 32px) calc(var(--deck-h) + 16px);
+  background: #000000;
+  scroll-margin-top: var(--mast-h);
+}
+.no-js #seonjam-archive { display: none; }
+#seonjam-archive h2 {
+  padding: 14px 0 20px;
+  border-top: 1px solid rgba(234,238,242,.12);
+  color: rgba(234,238,242,.67);
+  font: 400 11px/1.4 'IBM Plex Mono', 'SUIT Variable', monospace;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+#seonjam-archive .gw-masonry { padding: 0; }
+body.seonjam-archive-reading .deck { visibility: hidden; }
+
+@media (min-width: 1080px) and (min-height: 861px) {
+  .seonjam-archive-link {
+    right: var(--gutter);
+    bottom: calc(var(--deck-h) + 15px);
+  }
+}
+@media (max-width: 767px) {
+  .seonjam-lobby :is(.lobby-still, .lobby-video) { object-position: 40.5% 30%; }
+  .seonjam-archive-link { display: none; }
+  .prod.p-seonjam .rail-ctl {
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+  .prod.p-seonjam .dot { width: 16px; }
+  .prod.p-seonjam .dot i { width: 8px; }
+  .prod.p-seonjam .dot.is-current i { width: 13px; }
+  .prod.p-seonjam .count { font-size: 10px; letter-spacing: .06em; }
+  .prod.p-seonjam .rail-ctl .prod-act { flex: 0 0 118px; min-width: 118px; padding-inline: 6px; white-space: nowrap; }
+  .prod.p-seonjam[data-vis="art"] { padding-bottom: calc(var(--deck-h) + 24px); }
+  .prod.p-seonjam[data-vis="video"] {
+    gap: 10px;
+    justify-content: flex-end;
+    padding-bottom: calc(var(--deck-h) + 24px);
+  }
+  .prod.p-seonjam[data-vis="video"] .rail {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    visibility: hidden;
+  }
+  .prod.p-seonjam figcaption { font-size: 10px; letter-spacing: .08em; }
+}
+@media (max-width: 355px) {
+  .prod.p-seonjam .rail-ctl .count { display: none; }
+  .prod.p-seonjam .rail-ctl .prod-act { flex-basis: 96px; min-width: 96px; }
+}
+@media (max-width: 767px) and (max-height: 720px) {
+  .prod.p-seonjam .cap-title { margin-top: 8px; }
+  .prod.p-seonjam .wm-seonjam { height: 58px; }
+  .prod.p-seonjam .cap-line { margin-top: 8px; }
+  .prod.p-seonjam .rail { margin-top: 10px; padding-top: 10px; }
+  .prod.p-seonjam .slide p { font-size: 13px; line-height: 1.62; }
+  .prod.p-seonjam .choam-flywheel { margin-top: 9px; padding-top: 7px; }
+  .prod.p-seonjam[data-vis="video"] .vis video { width: min(100%, 302px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-project="seonjam"]) { scroll-behavior: auto; }
+}

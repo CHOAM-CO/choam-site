@@ -908,45 +908,49 @@
     {
       id: 'seonjam',
       title: '선잠 DOZE',
-      status: 'Web Demo Live · In development',
-      headline: 'Does an AI dream of a sunlit classroom?',
-      summary: 'You speak in your own words, and pick from choices when it matters. Casual jokes and clumsy lies alike stay in her diary that night, returning in a different gaze the next day.',
+      status: 'Web demo live',
+      headline: 'Asleep, or only pretending?',
+      summary: 'Somewhere by a cold sea. Pick a reply or say it your way in the free 10-minute browser demo.',
       description: [
-        'You can say whatever comes to mind, not just pick a scripted reply.\nShe may laugh it off, but try a clumsy lie and she will call you out on the spot.',
-        'What you say today stays in her diary tonight and quietly reshapes tomorrow.\nGrowing closer brings warmth, yet remembering too much can turn fragile all at once.',
-        'Live development footage showing expressions shifting with your words and a conversation unravelling the moment a lie is caught.\nStill a work in progress, though the web demo is open now if you want to step in and talk.'
+        'Pick a reply, or type what you really want to say.\nThe free 10-minute demo runs in your browser.',
+        'Her hand is warm in the sea mist. Then something feels off.\nIn the full game, what she writes in her diary changes tomorrow.',
+        'The last light turns red behind the fence.\nIt looks like any other evening, but it’s a little too still.',
+        'Snow falls on yellow flowers by the sea.\nSpring feels close here, even when it’s still cold.',
+        ''
       ],
       ko: {
-        status: '웹 데모 공개 · 개발 중',
-        headline: '인공지능은 햇살 든 교실의 꿈을 꾸는가',
-        summary: '직접 말을 걸어 대화를 이어가다가, 중요한 순간에는 선택지를 고릅니다. 무심코 던진 농담도 어설픈 거짓말도 그날 밤 일기장에 남아, 다음 날 다른 눈빛으로 돌아옵니다.',
+        status: '웹 데모 공개',
+        headline: '자니, 자는 척하니?',
+        summary: '찬 바람이 부는 바닷가 마을. 무료 10분 웹 데모에서 답을 고르거나 하고 싶은 말을 직접 써 보세요.',
         description: [
-          '대본에 적힌 답만 고르는 게 아니라, 떠오른 말을 그대로 건넵니다.\n가볍게 웃어넘길 때도 있지만, 어설픈 거짓말을 꺼내면 그 자리에서 따져 묻습니다.',
-          '오늘 나눈 말은 그날 밤 일기장에 남아서 다음 날을 바꿉니다.\n가까워질수록 다정해지지만, 때로는 너무 오래 기억하는 쪽이 더 위태로워지기도 합니다.',
-          '건넨 말에 표정이 달라지고, 거짓말이 들키는 순간 대화가 꼬이기 시작하는 실제 개발 화면입니다.\n아직 다듬고 있는 단계지만, 지금 열려 있는 웹 데모에서 바로 들어가 말을 걸어 볼 수 있습니다.'
+          '답을 골라도, 하고 싶은 말을 직접 써도 돼요.\n브라우저에서 10분, 무료로 해 볼 수 있어요.',
+          '바다 안개 속에서 잡은 손은 따뜻한데, 문득 서늘해져요.\n본편에선 오늘 일기장에 남은 말이 내일을 바꿔요.',
+          '철망 너머로 저녁이 붉게 물들어요.\n늘 보던 풍경인데, 오늘은 너무 조용해요.',
+          '바닷가 노란 유채꽃 위로 눈이 내려요.\n아직 추운데, 여기선 봄이 가까운 것 같아요.',
+          ''
         ]
       },
       ja: {
-        status: 'Web体験版公開中 · 開発中',
-        headline: '人工知能は陽だまりの教室の夢を見るか',
-        summary: '自分の言葉でそのまま話しかけ、大事な場面では選択肢を選びます。何気ない冗談も下手な嘘もその夜の日記に残り、次の日には少し違う眼差しになって返ってきます。',
+        status: 'Web体験版公開中',
+        headline: '寝てるの、寝たふりしてるの？',
+        summary: '冷たい風が吹く海辺の町。無料の10分Web体験版で、返事を選んでも、自分の言葉で話しても。',
         description: [
-          '台本どおりの返事を選ぶだけでなく、浮かんだ言葉をそのまま投げかけます。\n軽く笑い流すこともありますが、下手な嘘をつけばその場で問い詰められます。',
-          '今日交わした言葉はその夜の日記に残り、次の日の空気を変えていきます。\n近づくほど優しくなりますが、覚えすぎているほうが危うくなることもあります。',
-          'かけた言葉で表情が変わり、嘘がばれた瞬間に会話がこじれていく開発中の実機映像です。\nまだ整えている途中ですが、公開中のWeb体験版から今すぐ話しかけてみることができます。'
+          '返事を選んでも、言いたいことをそのまま打ち込んでも。\nブラウザで遊べる、無料の10分体験版。',
+          '海霧の中、つないだ手はあたたかい。なのに、ふと背筋が冷える。\n本編では、今日の日記に残った言葉が明日を変える。',
+          '金網の向こうで夕暮れが赤く染まる。\n見慣れた景色なのに、今日はやけに静か。',
+          '海辺の黄色い菜の花に雪が降る。\nまだ寒いのに、ここでは春が近い気がする。',
+          ''
         ]
       },
       action: { label: 'Try', href: 'https://doze.choam.studio' },
-      art: [0, 1, 2],
-      /* Homepage stage only: DAT-final key art behind the sunlit curtain, new immutable filename so the old asset and caches stay put. */
-      bg: { src: 'assets/seonjam-bg-20261118.webp', pos: '80% 50%', posM: '69% 50%' },
+      art: [0, 1, 2, 3, 4],
       panels: [
-        { kind: 'art', src: 'assets/seonjam-yeji-window-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 드는 복도 창가에서 35mm 필름통을 두 손으로 쥔 모습', altJa: '선잠 DOZE のコンセプトアート: 夕陽が差す廊下の窓辺でフィルムケースを両手に持つ場面', alt: '선잠 DOZE concept art: holding a 35mm film canister by a sunset wooden hallway window', pos: '56% 32%', posM: '50% 24%' },
-        { kind: 'art', src: 'assets/seonjam-seoa-rooftop-20261123.webp', altKo: '선잠 DOZE 컨셉 아트: 노을빛이 내려앉은 학교 옥상 철조망에 기대어 바라보는 모습', altJa: '선잠 DOZE のコンセプトアート: 夕陽に染まる校舎の屋上フェンスに寄りかかって見つめる場面', alt: '선잠 DOZE concept art: leaning against the school rooftop chain-link fence at sunset', pos: '62% 30%', posM: '58% 22%' },
-        /* In-game UI motion flow v5 capture (Mino 2026-11-29 23:35, slide 3) */
-        { kind: 'video', src: 'assets/seonjam-ui-motion-v5-20261129.mp4', poster: 'assets/seonjam-ui-motion-v5-poster-20261129.webp', ar: 16 / 9, altKo: '선잠 DOZE 개발 중인 UI 모션 영상: 자유 입력 대화, 갑작스러운 선택지 전환, 대화 기록이 흔들리는 흐름', altJa: '선잠 DOZE の開発中UIモーション映像: 自由入力の会話、選択肢への切り替え、記録が揺らぐ流れ', alt: '선잠 DOZE work-in-progress UI motion footage: free-text dialogue, sudden choice transition, and shifting memory log', cap: 'Work-in-progress UI motion (KR). Not final quality.', capKo: '개발 중인 UI 모션 화면입니다. 최종 퀄리티가 아닙니다.', capJa: '開発中のUIモーション画面です（韓国語版）。最終的なクオリティではありません。', pos: '50% 50%', posM: '50% 50%', lift: 0 }
-      ],
-      info: { kind: 'art', src: 'assets/seonjam-yeji-window-20261123.webp', pos: '56% 32%', posM: '50% 24%', side: 'end' }
+        { kind: 'art', optics: true, src: 'assets/seonjam-lobby/W11_R1_dark_corridor.webp', alt: 'A girl in the foreground of a dark corridor', altKo: '어두운 복도에 서 있는 소녀', altJa: '暗い廊下に立つ少女' },
+        { kind: 'art', src: 'assets/seonjam-archive/breakwater-handhold.webp', alt: 'Holding hands in the sea mist', altKo: '바다 안개 속에서 맞잡은 손', altJa: '海霧の中でつなぐ手', pos: '50% 47%', posM: '43% 47%' },
+        { kind: 'art', src: 'assets/seonjam-archive/chainlink-sunset.webp', alt: 'Crimson dusk behind a chain-link fence', altKo: '철망 너머 붉은 저녁', altJa: '金網越しの赤い夕暮れ', pos: '84% 45%', posM: '76% 45%' },
+        { kind: 'art', src: 'assets/seonjam-archive/snow-canola.webp', alt: 'Snow over yellow canola', altKo: '눈 내리는 노란 유채꽃밭', altJa: '雪が降る黄色い菜の花畑', pos: '50% 43%', posM: '43% 43%' },
+        { kind: 'video', activeOnly: true, src: 'assets/seonjam-ui-motion-v5-20261129.mp4', poster: 'assets/seonjam-ui-motion-v5-poster-20261129.webp', alt: 'A typed reply and dialogue choices', altKo: '직접 답을 쓰고 선택지를 고르는 화면', altJa: '自分で返事を書き、選択肢を選ぶ画面', cap: 'In development · Free web demo open', capKo: '개발 중 화면 · 무료 웹 데모 공개', capJa: '開発中の映像 · 無料Web体験版公開中' }
+      ]
     },
     {
       id: 'donguri-ryokan',
@@ -1072,7 +1076,7 @@
   /* ---------- clean URL: normalize /index(.html) -> / and strip .html extension ---------- */
   const cleanPathname = (p = location.pathname) => (p.replace(/\/index(?:\.html)?$/i, '/').replace(/\.html$/i, '') || '/');
   try {
-    const keepHash = !only ? location.hash : (only === 'art' && location.hash === '#wall' ? '#wall' : '');
+    const keepHash = !only || (only === 'art' && location.hash === '#wall') || (only === 'seonjam' && location.hash === '#seonjam-archive') ? location.hash : '';
     const cleanPath = cleanPathname(location.pathname);
     if (cleanPath !== location.pathname) {
       history.replaceState(history.state, '', cleanPath + location.search + keepHash);
@@ -1104,7 +1108,7 @@
   const setTitle = (el, p, T) => {
     if (!el) return;
     if (p.id === 'seonjam') {
-      el.innerHTML = `<span class="wm-seonjam-h"><img src="${url('assets/logo-seonjam.svg')}" alt="" draggable="false"><i class="wm-sep" aria-hidden="true"></i><span class="wm-en" lang="en">DOZE</span></span><span class="sr-only">${esc(T)}</span>`;
+      el.innerHTML = `<img class="wm-seonjam" src="${url('assets/seonjam-lobby/seonjam_logo_A_white.png')}" width="1774" height="726" alt="${esc(T)}" draggable="false">`;
       return;
     }
     if (p.id === 'donguri-ryokan') {
@@ -1640,23 +1644,24 @@
   /* ---------- Concept Art Gallery (/pages/art): a cover plate, then an image-only masonry wall.
      Wall rule (Mino 2026-12-04): no bar, no count, no captions, no frames. Only the pictures. Data lives in
      assets/gallery/gallery-data.js (window.CHOAM_GALLERY); alt text is for assistive tech and is never drawn. ---------- */
-  const galleryWall = only === 'art' ? document.querySelector('[data-gallery-wall]') : null;
+  const archiveWall = only === 'seonjam' ? document.querySelector('#seonjam-archive') : null;
+  const galleryWall = only === 'art' ? document.querySelector('[data-gallery-wall]') : archiveWall;
   if (galleryWall) {
     const DATA = window.CHOAM_GALLERY || {};
-    const ITEMS = Array.isArray(DATA.items) ? DATA.items : [];
+    const ITEMS = archiveWall ? (window.SEONJAM_ARCHIVE_ITEMS || []) : (Array.isArray(DATA.items) ? DATA.items : []);
     const COVER = DATA.cover || (ITEMS[0] ? { src: ITEMS[0].src, alt: ITEMS[0].alt } : null);
     const artProj = PROJECTS.find(p => p.id === 'art');
     let wallOn = null, builtCols = 0, lbIdx = -1, lbOpener = null;
 
-    galleryWall.innerHTML = `<article class="plate gw-cover is-on" data-gw-cover>
+    if (!archiveWall) galleryWall.innerHTML = `<article class="plate gw-cover is-on" data-gw-cover>
       <div class="stage"><img class="art" src="${COVER ? url(COVER.src) : ''}" alt="" style="--pos:${COVER && COVER.pos ? COVER.pos : '50% 42%'};--pos-m:${COVER && (COVER.posM || COVER.pos) ? (COVER.posM || COVER.pos) : '50% 42%'}" decoding="async"><div class="scrim" aria-hidden="true"></div></div>
       <div class="caption"><h2 class="cap-title" data-gw-cover-title></h2><div class="cap-acts"><button class="plate-more art-view-btn" type="button" data-gw-view></button></div></div>
     </article>
     <div class="gw-masonry" data-gw-masonry hidden></div>`;
     const cover = galleryWall.querySelector('[data-gw-cover]');
-    const coverImg = cover.querySelector('img.art');
-    const coverTitle = cover.querySelector('[data-gw-cover-title]');
-    const viewBtn = cover.querySelector('[data-gw-view]');
+    const coverImg = cover?.querySelector('img.art');
+    const coverTitle = cover?.querySelector('[data-gw-cover-title]');
+    const viewBtn = cover?.querySelector('[data-gw-view]');
     const mas = galleryWall.querySelector('[data-gw-masonry]');
 
     const lb = document.createElement('div');
@@ -1666,7 +1671,7 @@
     lb.hidden = true;
     lb.innerHTML = `<button class="gw-lb-close" type="button" data-gw-close>&times;</button>
       <button class="gw-lb-nav gw-lb-prev" type="button" data-gw-step="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>
-      <div class="gw-lb-stage" data-gw-stage><img class="gw-lb-img" src="" alt="" draggable="false"></div>
+      <div class="gw-lb-stage" data-gw-stage><img class="gw-lb-img" alt="" draggable="false"></div>
       <button class="gw-lb-nav gw-lb-next" type="button" data-gw-step="1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>`;
     document.body.appendChild(lb);
     const lbImg = lb.querySelector('.gw-lb-img');
@@ -1676,7 +1681,7 @@
 
     /* Four columns from 1280px, three from 860px, two below. Each tile goes to the shortest column, by known aspect ratio. */
     const colCount = () => (innerWidth >= 1280 ? 4 : innerWidth >= 860 ? 3 : 2);
-    const tileHTML = (it, i) => `<button class="gw-tile" type="button" data-gw-idx="${i}"><img src="${url(it.src)}" width="${it.w}" height="${it.h}" style="aspect-ratio: ${it.w} / ${it.h}" alt="${esc(pick(it, 'alt') || '')}" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+    const tileHTML = (it, i) => `<button class="gw-tile" type="button" data-gw-idx="${i}"><img src="${url(it.src)}" width="${it.w}" height="${it.h}" style="aspect-ratio: ${it.w} / ${it.h}" alt="${esc(pick(it, 'alt') || '')}" loading="${archiveWall || i >= 8 ? 'lazy' : 'eager'}" decoding="async"></button>`;
     const buildWall = () => {
       const n = colCount();
       const gap = parseFloat(getComputedStyle(mas).columnGap) || 10;
@@ -1729,10 +1734,16 @@
     const pageH1 = document.querySelector('h1.sr-only');
     const labelGallery = () => {
       const T = artProj ? nameOf(artProj) : 'Art';
-      coverTitle.textContent = 'ART';
-      viewBtn.textContent = L('View', '보기', '見る');
-      viewBtn.setAttribute('aria-label', L('View the art wall', '아트 갤러리 보기', 'アートギャラリーを見る'));
-      if (COVER) coverImg.alt = pick(COVER, 'alt') || '';
+      if (archiveWall) {
+        archiveWall.querySelector('h2').textContent = L('Concept Art & CG', '컨셉아트 · CG', 'コンセプトアート・CG');
+        const cue = document.querySelector('.seonjam-archive-link');
+        if (cue) cue.textContent = L('Archive ↓', '화보 ↓', '画集 ↓');
+      } else {
+        coverTitle.textContent = 'ART';
+        viewBtn.textContent = L('View', '보기', '見る');
+        viewBtn.setAttribute('aria-label', L('View the art wall', '아트 갤러리 보기', 'アートギャラリーを見る'));
+        if (COVER) coverImg.alt = pick(COVER, 'alt') || '';
+      }
       mas.querySelectorAll('.gw-tile').forEach(btn => {
         const item = ITEMS[Number(btn.dataset.gwIdx)];
         const img = btn.querySelector('img');
@@ -1743,6 +1754,7 @@
       lbPrevBtn.setAttribute('aria-label', L('Previous artwork', '이전 작품', '前の作品'));
       lbNextBtn.setAttribute('aria-label', L('Next artwork', '다음 작품', '次の作品'));
       if (!lb.hidden && ITEMS[lbIdx]) lbImg.alt = pick(ITEMS[lbIdx], 'alt') || '';
+      if (archiveWall) return;
       if (pageH1) pageH1.textContent = T;
       galleryWall.setAttribute('aria-label', T);
       if (artProj) {
@@ -1771,11 +1783,20 @@
       if (!first) scrollTo(0, 0);
     };
     const fromHash = () => setMode(location.hash === '#wall');
-    viewBtn.addEventListener('click', () => {
-      if (location.hash !== '#wall') location.hash = '#wall';
-      setMode(true);
-    });
-    addEventListener('hashchange', fromHash);
+    if (archiveWall) {
+      wallOn = true;
+      buildWall();
+      new IntersectionObserver(([entry]) => body.classList.toggle('seonjam-archive-reading', entry.isIntersecting), {
+        rootMargin: '0px 0px -64px 0px'
+      }).observe(archiveWall);
+    } else {
+      viewBtn.addEventListener('click', () => {
+        if (location.hash !== '#wall') location.hash = '#wall';
+        setMode(true);
+      });
+      addEventListener('hashchange', fromHash);
+      fromHash();
+    }
     let rz = 0;
     addEventListener('resize', () => {
       if (rz) return;
@@ -1813,10 +1834,9 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
     });
-    fromHash();
     relabel.push(labelGallery);
     labelGallery();
-    return;
+    if (!archiveWall) return;
   }
 
   if (!track) return;
@@ -1824,6 +1844,18 @@
   body.classList.add('v');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => (reduce.matches ? 'instant' : 'smooth');
+  const lobbyHTML = (spec, cls, attrs = '') => `<div class="seonjam-lobby ${cls}" data-lobby ${attrs}>
+    <img class="lobby-still" src="${url(spec.src)}" alt="" decoding="async">
+    <video class="lobby-video" muted playsinline loop preload="none" poster="${url(spec.src)}" aria-hidden="true">
+      <source data-src="${url('assets/seonjam-lobby/w11r1_lobby_loop_kling4_1080_1x.webm')}" type="video/webm">
+      <source data-src="${url('assets/seonjam-lobby/w11r1_lobby_loop_kling4_1080_1x.mp4')}" type="video/mp4">
+    </video>
+    <canvas class="lobby-canvas" hidden aria-hidden="true"></canvas>
+  </div>`;
+  const mountLobby = () => {
+    const el = track.querySelector('[data-lobby]');
+    if (el) import(url('lobby-optics.js?v=20261216r1')).then(({ mountLobbyOptics }) => mountLobbyOptics(el));
+  };
 
   /* ---------- landing (2026-10-13, Mino): one plate per project and an index rail on the left, the format of the
      choam-landing.html mockup. The opening above is untouched. Copy is the first sentence (EN) or first line (KO) of each
@@ -1840,6 +1872,7 @@
     };
     const altOf = o => pick(o, 'alt');
     const stageHTML = p => {
+      if (p.panels[0].optics) return `<div class="stage">${lobbyHTML(p.panels[0], 'art', 'aria-hidden="true"')}<div class="scrim" aria-hidden="true"></div></div>`;
       if (p.field === '602') return `<div class="stage"><div class="field sch-field six-field" aria-hidden="true">
           <svg class="stage-poster-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
             <path d="M 1920 160.0 C 1600 160.0, 1420 200.0, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 193.6 C 1600 193.6, 1420 216.4, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 227.3 C 1600 227.3, 1420 232.7, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 260.9 C 1600 260.9, 1420 249.1, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 294.5 C 1600 294.5, 1420 265.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 328.2 C 1600 328.2, 1420 281.8, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 361.8 C 1600 361.8, 1420 298.2, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 395.5 C 1600 395.5, 1420 314.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 429.1 C 1600 429.1, 1420 330.9, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 462.7 C 1600 462.7, 1420 347.3, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 496.4 C 1600 496.4, 1420 363.6, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 530.0 C 1600 530.0, 1420 380.0, 1220 540" fill="none" stroke="rgba(217,163,98,0.42)" stroke-width="1.5"/><path d="M 1920 563.6 C 1600 563.6, 1420 396.4, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 597.3 C 1600 597.3, 1420 412.7, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 630.9 C 1600 630.9, 1420 429.1, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 664.5 C 1600 664.5, 1420 445.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 698.2 C 1600 698.2, 1420 461.8, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 731.8 C 1600 731.8, 1420 478.2, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 765.5 C 1600 765.5, 1420 494.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 799.1 C 1600 799.1, 1420 510.9, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 832.7 C 1600 832.7, 1420 527.3, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 866.4 C 1600 866.4, 1420 543.6, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 900.0 C 1600 900.0, 1420 560.0, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/>
@@ -1881,6 +1914,7 @@
         wrap.insertAdjacentHTML('beforeend', getMenuHTML(p.id));
       }
     });
+    mountLobby();
     const plates = PROJECTS.map(p => document.getElementById(p.id)).filter(Boolean);
     /* Seamless in-plate 60fps video cinema for Scheherazade, 602, Lunasia (Mino 2026-12-02) */
     const PLATE_VIDEOS = {
@@ -2190,6 +2224,7 @@
   /* captions, alt text and copy are filled by labelSec, in the current language */
   const visual = (spec, j, i, reel) => {
     const on = j === 0 ? ' is-on' : '', cap = spec.cap ? '<figcaption></figcaption>' : '';
+    if (spec.optics) return lobbyHTML(spec, `media${on}`, `data-art="${i}"`);
     if (spec.kind === 'voice') return voice.visual(on, i);
     /* gallery: real artwork, as large as the plate allows; cut-out standings stand unframed, a full image sits framed */
     if (spec.kind === 'gallery') { const multi = spec.items.length > 1;
@@ -2203,7 +2238,7 @@
     if (spec.kind === 'raw') return `<figure class="media vis frame${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><img ${img}>${cap}</figure>`;
     if (spec.kind === 'video') {
       const rm = _reducedMotion.matches;
-      const attrs = rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
+      const attrs = spec.activeOnly ? 'data-active-video muted playsinline loop preload="none"' : rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
       const poster = spec.poster ? ` poster="${url(spec.poster)}"` : '';
       return `<figure class="media vis frame vis-video${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><video ${attrs}${poster} aria-label=""><source src="${url(spec.src)}" type="video/mp4"></video>${cap}</figure>`;
     }
@@ -2245,9 +2280,29 @@
         </div>
         ${only && FLYWHEEL[p.id] ? '<div class="choam-flywheel" data-flywheel></div>' : ''}
       </div>
+      ${p.id === 'seonjam' && archiveWall ? '<a class="seonjam-archive-link" href="#seonjam-archive"></a>' : ''}
     </section>`;
   }).join('');
   const secs = [...track.querySelectorAll('.prod')];
+  mountLobby();
+  const footage = track.querySelector('[data-active-video]');
+  if (footage) {
+    const frame = footage.closest('.media');
+    let visible = false;
+    const updateFootage = () => {
+      const on = visible && frame.classList.contains('is-on') && !document.hidden;
+      footage.controls = on && reduce.matches;
+      if (on && !reduce.matches) footage.play().catch(() => {});
+      else footage.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.45;
+      updateFootage();
+    }, { threshold: [0, 0.45] }).observe(footage.closest('.prod'));
+    new MutationObserver(updateFootage).observe(frame, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', updateFootage);
+    reduce.addEventListener('change', updateFootage);
+  }
   track.querySelectorAll('.get-wrap').forEach(wireGet);
   /* 602 mockup v3: the approval drawing is clickable. A pick sets figure[data-ai] (ask | ok | no); CSS swaps the result in. */
   track.querySelectorAll('.ai602').forEach(fig => {
@@ -2306,6 +2361,7 @@
       fwEl.innerHTML = `<span class="choam-flywheel-label">${esc(fw.label[lang] || fw.label.en)}</span>` +
         fw.links.map(lk => `<a class="choam-flywheel-link" href="${url(lk.href)}">${esc(lk[lang] || lk.en)}</a>`).join('');
     }
+    if (p.id === 'seonjam' && archiveWall) sec.querySelector('.seonjam-archive-link').textContent = L('Archive ↓', '화보 ↓', '画集 ↓');
     sec.querySelectorAll('[data-art]').forEach(m => {
       const spec = p.panels[m.dataset.art], alt = pick(spec, 'alt');
       if (spec.kind === 'voice') { voice.labelVisual(m, lang); return; }
@@ -2315,7 +2371,7 @@
       if (cv) { cv.replaceChildren(...chatBlocks(spec[lang] || spec.en)); if (alt) m.setAttribute('aria-label', alt); }
       if (lv) { const activeTab = Number(lv.querySelector('.lv-tab.is-on')?.dataset.lunTab || 0); lv.innerHTML = lunHTML(spec[lang] || spec.en, spec.mode, activeTab); if (alt) m.setAttribute('aria-label', alt); }
       if (spec.items) { if (alt) m.setAttribute('aria-label', alt); m.querySelectorAll('.gi').forEach((g, k) => { const it = spec.items[k]; g.querySelector('img').alt = pick(it, 'alt'); const n = g.querySelector('.gn'); if (n) n.textContent = pick(it, 'name'); }); }
-      else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
+      else if (spec.optics && img) img.alt = alt; else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
       if (cap) cap.textContent = pick(spec, 'cap');
     });
   };
@@ -2414,7 +2470,7 @@
       const on = Number(m.dataset.art) === p.panels.indexOf(art);
       m.classList.toggle('is-on', on);
       if (on) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true');
-      const vid = m.querySelector('video');
+      const vid = m.querySelector('video:not(.lobby-video, [data-active-video])');
       if (vid) {
         if (on && !_reducedMotion.matches) { if (vid.paused) { vid.currentTime = 0; vid.play().catch(() => {}); } }
         else if (!on && !vid.paused) vid.pause();
@@ -2432,7 +2488,7 @@
     });
     if (only) {
       const wantHash = '';
-      if (location.hash !== wantHash) history.replaceState(null, '', cleanPathname() + location.search + wantHash);
+      if (location.hash !== wantHash && !(archiveWall && location.hash === '#seonjam-archive')) history.replaceState(null, '', cleanPathname() + location.search + wantHash);
     } else {
       const hash = `#${p.id}/${k + 1}`;
       if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -2549,11 +2605,14 @@
   [track, ...secs.map(sec => sec.querySelector('.prod-copy'))].forEach(el => copyTop.observe(el));
 
   addEventListener('hashchange', () => {
+    if (archiveWall && location.hash === '#seonjam-archive') return;
     const [pi, k] = fromHash();
     goProd(pi, k);
   });
   relabel.push(() => { labelAll(); if (!atIntro) sync(secs[cur]); else setNext(null); });
-  if (location.hash) requestAnimationFrame(() => goProd(pi0, k0, true)); else if (intro) showIntro(); else sync(secs[0]);
+  if (archiveWall && location.hash === '#seonjam-archive') requestAnimationFrame(() => archiveWall.scrollIntoView({ behavior: 'instant' }));
+  else if (location.hash) requestAnimationFrame(() => goProd(pi0, k0, true));
+  else if (intro) showIntro(); else sync(secs[0]);
 })();
 
 /* ---------- letterbox chrome: the fixed bars return the screen on scroll down, come back on scroll up (Mino 2026-10-13 21:10:

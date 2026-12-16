@@ -733,30 +733,13 @@
   letter-spacing: 0.20em;
   color: rgba(234, 238, 242, 0.50);
 }
-.wm-seonjam-h {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-}
-.wm-seonjam-h img {
-  height: 62px;
-  width: auto;
+.wm-seonjam {
   display: block;
-}
-.wm-seonjam-h .wm-sep {
-  display: inline-block;
-  width: 1px;
-  height: 24px;
-  background: rgba(246, 242, 232, 0.26);
-}
-.wm-seonjam-h .wm-en {
-  font-family: 'IBM Plex Mono', 'SUIT Variable', sans-serif;
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: 0.42em;
-  margin-right: -0.42em;
-  color: rgba(234, 238, 242, 0.68);
-  transform: translateY(2px);
+  width: auto;
+  height: 94px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
 }
 .wm-donguri {
   display: block;
@@ -1280,20 +1263,7 @@ body.dl-page:lang(zh-TW) .dl .dlbtn {
   .prod .cap-meta .ch::after {
     background: rgba(234, 238, 242, 0.48);
   }
-  .wm-seonjam-h {
-    gap: 13px;
-  }
-  .wm-seonjam-h img {
-    height: 44px;
-  }
-  .wm-seonjam-h .wm-sep {
-    height: 18px;
-  }
-  .wm-seonjam-h .wm-en {
-    font-size: 11px;
-    letter-spacing: 0.34em;
-    margin-right: -0.34em;
-  }
+  .wm-seonjam { height: 68px; }
   .wm-donguri {
     width: min(228px, 72%);
   }
