@@ -513,10 +513,77 @@ body.v { height: auto; overflow-x: hidden; overflow-y: auto; }
 }
 
 /* ---------- Opening ---------- */
-.intro { min-height: 520px; background: var(--void); }
+.intro { min-height: 520px; background: #000; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.scene-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+.scene-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  background: #000;
+  pointer-events: none;
+}
+.scene-stage.is-black {
+  opacity: 0;
+  visibility: hidden;
+}
+.intro.is-reduced .scene-stage {
+  opacity: 0.34;
+}
+html.hero-pending .intro-title,
+html.hero-pending .intro-foot {
+  opacity: 0;
+}
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .scene-stage {
+    inset: auto 0;
+    top: 50%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1888 / 1072;
+    transform: translateY(-50%);
+  }
+  .scene-stage::before,
+  .scene-stage::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 16%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .scene-stage::before {
+    top: 0;
+    background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0) 100%);
+  }
+  .scene-stage::after {
+    bottom: 0;
+    background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0) 100%);
+  }
+  .scene-video {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
 .intro-title {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   top: calc(var(--mast-h) + (100% - var(--mast-h) - var(--deck-h)) * 0.25);
@@ -552,6 +619,7 @@ body.v { height: auto; overflow-x: hidden; overflow-y: auto; }
 }
 .intro-foot {
   position: absolute;
+  z-index: 2;
   left: var(--gutter);
   right: var(--gutter);
   bottom: calc(var(--deck-h) + 26px);

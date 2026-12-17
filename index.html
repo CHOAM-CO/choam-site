@@ -79,10 +79,10 @@
   ]
 }
 </script>
-<script>(function(){try{document.documentElement.classList.remove('no-js');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')document.documentElement.lang=l}catch(e){}})()</script>
+<script>(function(){try{document.documentElement.classList.remove('no-js');if(!location.hash&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('hero-pending');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')document.documentElement.lang=l}catch(e){}})()</script>
 <link rel="preload" href="assets/choam-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/astra-hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="style.css?v=v22-20261216art5">
+<link rel="preload" href="assets/seoa-hero-lawrence-poster-20261217.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="style.css?v=20261217-seoa-hero">
 <link rel="stylesheet" href="polish.css?v=v22-20261216r1">
 <link rel="stylesheet" href="seonjam.css?v=20261216r1">
 <link rel="stylesheet" href="easter-eggs.css?v=v22-20261207a">
@@ -136,9 +136,13 @@
   <nav class="proj-nav" data-menu aria-label="Projects"><ul data-projects></ul></nav>
 </header>
 
-<!-- opening: Astra blows out a match, then CHOAM resolves. Canvas (astra-hero.js) behind the CHOAM title; all text is real HTML -->
+<!-- opening: Seoa blows out a match (Lawrence of Arabia homage), hard-cuts to #000000, then CHOAM resolves; all text is real HTML -->
 <section class="intro" aria-label="CHOAM">
-  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="scene-stage" aria-hidden="true">
+    <video class="scene-video" muted playsinline preload="auto" poster="assets/seoa-hero-lawrence-poster-20261217.webp" aria-hidden="true">
+      <source src="assets/seoa-hero-lawrence-20261217.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="intro-title">
     <h1 class="intro-wm" aria-label="CHOAM"><span>C</span><span>H</span><span>O</span><span>A</span><span>M</span></h1>
     <p class="intro-motto">Culture must flow</p>
@@ -222,7 +226,7 @@
 <div class="grain" aria-hidden="true"></div>
 <script src="main.js?v=v22-20261216art3"></script>
 <script src="text-reveal.js?v=v22-20261118a"></script>
-<script src="astra-hero.js?v=v22-20261118a"></script>
+<script src="astra-hero.js?v=20261217-seoa-hero"></script>
 <script src="easter-eggs.js?v=v22-20261216r1"></script>
 </body>
 </html>
