@@ -1791,6 +1791,7 @@
     const clearWatch = () => {
       if (cinema._octRaf) { cancelAnimationFrame(cinema._octRaf); cinema._octRaf = 0; }
       if (cinema._octTimer) { clearTimeout(cinema._octTimer); cinema._octTimer = 0; }
+      if (cinema._holdTimer) { clearTimeout(cinema._holdTimer); cinema._holdTimer = 0; }
       if (cinema._blendTimer) { clearTimeout(cinema._blendTimer); cinema._blendTimer = 0; }
     };
     const showFallbackLogo = () => {
@@ -1802,23 +1803,50 @@
       showFallbackLogo();
       return;
     }
+    const scheduleLogoBlend = () => {
+      if (!target.classList.contains('is-snapped')) return;
+      if (cinema.classList.contains('is-logo-blended') || cinema._holdTimer) return;
+      if (!cinema.classList.contains('is-oct-armed')) {
+        cinema.classList.add('is-oct-armed');
+      }
+      if (cinema._octRaf) { cancelAnimationFrame(cinema._octRaf); cinema._octRaf = 0; }
+      if (cinema._blendTimer) { clearTimeout(cinema._blendTimer); cinema._blendTimer = 0; }
+      cinema._holdTimer = setTimeout(() => {
+        cinema._holdTimer = 0;
+        if (!target.classList.contains('is-snapped')) return;
+        cinema.classList.add('is-logo-blended');
+        clearWatch();
+      }, 350);
+    };
+    const armBlendFallback = () => {
+      if (!target.classList.contains('is-snapped')) return;
+      if (cinema.classList.contains('is-logo-blended') || cinema._holdTimer) return;
+      if (cinema._blendTimer) clearTimeout(cinema._blendTimer);
+      cinema._blendTimer = setTimeout(() => {
+        cinema._blendTimer = 0;
+        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && !cinema._holdTimer) {
+          cinema.classList.add('is-oct-armed', 'is-logo-blended');
+          clearWatch();
+        }
+      }, 4500);
+    };
     const syncPhases = () => {
       if (!target.classList.contains('is-snapped')) return false;
       const t = vid.currentTime || 0;
       if (!cinema.classList.contains('is-oct-armed') && (t >= 2.30 || vid.ended)) {
         cinema.classList.add('is-oct-armed');
       }
-      if (!cinema.classList.contains('is-logo-blended') && (t >= 3.25 || vid.ended)) {
-        cinema.classList.add('is-logo-blended');
-        clearWatch();
+      if (vid.ended) {
+        scheduleLogoBlend();
         return true;
       }
-      return cinema.classList.contains('is-logo-blended');
+      return cinema.classList.contains('is-logo-blended') || Boolean(cinema._holdTimer);
     };
     if (!cinema._wired602) {
       cinema._wired602 = true;
+      vid.addEventListener('playing', armBlendFallback);
       vid.addEventListener('timeupdate', syncPhases);
-      vid.addEventListener('ended', syncPhases);
+      vid.addEventListener('ended', scheduleLogoBlend);
       vid.addEventListener('error', () => {
         if (target.classList.contains('is-snapped')) showFallbackLogo();
       });
@@ -1852,11 +1880,12 @@
         }
       }, 2400);
       cinema._blendTimer = setTimeout(() => {
-        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended')) {
+        cinema._blendTimer = 0;
+        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && !cinema._holdTimer) {
           cinema.classList.add('is-oct-armed', 'is-logo-blended');
           clearWatch();
         }
-      }, 5600);
+      }, 6500);
     } else {
       cinema.classList.remove('is-oct-armed', 'is-logo-blended', 'is-fallback-logo');
       vid.pause();
