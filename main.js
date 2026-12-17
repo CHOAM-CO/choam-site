@@ -1654,28 +1654,11 @@
       </div>`;
     }
     if (kind === '602') {
-      const gId = `em-602-brass-${scope}`;
       return `<div class="emblem-602-cinema" data-emblem-602 aria-hidden="true">
-        <video class="emblem-602-vid" muted playsinline preload="metadata" aria-hidden="true">
-          <source src="${url('assets/602-gold-branch-20261217.mp4')}" type="video/mp4">
+        <img class="emblem-602-still" src="${url('assets/602-emblem-poster-20261217.webp')}" alt="" decoding="async" draggable="false">
+        <video class="emblem-602-vid" muted playsinline preload="metadata" poster="${url('assets/602-emblem-poster-20261217.webp')}" aria-hidden="true">
+          <source src="${url('assets/602-emblem-20261217.mp4')}" type="video/mp4">
         </video>
-        <svg class="emblem-svg emblem-602-oct" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="${gId}" x1="120" y1="8.9" x2="480" y2="591.1" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f3ece0" stop-opacity="0.92"/>
-              <stop offset="36%" stop-color="#e4c37d" stop-opacity="0.95"/>
-              <stop offset="72%" stop-color="#d9a362" stop-opacity="0.88"/>
-              <stop offset="100%" stop-color="#b58646" stop-opacity="0.80"/>
-            </linearGradient>
-          </defs>
-          <g stroke="url(#${gId})" stroke-linecap="square" stroke-linejoin="miter">
-            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 591.1 L 179.4 591.1 L 8.9 420.6 L 8.9 179.4 L 179.4 8.9 L 300 8.9" stroke-width="1.15"/>
-            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 591.1 L 420.6 591.1 L 591.1 420.6 L 591.1 179.4 L 420.6 8.9 L 300 8.9" stroke-width="1.15"/>
-            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 577.5 L 103.8 496.2 L 22.5 300 L 103.8 103.8 L 300 22.5" stroke-width="0.95"/>
-            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 577.5 L 496.2 496.2 L 577.5 300 L 496.2 103.8 L 300 22.5" stroke-width="0.95"/>
-          </g>
-        </svg>
-        <img class="emblem-602-logo" src="${url('assets/602-mark.webp')}" alt="" decoding="async" draggable="false">
       </div>`;
     }
     if (kind === 'lun') {
@@ -1762,11 +1745,12 @@
     <span class="vf-index">35mm &middot; f/1.4</span>
   </div>`;
 
-  const syncSchCinema = (target, snapped) => {
-    const cinema = target && target.querySelector('[data-emblem-sch]');
-    if (!cinema) return;
-    const vid = cinema.querySelector('.emblem-sch-vid');
-    if (!vid) return;
+  const syncCinemaNode = (cinema, vid, snapped) => {
+    if (!cinema || !vid) return;
+    if (!cinema._wiredCinemaErr) {
+      cinema._wiredCinemaErr = true;
+      vid.addEventListener('error', () => { cinema.classList.add('is-still'); });
+    }
     if (_reducedMotion.matches) {
       vid.pause();
       cinema.classList.add('is-still');
@@ -1784,118 +1768,12 @@
     }
   };
 
-  const sync602Cinema = (target, snapped) => {
-    const cinema = target && target.querySelector('[data-emblem-602]');
-    if (!cinema) return;
-    const vid = cinema.querySelector('.emblem-602-vid');
-    const clearWatch = () => {
-      if (cinema._octRaf) { cancelAnimationFrame(cinema._octRaf); cinema._octRaf = 0; }
-      if (cinema._octTimer) { clearTimeout(cinema._octTimer); cinema._octTimer = 0; }
-      if (cinema._holdTimer) { clearTimeout(cinema._holdTimer); cinema._holdTimer = 0; }
-      if (cinema._blendTimer) { clearTimeout(cinema._blendTimer); cinema._blendTimer = 0; }
-    };
-    const showFallbackLogo = () => {
-      clearWatch();
-      cinema.classList.remove('is-oct-armed');
-      cinema.classList.add('is-logo-blended', 'is-fallback-logo');
-    };
-    if (!vid) {
-      showFallbackLogo();
-      return;
-    }
-    const scheduleLogoBlend = () => {
-      if (!target.classList.contains('is-snapped')) return;
-      if (cinema.classList.contains('is-logo-blended') || cinema._holdTimer) return;
-      if (!cinema.classList.contains('is-oct-armed')) {
-        cinema.classList.add('is-oct-armed');
-      }
-      if (cinema._octRaf) { cancelAnimationFrame(cinema._octRaf); cinema._octRaf = 0; }
-      if (cinema._blendTimer) { clearTimeout(cinema._blendTimer); cinema._blendTimer = 0; }
-      cinema._holdTimer = setTimeout(() => {
-        cinema._holdTimer = 0;
-        if (!target.classList.contains('is-snapped')) return;
-        cinema.classList.add('is-logo-blended');
-        clearWatch();
-      }, 350);
-    };
-    const armBlendFallback = () => {
-      if (!target.classList.contains('is-snapped')) return;
-      if (cinema.classList.contains('is-logo-blended') || cinema._holdTimer) return;
-      if (cinema._blendTimer) clearTimeout(cinema._blendTimer);
-      cinema._blendTimer = setTimeout(() => {
-        cinema._blendTimer = 0;
-        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && !cinema._holdTimer) {
-          cinema.classList.add('is-oct-armed', 'is-logo-blended');
-          clearWatch();
-        }
-      }, 4500);
-    };
-    const syncPhases = () => {
-      if (!target.classList.contains('is-snapped')) return false;
-      const t = vid.currentTime || 0;
-      if (!cinema.classList.contains('is-oct-armed') && (t >= 2.30 || vid.ended)) {
-        cinema.classList.add('is-oct-armed');
-      }
-      if (vid.ended) {
-        scheduleLogoBlend();
-        return true;
-      }
-      return cinema.classList.contains('is-logo-blended') || Boolean(cinema._holdTimer);
-    };
-    if (!cinema._wired602) {
-      cinema._wired602 = true;
-      vid.addEventListener('playing', armBlendFallback);
-      vid.addEventListener('timeupdate', syncPhases);
-      vid.addEventListener('ended', scheduleLogoBlend);
-      vid.addEventListener('error', () => {
-        if (target.classList.contains('is-snapped')) showFallbackLogo();
-      });
-    }
-    clearWatch();
-    if (_reducedMotion.matches) {
-      vid.pause();
-      showFallbackLogo();
-      return;
-    }
-    if (snapped) {
-      cinema.classList.remove('is-oct-armed', 'is-logo-blended', 'is-fallback-logo');
-      void cinema.offsetWidth;
-      vid.loop = false;
-      try { vid.currentTime = 0; } catch (e) {}
-      const p = vid.play();
-      if (p && p.catch) p.catch(() => {
-        if (target.classList.contains('is-snapped')) showFallbackLogo();
-      });
-      const tick = () => {
-        if (!target.classList.contains('is-snapped') || syncPhases()) {
-          cinema._octRaf = 0;
-          return;
-        }
-        cinema._octRaf = requestAnimationFrame(tick);
-      };
-      cinema._octRaf = requestAnimationFrame(tick);
-      cinema._octTimer = setTimeout(() => {
-        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && vid.paused && (vid.currentTime || 0) < 0.05) {
-          showFallbackLogo();
-        }
-      }, 2400);
-      cinema._blendTimer = setTimeout(() => {
-        cinema._blendTimer = 0;
-        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && !cinema._holdTimer) {
-          cinema.classList.add('is-oct-armed', 'is-logo-blended');
-          clearWatch();
-        }
-      }, 6500);
-    } else {
-      cinema.classList.remove('is-oct-armed', 'is-logo-blended', 'is-fallback-logo');
-      vid.pause();
-      try { vid.currentTime = 0; } catch (e) {}
-    }
-  };
-
   const syncEmblemCinema = (target, snapped) => {
-    syncSchCinema(target, snapped);
-    sync602Cinema(target, snapped);
+    if (!target) return;
+    const sch = target.querySelector('[data-emblem-sch]');
+    if (sch) syncCinemaNode(sch, sch.querySelector('.emblem-sch-vid'), snapped);
+    const six = target.querySelector('[data-emblem-602]');
+    if (six) syncCinemaNode(six, six.querySelector('.emblem-602-vid'), snapped);
   };
 
   const observeSnap = els => {
