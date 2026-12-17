@@ -995,13 +995,13 @@
       },
       art: [0, 1, 2, 3, 4],
       panels: [
-        { kind: 'art', src: 'assets/ryokan_kv7_D.webp', altKo: '동구리 료칸 키 아트: 비 오는 저녁, 빨간 우산을 든 여우 소녀가 불 켜진 료칸 입구 앞에 서 있고 두 여우 자매가 뒤에서 지켜보는 모습', altJa: 'どんぐり旅館 のキーアート: 雨の夕暮れ、赤い傘を差した狐の少女が灯りのともる旅館の入口に立ち、二人の狐の姉妹が後ろで見守る', alt: 'Donguri Ryokan key art: on a rainy evening a fox girl with a red umbrella stands before the lit inn entrance while her two fox sisters look on', pos: '50% 30%', posM: '37% 50%' },
+        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/donguri-hero-B-20261217.mp4', poster: 'assets/donguri-hero-B-20261217.webp', altKo: '동구리 료칸 키 아트: 비 오는 저녁, 빨간 우산을 든 여우 소녀가 불 켜진 료칸 입구 앞에 서 있고 두 여우 자매가 뒤에서 지켜보는 모습', altJa: 'どんぐり旅館 のキーアート: 雨の夕暮れ、赤い傘を差した狐の少女が灯りのともる旅館の入口に立ち、二人の狐の姉妹が後ろで見守る', alt: 'Donguri Ryokan key art: on a rainy evening a fox girl with a red umbrella stands before the lit inn entrance while her two fox sisters look on', pos: '42% 45%', posM: '39% 40%' },
         { kind: 'art', src: 'assets/ryokan_loan.webp', altKo: '동구리 료칸 컨셉 아트: 산속 신사의 세 여우 신이 너구리 코가네 앞에서 차용증에 도장을 찍는 모습', altJa: 'どんぐり旅館 のコンセプトアート: 山の神社の三柱の狐神が、狸のコガネを前に借用書へ判を押す', alt: 'Donguri Ryokan concept art: three fox spirits stamping a loan contract across a low table from the tanuki Kogane', pos: '50% 35%', posM: '38% 50%' },
         { kind: 'art', src: 'assets/ryokan_salute.webp', altKo: '동구리 료칸 컨셉 아트: 햇살 드는 료칸 마당에서 세 여우 자매가 손님을 맞이하는 모습', altJa: 'どんぐり旅館 のコンセプトアート: 日の差す旅館の中庭で、狐の三姉妹がお茶とチェックリストを手にお客さんを出迎える', alt: 'Donguri Ryokan concept art: three fox sisters greeting guests in the sunny inn courtyard with tea and a checklist', pos: '50% 30%', posM: '50% 50%' },
         { kind: 'art', src: 'assets/ryokan_course.webp', altKo: '동구리 료칸 컨셉 아트: 주방에서 술을 따르고 저녁 코스 요리를 담아내는 여우 자매', altJa: 'どんぐり旅館 のコンセプトアート: 厨房で酒を注ぎ、夕食のコース料理を盛りつける狐の姉妹', alt: 'Donguri Ryokan concept art: fox sisters pouring sake and plating an evening course dish in the kitchen', pos: '50% 35%', posM: '48% 50%' },
         { kind: 'art', src: 'assets/ryokan_kv_B2.webp', altKo: '동구리 료칸 키 아트: 밤의 다다미방에서 종이 등불과 펼친 장부를 두고 낮은 상에 둘러앉은 여우 소녀와 너구리 소녀', altJa: 'どんぐり旅館 のキーアート: 夜の畳の間で、紙の行灯と開いた帳簿を前に、低い卓を囲む狐の少女と狸の少女', alt: 'Donguri Ryokan key art: fox and tanuki girls around a low table in a tatami room at night, with a paper lantern and an open ledger', pos: '50% 40%', posM: '56% 50%' }
       ],
-      info: { kind: 'art', src: 'assets/ryokan_kv7_D.webp', pos: '50% 30%', posM: '38% 50%' }
+      info: { kind: 'art', src: 'assets/donguri-hero-B-20261217.webp', pos: '42% 45%', posM: '39% 40%' }
     }
   ];
 
@@ -1642,6 +1642,174 @@
   };
   document.addEventListener('click', e => { if (getOpen && !getOpen.contains(e.target)) setGet(getOpen, false); });
   applyLang(lang, false);
+  /* ---------- Snap-triggered motion graphics: inline traced emblems (Scheherazade, 602, Lunasia),
+     background poster hairlines, 35mm optical viewfinder (Art), and reusable snap observer ---------- */
+  const emblemHTML = (kind, scope = 'h') => {
+    if (kind === 'sch') {
+      return `<div class="emblem-sch-cinema" data-emblem-sch aria-hidden="true">
+        <img class="emblem-sch-still" src="${url('assets/scheherazade-book-poster-20261217.webp')}" alt="" decoding="async" draggable="false">
+        <video class="emblem-sch-vid" muted playsinline preload="metadata" poster="${url('assets/scheherazade-book-poster-20261217.webp')}" aria-hidden="true">
+          <source src="${url('assets/scheherazade-book-20261217.mp4')}" type="video/mp4">
+        </video>
+      </div>`;
+    }
+    if (kind === '602') {
+      return `<div class="emblem-602-cinema" data-emblem-602 aria-hidden="true">
+        <img class="emblem-602-still" src="${url('assets/602-emblem-poster-20261217.webp')}" alt="" decoding="async" draggable="false">
+        <video class="emblem-602-vid" muted playsinline preload="metadata" poster="${url('assets/602-emblem-poster-20261217.webp')}" aria-hidden="true">
+          <source src="${url('assets/602-emblem-20261217.mp4')}" type="video/mp4">
+        </video>
+      </div>`;
+    }
+    if (kind === 'lun') {
+      const glId = `em-lun-glow-${scope}`;
+      const gdId = `em-lun-gold-${scope}`;
+      const fnId = `em-lun-faint-${scope}`;
+      const edges = [
+        [272, 246, 388, 214], [258, 320, 424, 286], [272, 394, 412, 362],
+        [388, 214, 424, 286], [424, 286, 412, 362], [340, 268, 412, 362],
+        [340, 268, 388, 214], [340, 268, 352, 388]
+      ];
+      return `<svg class="emblem-svg emblem-lun" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="${glId}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d9a362" stop-opacity="0.22"/>
+            <stop offset="55%" stop-color="#c47a8a" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#050506" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="${gdId}" x1="140" y1="110" x2="500" y2="530" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f3ece0"/>
+            <stop offset="48%" stop-color="#d9a362"/>
+            <stop offset="100%" stop-color="#b8737c"/>
+          </linearGradient>
+          <linearGradient id="${fnId}" x1="160" y1="160" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ebe5da" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#d9a362" stop-opacity="0.14"/>
+          </linearGradient>
+        </defs>
+        <circle class="lun-glow-bg" cx="320" cy="320" r="270" fill="url(#${glId})"/>
+        <circle class="lun-orbit-outer" cx="320" cy="320" r="216" stroke="url(#${fnId})" stroke-width="1.2" stroke-dasharray="4 8"/>
+        <circle class="lun-orbit-inner" pathLength="1" cx="320" cy="320" r="184" stroke="url(#${gdId})" stroke-opacity="0.38" stroke-width="1.5"/>
+        <path class="lun-crescent" pathLength="1" d="M358 148C262 158 190 239 196 336C202 433 283 504 380 494C316 472 272 410 272 334C272 250 328 178 398 156C385 150 372 147 358 148Z" fill="url(#${gdId})" fill-opacity="0.14" stroke="url(#${gdId})" stroke-width="3"/>
+        <g stroke="url(#${gdId})" stroke-opacity="0.55" stroke-width="1.6">
+          ${edges.map(([x1, y1, x2, y2], i) => `<line class="lun-edge" style="--i:${i}" pathLength="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`).join('')}
+        </g>
+        <path class="lun-pulse" pathLength="1" d="M148 320H242L264 292L288 358L316 238L344 396L370 278L392 338L412 320H492" stroke="url(#${gdId})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="lun-node lun-node-hi" cx="316" cy="238" r="7" fill="#050506" stroke="#f3ece0" stroke-width="3"/>
+        <circle class="lun-node lun-node-lo" cx="344" cy="396" r="6.5" fill="#050506" stroke="#d9a362" stroke-width="2.8"/>
+        <circle class="lun-node lun-node-side" style="--ni:0" cx="388" cy="214" r="5.5" fill="#d9a362"/>
+        <circle class="lun-node lun-node-side" style="--ni:1" cx="424" cy="286" r="6.5" fill="#f3ece0"/>
+        <circle class="lun-node lun-node-side" style="--ni:2" cx="412" cy="362" r="5.5" fill="#d9a362"/>
+        <path class="lun-star" d="M438 176Q440 194 458 196Q440 198 438 216Q436 198 418 196Q436 194 438 176Z" fill="#f3ece0"/>
+      </svg>`;
+    }
+    return '';
+  };
+
+  const posterSvgHTML = kind => {
+    if (kind === '602') {
+      const branches = Array.from({ length: 23 }, (_, i) => {
+        const y = (160 + i * (740 / 22)).toFixed(1);
+        const cy = (200 + i * (360 / 22)).toFixed(1);
+        const hero = i === 11;
+        const dist = Math.abs(i - 11);
+        return `<path class="poster-602-fan${hero ? ' is-hero' : ''}" style="--d:${dist}" pathLength="1" d="M 1220 540 C 1420 ${cy}, 1600 ${y}, 1920 ${y}" fill="none" stroke="${hero ? 'rgba(217,163,98,0.42)' : 'rgba(235,229,218,0.08)'}" stroke-width="${hero ? '1.5' : '1'}"/>`;
+      }).join('');
+      return `<svg class="stage-poster-svg stage-poster-602" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        ${branches}
+        <line class="poster-602-stem" pathLength="1" x1="1024" y1="540" x2="1220" y2="540" stroke="rgba(217,163,98,0.55)" stroke-width="1.6"/>
+        <circle class="poster-602-dot" cx="1024" cy="540" r="3" fill="#D9A362"/>
+        <text class="poster-602-num" x="1848" y="430" text-anchor="end" font-family="CHOAM Sans, sans-serif" font-size="300" font-weight="870" letter-spacing="-12" fill="none" stroke="rgba(235,229,218,0.07)" stroke-width="1.5">602</text>
+      </svg>`;
+    }
+    if (kind === 'sch') {
+      return `<svg class="stage-poster-svg stage-poster-sch" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <line class="poster-sch-line" pathLength="1" x1="1120" y1="96" x2="1120" y2="984" stroke="rgba(235,229,218,0.07)" stroke-width="1"/>
+        <path class="poster-sch-ticks" pathLength="1" d="M 1112 120 H 1128 M 1120 112 V 128 M 1112 960 H 1128 M 1120 952 V 968" stroke="rgba(217,163,98,0.65)" stroke-width="1.4"/>
+        <text class="poster-sch-num" x="1848" y="430" text-anchor="end" font-family="CHOAM Sans, sans-serif" font-size="300" font-weight="870" letter-spacing="-15" fill="none" stroke="rgba(235,229,218,0.075)" stroke-width="1.5">1,001</text>
+      </svg>`;
+    }
+    return '';
+  };
+
+  const artViewfinderHTML = () => `<div class="art-vf" aria-hidden="true">
+    <div class="art-shutter"></div>
+    <span class="vf-c vf-tl"></span><span class="vf-c vf-tr"></span><span class="vf-c vf-bl"></span><span class="vf-c vf-br"></span>
+    <svg class="vf-reticle" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="6.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="16 4.4"/>
+      <line x1="20" y1="4" x2="20" y2="11" stroke="currentColor" stroke-width="0.9"/>
+      <line x1="20" y1="29" x2="20" y2="36" stroke="currentColor" stroke-width="0.9"/>
+      <line x1="4" y1="20" x2="11" y2="20" stroke="currentColor" stroke-width="0.9"/>
+      <line x1="29" y1="20" x2="36" y2="20" stroke="currentColor" stroke-width="0.9"/>
+    </svg>
+    <span class="vf-index">35mm &middot; f/1.4</span>
+  </div>`;
+
+  const syncCinemaNode = (cinema, vid, snapped) => {
+    if (!cinema || !vid) return;
+    if (!cinema._wiredCinemaErr) {
+      cinema._wiredCinemaErr = true;
+      vid.addEventListener('error', () => { cinema.classList.add('is-still'); });
+    }
+    if (_reducedMotion.matches) {
+      vid.pause();
+      cinema.classList.add('is-still');
+      return;
+    }
+    if (snapped) {
+      cinema.classList.remove('is-still');
+      vid.loop = false;
+      try { vid.currentTime = 0; } catch (e) {}
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => { cinema.classList.add('is-still'); });
+    } else {
+      vid.pause();
+      try { vid.currentTime = 0; } catch (e) {}
+    }
+  };
+
+  const syncEmblemCinema = (target, snapped) => {
+    if (!target) return;
+    const sch = target.querySelector('[data-emblem-sch]');
+    if (sch) syncCinemaNode(sch, sch.querySelector('.emblem-sch-vid'), snapped);
+    const six = target.querySelector('[data-emblem-602]');
+    if (six) syncCinemaNode(six, six.querySelector('.emblem-602-vid'), snapped);
+  };
+
+  const observeSnap = els => {
+    const list = els.filter(Boolean);
+    if (!list.length) return;
+    if (_reducedMotion.matches) {
+      list.forEach(el => {
+        el.classList.add('is-on', 'is-snapped');
+        syncEmblemCinema(el, true);
+      });
+      return;
+    }
+    const snapIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.intersectionRatio >= 0.45) {
+          const wasSnapped = en.target.classList.contains('is-snapped');
+          en.target.classList.add('is-on', 'is-snapped');
+          if (!wasSnapped) syncEmblemCinema(en.target, true);
+        } else if (!en.isIntersecting || en.intersectionRatio < 0.05) {
+          const wasSnapped = en.target.classList.contains('is-snapped');
+          en.target.classList.remove('is-snapped');
+          if (wasSnapped) syncEmblemCinema(en.target, false);
+        }
+      });
+    }, { threshold: [0, 0.04, 0.45] });
+    list.forEach(el => snapIO.observe(el));
+    _reducedMotion.addEventListener('change', () => {
+      if (_reducedMotion.matches) {
+        list.forEach(el => {
+          el.classList.add('is-on', 'is-snapped');
+          syncEmblemCinema(el, true);
+        });
+      }
+    });
+  };
+
 
   /* ---------- Concept Art Gallery (/pages/art): a cover plate, then an image-only masonry wall.
      Wall rule (Mino 2026-12-04): no bar, no count, no captions, no frames. Only the pictures. Data lives in
@@ -1686,7 +1854,7 @@
     let wallOn = null, builtCols = 0, lbIdx = -1, lbOpener = null;
 
     if (!archiveWall) galleryWall.innerHTML = `<article class="plate gw-cover is-on" data-gw-cover>
-      <div class="stage"><img class="art" src="${COVER ? url(COVER.src) : ''}" alt="" style="--pos:${COVER && COVER.pos ? COVER.pos : '50% 42%'};--pos-m:${COVER && (COVER.posM || COVER.pos) ? (COVER.posM || COVER.pos) : '50% 42%'}" decoding="async"><div class="scrim" aria-hidden="true"></div></div>
+      <div class="stage"><img class="art" src="${COVER ? url(COVER.src) : ''}" alt="" style="--pos:${COVER && COVER.pos ? COVER.pos : '50% 42%'};--pos-m:${COVER && (COVER.posM || COVER.pos) ? (COVER.posM || COVER.pos) : '50% 42%'}" decoding="async"><div class="scrim" aria-hidden="true"></div>${artViewfinderHTML()}</div>
       <div class="caption"><h2 class="cap-title" data-gw-cover-title></h2><div class="cap-acts"><button class="plate-more art-view-btn" type="button" data-gw-view></button></div></div>
     </article>
     <div class="gw-masonry" data-gw-masonry hidden></div>`;
@@ -1704,7 +1872,8 @@
     lb.innerHTML = `<button class="gw-lb-close" type="button" data-gw-close>&times;</button>
       <button class="gw-lb-nav gw-lb-prev" type="button" data-gw-step="-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>
       <div class="gw-lb-stage" data-gw-stage><img class="gw-lb-img" alt="" draggable="false"></div>
-      <button class="gw-lb-nav gw-lb-next" type="button" data-gw-step="1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>`;
+      <div class="gw-lb-shutter" aria-hidden="true"></div>
+<button class="gw-lb-nav gw-lb-next" type="button" data-gw-step="1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" stroke="currentColor" stroke-width="1.25"/></svg></button>`;
     document.body.appendChild(lb);
     const lbImg = lb.querySelector('.gw-lb-img');
     const lbCloseBtn = lb.querySelector('[data-gw-close]');
@@ -1744,6 +1913,15 @@
       if (prevItem) { const im = new Image(); im.src = url(prevItem.src); }
       if (nextItem) { const im = new Image(); im.src = url(nextItem.src); }
     };
+    let lbShutterTimer = 0;
+    const triggerLbShutter = () => {
+      if (_reducedMotion.matches) return;
+      clearTimeout(lbShutterTimer);
+      lb.classList.remove('is-shutter');
+      void lb.offsetWidth;
+      lb.classList.add('is-shutter');
+      lbShutterTimer = setTimeout(() => lb.classList.remove('is-shutter'), 280);
+    };
     const openLightbox = (idx, opener) => {
       if (!ITEMS.length) return;
       lbOpener = opener || document.activeElement;
@@ -1751,10 +1929,13 @@
       syncLightbox();
       lb.hidden = false;
       body.classList.add('lb-open');
+      triggerLbShutter();
       lbCloseBtn.focus({ preventScroll: true });
     };
     const closeLightbox = () => {
       if (lb.hidden) return;
+      clearTimeout(lbShutterTimer);
+      lb.classList.remove('is-shutter');
       lb.hidden = true;
       body.classList.remove('lb-open');
       lbIdx = -1;
@@ -1765,6 +1946,7 @@
       if (lb.hidden || !ITEMS.length) return;
       lbIdx = ((lbIdx + delta) % ITEMS.length + ITEMS.length) % ITEMS.length;
       syncLightbox();
+      triggerLbShutter();
     };
 
     const pageH1 = document.querySelector('h1.sr-only');
@@ -1812,9 +1994,17 @@
       cover.hidden = wall;
       plates.hidden = !wall;
       if (wall) {
+        if (cover) cover.classList.remove('is-snapped');
         if (builtCols !== colCount() || !plates.firstChild) buildWall();
       } else {
         closeLightbox();
+        if (cover) {
+          if (_reducedMotion.matches) cover.classList.add('is-snapped');
+          else {
+            cover.classList.remove('is-snapped');
+            requestAnimationFrame(() => requestAnimationFrame(() => cover.classList.add('is-snapped')));
+          }
+        }
       }
       if (!first) scrollTo(0, 0);
     };
@@ -1908,26 +2098,19 @@
     const altOf = o => pick(o, 'alt');
     const stageHTML = p => {
       if (p.panels[0].optics) return `<div class="stage">${lobbyHTML(p.panels[0], 'art', 'aria-hidden="true"')}<div class="scrim" aria-hidden="true"></div></div>`;
-      if (p.field === '602') return `<div class="stage"><div class="field sch-field six-field" aria-hidden="true">
-          <svg class="stage-poster-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-            <path d="M 1920 160.0 C 1600 160.0, 1420 200.0, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 193.6 C 1600 193.6, 1420 216.4, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 227.3 C 1600 227.3, 1420 232.7, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 260.9 C 1600 260.9, 1420 249.1, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 294.5 C 1600 294.5, 1420 265.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 328.2 C 1600 328.2, 1420 281.8, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 361.8 C 1600 361.8, 1420 298.2, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 395.5 C 1600 395.5, 1420 314.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 429.1 C 1600 429.1, 1420 330.9, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 462.7 C 1600 462.7, 1420 347.3, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 496.4 C 1600 496.4, 1420 363.6, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 530.0 C 1600 530.0, 1420 380.0, 1220 540" fill="none" stroke="rgba(217,163,98,0.42)" stroke-width="1.5"/><path d="M 1920 563.6 C 1600 563.6, 1420 396.4, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 597.3 C 1600 597.3, 1420 412.7, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 630.9 C 1600 630.9, 1420 429.1, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 664.5 C 1600 664.5, 1420 445.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 698.2 C 1600 698.2, 1420 461.8, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 731.8 C 1600 731.8, 1420 478.2, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 765.5 C 1600 765.5, 1420 494.5, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 799.1 C 1600 799.1, 1420 510.9, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 832.7 C 1600 832.7, 1420 527.3, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 866.4 C 1600 866.4, 1420 543.6, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/><path d="M 1920 900.0 C 1600 900.0, 1420 560.0, 1220 540" fill="none" stroke="rgba(235,229,218,0.08)" stroke-width="1"/>
-            <line x1="1024" y1="540" x2="1220" y2="540" stroke="rgba(217,163,98,0.55)" stroke-width="1.6"/>
-            <circle cx="1024" cy="540" r="3" fill="#D9A362"/>
-            <text x="1848" y="430" text-anchor="end" font-family="CHOAM Sans, sans-serif" font-size="300" font-weight="870" letter-spacing="-12" fill="none" stroke="rgba(235,229,218,0.07)" stroke-width="1.5">602</text>
-          </svg></div>
-          <figure class="figure" aria-hidden="true"><img src="${url('assets/602-mark.webp')}" alt="" loading="lazy" ></figure></div>`;
+      if (p.field === '602') return `<div class="stage"><div class="field sch-field six-field" aria-hidden="true">${posterSvgHTML('602')}</div>
+          <figure class="figure figure-emblem" aria-hidden="true">${emblemHTML('602', 'home')}</figure></div>`;
       if (p.field === 'lun') return `<div class="stage"><div class="field sch-field lun-field" aria-hidden="true"></div>
-          <figure class="figure" aria-hidden="true"><img src="${url('assets/lunasia-mark.svg')}" alt="" loading="lazy" ></figure></div>`;
-      if (p.field === 'sch') return `<div class="stage"><div class="field sch-field" aria-hidden="true">
-          <svg class="stage-poster-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-            <line x1="1120" y1="96" x2="1120" y2="984" stroke="rgba(235,229,218,0.07)" stroke-width="1"/>
-            <path d="M 1112 120 H 1128 M 1120 112 V 128 M 1112 960 H 1128 M 1120 952 V 968" stroke="rgba(217,163,98,0.65)" stroke-width="1.4"/>
-            <text x="1848" y="430" text-anchor="end" font-family="CHOAM Sans, sans-serif" font-size="300" font-weight="870" letter-spacing="-15" fill="none" stroke="rgba(235,229,218,0.075)" stroke-width="1.5">1,001</text>
-          </svg></div>
-          <figure class="figure" aria-hidden="true"><img src="${url('assets/sera-mark.webp')}" alt="" loading="lazy" ></figure></div>`;
+          <figure class="figure figure-emblem" aria-hidden="true">${emblemHTML('lun', 'home')}</figure></div>`;
+      if (p.field === 'sch') return `<div class="stage"><div class="field sch-field" aria-hidden="true">${posterSvgHTML('sch')}</div>
+          <figure class="figure figure-emblem" aria-hidden="true">${emblemHTML('sch', 'home')}</figure></div>`;
       const a = p.bg || p.panels[p.art[0]];
-      return `<div class="stage"><img class="art" src="${url(a.src)}" alt="" style="--pos:${a.pos};--pos-m:${a.posM || a.pos}" loading="lazy" ><div class="scrim" aria-hidden="true"></div></div>`;
-    };
+      if (p.id === 'art') return `<div class="stage"><img class="art" src="${url(a.src)}" alt="" style="--pos:${a.pos};--pos-m:${a.posM || a.pos}" loading="lazy"><div class="scrim" aria-hidden="true"></div>${artViewfinderHTML()}</div>`;
+      if (a.kind === 'video' && a.fullBleed) {
+        return `<div class="stage"><div class="art-film" style="--pos:${a.pos || '42% 45%'};--pos-m:${a.posM || a.pos || '44% 40%'}"><img class="art art-film-still" src="${url(a.poster)}" alt="" loading="lazy" draggable="false"><video class="art art-film-video" data-stage-video muted playsinline loop preload="none" poster="${url(a.poster)}" aria-hidden="true"><source src="${url(a.src)}" type="video/mp4"></video></div><div class="scrim" aria-hidden="true"></div></div>`;
+      }
+return `<div class="stage"><img class="art" src="${url(a.src)}" alt="" style="--pos:${a.pos};--pos-m:${a.posM || a.pos}" loading="lazy" ><div class="scrim" aria-hidden="true"></div></div>`;
+};
     track.classList.add('plates');
     track.removeAttribute('aria-roledescription');
     /* The landing is a document first: index.html writes each card's caption out in full, so a crawler and a
@@ -1950,6 +2133,23 @@
       }
     });
     mountLobby();
+    track.querySelectorAll('[data-stage-video]').forEach(vid => {
+      const host = vid.closest('.plate') || vid;
+      let visible = false;
+      const syncStageVid = () => {
+        if (visible && !document.hidden && !_reducedMotion.matches) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      };
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting && en.intersectionRatio >= 0.15;
+        syncStageVid();
+      }, { threshold: [0, 0.15] }).observe(host);
+      document.addEventListener('visibilitychange', syncStageVid);
+      _reducedMotion.addEventListener('change', syncStageVid);
+    });
     const plates = PROJECTS.map(p => document.getElementById(p.id)).filter(Boolean);
     /* Seamless in-plate 60fps video cinema for Scheherazade, 602, Lunasia (Mino 2026-12-02) */
     const PLATE_VIDEOS = {
@@ -2066,8 +2266,9 @@
     document.querySelectorAll('[data-go-project]').forEach(a => { a.href = `#${a.dataset.goProject}`; });
 
     /* artwork comes up over 1.1s as its plate reaches the screen (reduced motion: already there) */
-    const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-on'); reveal.unobserve(e.target); } }), { threshold: .22 });
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-on'); reveal.unobserve(e.target); } }), { threshold: .22 });
     plates.forEach(el => reveal.observe(el));
+    observeSnap(plates.filter(el => el.id === 'scheherazade' || el.id === '602' || el.id === 'lunasia' || el.id === 'art'));
 
     const label = () => {
       PROJECTS.forEach((p, i) => {
@@ -2307,20 +2508,24 @@
     if (spec.kind === 'raw') return `<figure class="media vis frame${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}"><img ${img}>${cap}</figure>`;
     if (spec.kind === 'video') {
       const rm = _reducedMotion.matches;
-      const attrs = spec.activeOnly ? 'data-active-video muted playsinline loop preload="none"' : rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
+      const attrs = spec.activeOnly ? `data-active-video${spec.ambient ? ' data-ambient-video' : ''} muted playsinline loop preload="none"` : rm ? 'muted playsinline preload="metadata" controls' : 'autoplay loop muted playsinline preload="metadata"';
       const poster = spec.poster ? ` poster="${url(spec.poster)}"` : '';
+      const posStyle = spec.pos ? ` style="--pos:${spec.pos};--pos-m:${spec.posM || spec.pos}"` : '';
       const video = `<video ${attrs}${poster} aria-label=""><source src="${url(spec.src)}" type="video/mp4"></video>`;
-      if (spec.fullBleed) return `<div class="media media-film${on}" data-art="${i}">${video}</div>`;
+      if (spec.fullBleed) {
+        const still = spec.ambient && spec.poster ? `<img class="media-film-still" src="${url(spec.poster)}" alt="" draggable="false">` : '';
+        return `<div class="media media-film${spec.ambient ? ' media-film-ambient' : ''}${on}" data-art="${i}"${posStyle}>${still}${video}</div>`;
+      }
       return `<figure class="media vis frame vis-video${on}" data-art="${i}" style="--ar:${spec.ar || 16 / 9}">${video}${cap}</figure>`;
     }
     return `<img class="media${on}" data-art="${i}" ${img} style="--pos:${spec.pos};--pos-m:${spec.posM}">`;
   };
   const stage = p => {
     /* horizon field: the same atmosphere as the opening, lit cold (Scheherazade) or warm (DAT) */
-    const field = p.field === 'sch' ? '<div class="field sch-field" aria-hidden="true"></div>'
+    const field = p.field === 'sch' ? `<div class="field sch-field" aria-hidden="true">${posterSvgHTML('sch')}<div class="subpage-emblem">${emblemHTML('sch', 'sub')}</div></div>`
       : p.field === 'dat' ? '<div class="field dat-field" aria-hidden="true"><span class="dat-type">DAT</span></div>'
-      : p.field === '602' ? '<div class="field sch-field six-field" aria-hidden="true"><span class="dat-type six-type">602</span></div>'
-      : p.field === 'lun' ? '<div class="field sch-field lun-field" aria-hidden="true"><span class="dat-type lun-type">LUNASIA</span></div>' : '';
+      : p.field === '602' ? `<div class="field sch-field six-field" aria-hidden="true">${posterSvgHTML('602')}<div class="subpage-emblem">${emblemHTML('602', 'sub')}</div></div>`
+      : p.field === 'lun' ? `<div class="field sch-field lun-field" aria-hidden="true"><span class="dat-type lun-type">LUNASIA</span><div class="subpage-emblem">${emblemHTML('lun', 'sub')}</div></div>` : '';
     const used = p.reel ? p.panels : [...new Set(paras(p).map((_, k) => artFor(p, k)))];
     return field + used.map((spec, j) => visual(spec, j, p.panels.indexOf(spec), !!p.reel)).join('');
   };
@@ -2329,7 +2534,7 @@
   track.innerHTML = shown.map(p => {
     const ps = paras(p), n = steps(p), act = p.action;
     const ext = act && /^https?:/.test(act.href);
-    return `<section class="prod p-${p.id} k-${p.field || p.panels[0].kind}" id="${p.id}" data-prod="${p.id}"${p.reel ? ' data-reel' : ''} aria-labelledby="t-${p.id}">
+    return `<section class="prod p-${p.id} k-${p.field || (p.panels[0].fullBleed ? 'art' : p.panels[0].kind)}" id="${p.id}" data-prod="${p.id}"${p.reel ? ' data-reel' : ''} aria-labelledby="t-${p.id}">
       <div class="stage">${stage(p)}</div>
       <div class="prod-veil" aria-hidden="true"></div>
       <div class="prod-copy">
@@ -2357,13 +2562,13 @@
   }).join('');
   const secs = [...track.querySelectorAll('.prod')];
   mountLobby();
-  const footage = track.querySelector('[data-active-video]');
-  if (footage) {
+  track.querySelectorAll('[data-active-video]').forEach(footage => {
     const frame = footage.closest('.media');
+    const isAmbient = footage.hasAttribute('data-ambient-video');
     let visible = false;
     const updateFootage = () => {
       const on = visible && frame.classList.contains('is-on') && !document.hidden;
-      footage.controls = on && reduce.matches;
+      if (!isAmbient) footage.controls = on && reduce.matches;
       if (on && !reduce.matches) footage.play().catch(() => {});
       else footage.pause();
     };
@@ -2374,7 +2579,7 @@
     new MutationObserver(updateFootage).observe(frame, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('visibilitychange', updateFootage);
     reduce.addEventListener('change', updateFootage);
-  }
+  });
   track.querySelectorAll('.get-wrap').forEach(wireGet);
   /* 602 mockup v3: the approval drawing is clickable. A pick sets figure[data-ai] (ask | ok | no); CSS swaps the result in. */
   track.querySelectorAll('.ai602').forEach(fig => {
@@ -2622,6 +2827,11 @@
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
   [intro, ...secs].forEach(el => el && io.observe(el));
+  const subSnapTargets = secs.filter(el => el.id === 'scheherazade' || el.id === '602' || el.id === 'lunasia');
+  if (subSnapTargets.length) {
+    if (_reducedMotion.matches) subSnapTargets.forEach(el => { el.classList.add('is-on', 'is-snapped'); syncEmblemCinema(el, true); });
+    else requestAnimationFrame(() => requestAnimationFrame(() => observeSnap(subSnapTargets)));
+  }
 
   /* ---------- events ---------- */
   document.addEventListener('click', e => {
