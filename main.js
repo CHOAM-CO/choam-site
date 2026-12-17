@@ -1644,85 +1644,14 @@
   applyLang(lang, false);
   /* ---------- Snap-triggered motion graphics: inline traced emblems (Scheherazade, 602, Lunasia),
      background poster hairlines, 35mm optical viewfinder (Art), and reusable snap observer ---------- */
-  const star4Path = (cx, cy, R, r) =>
-    `M ${cx} ${cy - R} Q ${cx + r} ${cy - r} ${cx + R} ${cy} Q ${cx + r} ${cy + r} ${cx} ${cy + R} Q ${cx - r} ${cy + r} ${cx - R} ${cy} Q ${cx - r} ${cy - r} ${cx} ${cy - R} Z`;
-
   const emblemHTML = (kind, scope = 'h') => {
     if (kind === 'sch') {
-      const gId = `em-sch-gold-${scope}`;
-      const glId = `em-sch-glow-${scope}`;
-      const mx = x => +(620 - x).toFixed(1);
-      const wingPages = right => {
-        const X = right ? mx : x => x;
-        return `
-          <g class="sch-layer sch-cover">
-            <path d="M ${X(308)} 574 L ${X(10)} 574 C ${X(12)} 564, ${X(22)} 558, ${X(38)} 558 L ${X(282)} 564 L ${X(308)} 570 Z" fill="#050506" stroke="url(#${gId})" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M ${X(304)} 566 L ${X(18)} 566" stroke="url(#${gId})" stroke-width="3.2" stroke-linecap="round" opacity="0.62"/>
-          </g>
-          <g class="sch-layer sch-page-3">
-            <path d="M ${X(308)} 558 C ${X(244)} 526, ${X(126)} 524, ${X(34)} 550 L ${X(48)} 504 C ${X(138)} 490, ${X(244)} 504, ${X(308)} 542 Z" fill="#050506" stroke="url(#${gId})" stroke-width="7.2" stroke-linejoin="round"/>
-            <path d="M ${X(298)} 548 C ${X(236)} 514, ${X(132)} 508, ${X(46)} 528" fill="none" stroke="url(#${gId})" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
-          </g>
-          <g class="sch-layer sch-page-2">
-            <path d="M ${X(308)} 534 C ${X(246)} 478, ${X(148)} 466, ${X(66)} 498 L ${X(84)} 434 C ${X(160)} 418, ${X(254)} 448, ${X(308)} 508 Z" fill="#050506" stroke="url(#${gId})" stroke-width="6.8" stroke-linejoin="round"/>
-            <path d="M ${X(296)} 518 C ${X(238)} 468, ${X(152)} 452, ${X(78)} 472" fill="none" stroke="url(#${gId})" stroke-width="2.8" stroke-linecap="round" opacity="0.68"/>
-          </g>
-          <g class="sch-layer sch-page-1">
-            <path d="M ${X(308)} 502 C ${X(292)} 438, ${X(248)} 364, ${X(186)} 340 C ${X(146)} 326, ${X(116)} 354, ${X(122)} 394 C ${X(128)} 432, ${X(116)} 456, ${X(102)} 474 C ${X(176)} 446, ${X(254)} 466, ${X(308)} 514 Z" fill="#050506" stroke="url(#${gId})" stroke-width="7.2" stroke-linejoin="round"/>
-            <path d="M ${X(188)} 340 C ${X(152)} 330, ${X(122)} 356, ${X(128)} 388 C ${X(133)} 412, ${X(160)} 418, ${X(172)} 400 C ${X(181)} 386, ${X(168)} 372, ${X(154)} 378" fill="none" stroke="url(#${gId})" stroke-width="6.4" stroke-linecap="round"/>
-            <path d="M ${X(292)} 482 C ${X(246)} 428, ${X(198)} 406, ${X(138)} 422" fill="none" stroke="url(#${gId})" stroke-width="2.6" stroke-linecap="round" opacity="0.62"/>
-          </g>`;
-      };
-      const stars = [
-        [337, 145, 19, 4.4, 1], [305, 16, 17, 4.0, 2], [172, 115, 16, 3.8, 2], [409, 276, 16, 3.8, 1],
-        [408, 44, 13, 3.2, 3], [176, 256, 13, 3.2, 1], [439, 204, 13, 3.0, 2], [406, 99, 12, 2.8, 3],
-        [290, 363, 12, 2.8, 1], [218, 54, 11, 2.6, 3], [496, 155, 11, 2.6, 4], [187, 211, 10, 2.4, 2],
-        [436, 146, 10, 2.4, 3], [156, 183, 9, 2.2, 4]
-      ];
-      const dots = [
-        [377, 69, 4.2, 2], [470, 173, 4.0, 4], [117, 184, 4.0, 4], [212, 94, 3.8, 2],
-        [373, 262, 3.6, 1], [262, 298, 3.4, 1], [346, 47, 4.0, 3], [248, 22, 3.6, 3],
-        [447, 254, 3.4, 3], [474, 95, 3.8, 4], [274, 49, 3.0, 2], [143, 237, 2.8, 3],
-        [462, 128, 3.0, 4], [206, 286, 2.8, 2], [190, 162, 2.8, 2], [126, 125, 2.8, 4],
-        [361, 17, 2.8, 3], [170, 62, 2.8, 3], [478, 219, 2.8, 4], [434, 83, 2.5, 4]
-      ];
-      return `<svg class="emblem-svg emblem-sch" viewBox="0 0 620 600" fill="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="${glId}" cx="50%" cy="42%" r="48%">
-            <stop offset="0%" stop-color="#d9a362" stop-opacity="0.16"/>
-            <stop offset="65%" stop-color="#d9a362" stop-opacity="0.04"/>
-            <stop offset="100%" stop-color="#050506" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="${gId}" x1="310" y1="16" x2="310" y2="594" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f3ece0"/>
-            <stop offset="36%" stop-color="#e3bf79"/>
-            <stop offset="74%" stop-color="#d9a362"/>
-            <stop offset="100%" stop-color="#a87638"/>
-          </linearGradient>
-        </defs>
-        <circle class="sch-aura" cx="310" cy="285" r="245" fill="url(#${glId})"/>
-        <g class="sch-book">
-          <g class="sch-wing sch-wing-l">${wingPages(false)}</g>
-          <g class="sch-wing sch-wing-r">${wingPages(true)}</g>
-          <g class="sch-spine">
-            <line x1="310" y1="436" x2="310" y2="566" stroke="url(#${gId})" stroke-width="7.5" stroke-linecap="round"/>
-            <path d="M 284 568 Q 310 556 336 568 L 325 590 Q 310 598 295 590 Z" fill="#050506" stroke="url(#${gId})" stroke-width="6.5" stroke-linejoin="round"/>
-            <circle cx="310" cy="577" r="4.5" fill="url(#${gId})"/>
-          </g>
-        </g>
-        <g class="sch-wisps" stroke="url(#${gId})" stroke-linecap="round" fill="none">
-          <path class="sch-wisp sch-wisp-1" pathLength="1" d="M 304 430 C 282 396, 246 370, 248 326 C 250 292, 286 280, 274 244 C 266 222, 248 214, 238 198" stroke-width="6.4"/>
-          <path class="sch-wisp sch-wisp-2" pathLength="1" d="M 310 436 C 318 392, 344 364, 330 320 C 318 282, 280 272, 288 232" stroke-width="7.6"/>
-          <path class="sch-wisp sch-wisp-3" pathLength="1" d="M 316 426 C 344 396, 384 368, 376 324 C 370 292, 342 278, 350 246" stroke-width="6.0"/>
-        </g>
-        <g class="sch-moon">
-          <path d="M 326 80 C 264 84, 222 132, 224 190 C 226 242, 276 266, 332 246 C 356 237, 374 220, 384 198 C 350 218, 304 212, 282 184 C 262 158, 268 112, 326 80 Z" fill="url(#${gId})"/>
-        </g>
-        <g class="sch-stars">
-          ${stars.map(([cx, cy, R, r, w], i) => `<path class="sch-star sch-w${w}" style="--si:${i}" d="${star4Path(cx, cy, R, r)}" fill="url(#${gId})"/>`).join('')}
-          ${dots.map(([cx, cy, r, w], i) => `<circle class="sch-dot sch-w${w}" style="--si:${i}" cx="${cx}" cy="${cy}" r="${r}" fill="url(#${gId})"/>`).join('')}
-        </g>
-      </svg>`;
+      return `<div class="emblem-sch-cinema" data-emblem-sch aria-hidden="true">
+        <img class="emblem-sch-still" src="${url('assets/scheherazade-book-poster-20261217.webp')}" alt="" decoding="async" draggable="false">
+        <video class="emblem-sch-vid" muted playsinline preload="metadata" poster="${url('assets/scheherazade-book-poster-20261217.webp')}" aria-hidden="true">
+          <source src="${url('assets/scheherazade-book-20261217.mp4')}" type="video/mp4">
+        </video>
+      </div>`;
     }
     if (kind === '602') {
       const gId = `em-602-brass-${scope}`;
@@ -1833,6 +1762,28 @@
     <span class="vf-index">35mm &middot; f/1.4</span>
   </div>`;
 
+  const syncSchCinema = (target, snapped) => {
+    const cinema = target && target.querySelector('[data-emblem-sch]');
+    if (!cinema) return;
+    const vid = cinema.querySelector('.emblem-sch-vid');
+    if (!vid) return;
+    if (_reducedMotion.matches) {
+      vid.pause();
+      cinema.classList.add('is-still');
+      return;
+    }
+    if (snapped) {
+      cinema.classList.remove('is-still');
+      vid.loop = false;
+      try { vid.currentTime = 0; } catch (e) {}
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => { cinema.classList.add('is-still'); });
+    } else {
+      vid.pause();
+      try { vid.currentTime = 0; } catch (e) {}
+    }
+  };
+
   const sync602Cinema = (target, snapped) => {
     const cinema = target && target.querySelector('[data-emblem-602]');
     if (!cinema) return;
@@ -1892,13 +1843,18 @@
     }
   };
 
+  const syncEmblemCinema = (target, snapped) => {
+    syncSchCinema(target, snapped);
+    sync602Cinema(target, snapped);
+  };
+
   const observeSnap = els => {
     const list = els.filter(Boolean);
     if (!list.length) return;
     if (_reducedMotion.matches) {
       list.forEach(el => {
         el.classList.add('is-on', 'is-snapped');
-        sync602Cinema(el, true);
+        syncEmblemCinema(el, true);
       });
       return;
     }
@@ -1907,11 +1863,11 @@
         if (en.intersectionRatio >= 0.45) {
           const wasSnapped = en.target.classList.contains('is-snapped');
           en.target.classList.add('is-on', 'is-snapped');
-          if (!wasSnapped) sync602Cinema(en.target, true);
+          if (!wasSnapped) syncEmblemCinema(en.target, true);
         } else if (!en.isIntersecting || en.intersectionRatio < 0.05) {
           const wasSnapped = en.target.classList.contains('is-snapped');
           en.target.classList.remove('is-snapped');
-          if (wasSnapped) sync602Cinema(en.target, false);
+          if (wasSnapped) syncEmblemCinema(en.target, false);
         }
       });
     }, { threshold: [0, 0.04, 0.45] });
@@ -1920,7 +1876,7 @@
       if (_reducedMotion.matches) {
         list.forEach(el => {
           el.classList.add('is-on', 'is-snapped');
-          sync602Cinema(el, true);
+          syncEmblemCinema(el, true);
         });
       }
     });
@@ -2945,7 +2901,7 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
   [intro, ...secs].forEach(el => el && io.observe(el));
   const subSnapTargets = secs.filter(el => el.id === 'scheherazade' || el.id === '602' || el.id === 'lunasia');
   if (subSnapTargets.length) {
-    if (_reducedMotion.matches) subSnapTargets.forEach(el => { el.classList.add('is-on', 'is-snapped'); sync602Cinema(el, true); });
+    if (_reducedMotion.matches) subSnapTargets.forEach(el => { el.classList.add('is-on', 'is-snapped'); syncEmblemCinema(el, true); });
     else requestAnimationFrame(() => requestAnimationFrame(() => observeSnap(subSnapTargets)));
   }
 

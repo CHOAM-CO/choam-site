@@ -3021,53 +3021,50 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   .subpage-emblem { display: none; }
 }
 
-/* ---------- 03/06 Scheherazade: Closed-to-Open Book + Wisps + Moon + Stars ---------- */
-.emblem-sch .sch-aura {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.84);
+/* ---------- 03/06 Scheherazade: Pure-Black Blended R3A Reversed Opening Emblem ---------- */
+.plate[data-plate="scheherazade"] .stage,
+.plate[data-plate="scheherazade"] .sch-field,
+.p-scheherazade .stage,
+.p-scheherazade .sch-field {
+  background: #000000;
 }
-.emblem-sch .sch-spine {
-  opacity: 0.72;
+.plate[data-plate="scheherazade"] .figure-emblem,
+.p-scheherazade .subpage-emblem {
+  mix-blend-mode: lighten;
 }
-.emblem-sch .sch-wing-l {
-  transform-origin: 310px 566px;
-  transform: scaleX(0.06) skewY(-8deg);
-  opacity: 0.92;
+.emblem-sch-cinema {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  mix-blend-mode: lighten;
+  overflow: visible;
 }
-.emblem-sch .sch-wing-r {
-  transform-origin: 310px 566px;
-  transform: scaleX(0.06) skewY(8deg);
-  opacity: 0.92;
+.emblem-sch-cinema .emblem-sch-vid,
+.plate .figure .emblem-sch-still,
+.emblem-sch-cinema .emblem-sch-still {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 248%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-.emblem-sch .sch-layer {
-  transform-origin: 310px 566px;
+.plate .figure .emblem-sch-still,
+.emblem-sch-cinema .emblem-sch-still {
+  display: none;
 }
-.emblem-sch .sch-wing-l .sch-page-3 { transform: rotate(8deg) scaleX(0.84); }
-.emblem-sch .sch-wing-r .sch-page-3 { transform: rotate(-8deg) scaleX(0.84); }
-.emblem-sch .sch-wing-l .sch-page-2 { transform: rotate(16deg) scaleX(0.70); }
-.emblem-sch .sch-wing-r .sch-page-2 { transform: rotate(-16deg) scaleX(0.70); }
-.emblem-sch .sch-wing-l .sch-page-1 { transform: rotate(24deg) scaleX(0.56); }
-.emblem-sch .sch-wing-r .sch-page-1 { transform: rotate(-24deg) scaleX(0.56); }
-
-.emblem-sch .sch-wisp {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
+.emblem-sch-cinema.is-still .emblem-sch-vid {
+  display: none;
 }
-.emblem-sch .sch-moon {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translateY(24px) scale(0.88);
-  opacity: 0;
-}
-.emblem-sch .sch-star,
-.emblem-sch .sch-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0);
-  opacity: 0;
+.plate .figure .emblem-sch-cinema.is-still .emblem-sch-still,
+.emblem-sch-cinema.is-still .emblem-sch-still {
+  display: block;
 }
 
 .stage-poster-sch .poster-sch-line,
@@ -3080,72 +3077,6 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   opacity: 0;
   transform: translateY(8px);
 }
-
-.is-snapped .emblem-sch .sch-aura {
-  animation: snapFadeScale 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-}
-.is-snapped .emblem-sch .sch-spine {
-  animation: schSpineGleam 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
-}
-.is-snapped .emblem-sch .sch-wing-l {
-  animation: schWingLeftOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-.is-snapped .emblem-sch .sch-wing-r {
-  animation: schWingRightOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-.is-snapped .emblem-sch .sch-cover {
-  animation: schLayerSpread 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-.is-snapped .emblem-sch .sch-wing-l .sch-page-3 {
-  animation: schPage3L 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
-}
-.is-snapped .emblem-sch .sch-wing-r .sch-page-3 {
-  animation: schPage3R 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
-}
-.is-snapped .emblem-sch .sch-wing-l .sch-page-2 {
-  animation: schPage2L 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both;
-}
-.is-snapped .emblem-sch .sch-wing-r .sch-page-2 {
-  animation: schPage2R 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both;
-}
-.is-snapped .emblem-sch .sch-wing-l .sch-page-1 {
-  animation: schPage1L 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.39s both;
-}
-.is-snapped .emblem-sch .sch-wing-r .sch-page-1 {
-  animation: schPage1R 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.39s both;
-}
-.is-snapped .emblem-sch .sch-wisp-2 {
-  animation: snapStrokeDraw 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
-}
-.is-snapped .emblem-sch .sch-wisp-1 {
-  animation: snapStrokeDraw 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.74s both;
-}
-.is-snapped .emblem-sch .sch-wisp-3 {
-  animation: snapStrokeDraw 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.80s both;
-}
-.is-snapped .emblem-sch .sch-moon {
-  animation: schMoonRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
-}
-.is-snapped .emblem-sch .sch-w1 {
-  animation:
-    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.00s both,
-    schStarShimmer 5.6s ease-in-out calc(1.9s + var(--si, 0) * 0.27s) infinite;
-}
-.is-snapped .emblem-sch .sch-w2 {
-  animation:
-    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both,
-    schStarShimmer 6.2s ease-in-out calc(2.1s + var(--si, 0) * 0.31s) infinite;
-}
-.is-snapped .emblem-sch .sch-w3 {
-  animation:
-    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.30s both,
-    schStarShimmer 5.9s ease-in-out calc(2.2s + var(--si, 0) * 0.23s) infinite;
-}
-.is-snapped .emblem-sch .sch-w4 {
-  animation:
-    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.44s both,
-    schStarShimmer 6.6s ease-in-out calc(2.3s + var(--si, 0) * 0.29s) infinite;
-}
 .is-snapped .stage-poster-sch .poster-sch-line {
   animation: snapStrokeDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
 }
@@ -3154,60 +3085,6 @@ body.page-gallery.gw-wall .deck .now { display: none; }
 }
 .is-snapped .stage-poster-sch .poster-sch-num {
   animation: schPosterNum 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
-}
-
-@keyframes schSpineGleam {
-  0% { opacity: 0.65; }
-  45% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes schWingLeftOpen {
-  0% { transform: scaleX(0.06) skewY(-8deg); opacity: 0.92; }
-  100% { transform: scaleX(1) skewY(0deg); opacity: 1; }
-}
-@keyframes schWingRightOpen {
-  0% { transform: scaleX(0.06) skewY(8deg); opacity: 0.92; }
-  100% { transform: scaleX(1) skewY(0deg); opacity: 1; }
-}
-@keyframes schLayerSpread {
-  0% { opacity: 0.85; }
-  100% { opacity: 1; }
-}
-@keyframes schPage3L {
-  0% { transform: rotate(8deg) scaleX(0.84); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schPage3R {
-  0% { transform: rotate(-8deg) scaleX(0.84); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schPage2L {
-  0% { transform: rotate(16deg) scaleX(0.70); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schPage2R {
-  0% { transform: rotate(-16deg) scaleX(0.70); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schPage1L {
-  0% { transform: rotate(24deg) scaleX(0.56); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schPage1R {
-  0% { transform: rotate(-24deg) scaleX(0.56); }
-  100% { transform: rotate(0deg) scaleX(1); }
-}
-@keyframes schMoonRise {
-  0% { transform: translateY(24px) scale(0.88); opacity: 0; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-@keyframes schStarBloom {
-  0% { transform: scale(0); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-@keyframes schStarShimmer {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.64; }
 }
 @keyframes schPosterNum {
   0% { opacity: 0; transform: translateY(8px); }
@@ -3596,15 +3473,6 @@ body.page-gallery.gw-wall .deck .now { display: none; }
     animation: none !important;
     transition: none !important;
   }
-  .emblem-sch .sch-aura,
-  .emblem-sch .sch-spine,
-  .emblem-sch .sch-wing-l,
-  .emblem-sch .sch-wing-r,
-  .emblem-sch .sch-layer,
-  .emblem-sch .sch-wisp,
-  .emblem-sch .sch-moon,
-  .emblem-sch .sch-star,
-  .emblem-sch .sch-dot,
   .stage-poster-sch .poster-sch-line,
   .stage-poster-sch .poster-sch-ticks,
   .stage-poster-sch .poster-sch-num,
@@ -3626,9 +3494,12 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   }
   .plate .art-film-video,
   .media-film-ambient video,
+  .emblem-sch-cinema .emblem-sch-vid,
   .emblem-602-cinema .emblem-602-vid { display: none !important; }
   .plate .art-film-still,
   .media-film-ambient .media-film-still,
+  .plate .figure .emblem-sch-still,
+  .emblem-sch-cinema .emblem-sch-still,
   .plate .figure .emblem-602-still,
   .emblem-602-cinema .emblem-602-still { display: block !important; opacity: 1 !important; }
   .emblem-602-oct .e602-oct-outer { opacity: 0.92 !important; stroke-dashoffset: 0 !important; }
