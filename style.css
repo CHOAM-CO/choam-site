@@ -2975,3 +2975,646 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   .gw-lb-prev { left: 2px; }
   .gw-lb-next { right: 2px; }
 }
+
+/* ==========================================================================
+   SNAP-TRIGGERED MOTION GRAPHICS (03 Scheherazade, 04 602, 05 Lunasia, 06 Art)
+   ========================================================================== */
+
+.plate .figure-emblem {
+  aspect-ratio: 1 / 1;
+}
+.plate[data-plate="scheherazade"] .figure-emblem {
+  aspect-ratio: 620 / 600;
+}
+.plate .figure-emblem .emblem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+/* Subpage editorial crest in open upper-right breathing space */
+.subpage-emblem {
+  position: absolute;
+  top: calc(var(--mast-h, 72px) + 22px);
+  right: var(--gutter);
+  width: clamp(92px, 8.6vw, 126px);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+.p-scheherazade .subpage-emblem {
+  aspect-ratio: 620 / 600;
+}
+.subpage-emblem .emblem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.prod .stage-poster-svg {
+  opacity: 0.62;
+}
+@media (max-width: 1024px), (max-height: 740px) {
+  .subpage-emblem { display: none; }
+}
+
+/* ---------- 03/06 Scheherazade: Closed-to-Open Book + Wisps + Moon + Stars ---------- */
+.emblem-sch .sch-aura {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.84);
+}
+.emblem-sch .sch-spine {
+  opacity: 0.72;
+}
+.emblem-sch .sch-wing-l {
+  transform-origin: 310px 566px;
+  transform: scaleX(0.06) skewY(-8deg);
+  opacity: 0.92;
+}
+.emblem-sch .sch-wing-r {
+  transform-origin: 310px 566px;
+  transform: scaleX(0.06) skewY(8deg);
+  opacity: 0.92;
+}
+.emblem-sch .sch-layer {
+  transform-origin: 310px 566px;
+}
+.emblem-sch .sch-wing-l .sch-page-3 { transform: rotate(8deg) scaleX(0.84); }
+.emblem-sch .sch-wing-r .sch-page-3 { transform: rotate(-8deg) scaleX(0.84); }
+.emblem-sch .sch-wing-l .sch-page-2 { transform: rotate(16deg) scaleX(0.70); }
+.emblem-sch .sch-wing-r .sch-page-2 { transform: rotate(-16deg) scaleX(0.70); }
+.emblem-sch .sch-wing-l .sch-page-1 { transform: rotate(24deg) scaleX(0.56); }
+.emblem-sch .sch-wing-r .sch-page-1 { transform: rotate(-24deg) scaleX(0.56); }
+
+.emblem-sch .sch-wisp {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.emblem-sch .sch-moon {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(24px) scale(0.88);
+  opacity: 0;
+}
+.emblem-sch .sch-star,
+.emblem-sch .sch-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.stage-poster-sch .poster-sch-line,
+.stage-poster-sch .poster-sch-ticks {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.stage-poster-sch .poster-sch-num {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.is-snapped .emblem-sch .sch-aura {
+  animation: snapFadeScale 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+.is-snapped .emblem-sch .sch-spine {
+  animation: schSpineGleam 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+.is-snapped .emblem-sch .sch-wing-l {
+  animation: schWingLeftOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.is-snapped .emblem-sch .sch-wing-r {
+  animation: schWingRightOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.is-snapped .emblem-sch .sch-cover {
+  animation: schLayerSpread 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.is-snapped .emblem-sch .sch-wing-l .sch-page-3 {
+  animation: schPage3L 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
+}
+.is-snapped .emblem-sch .sch-wing-r .sch-page-3 {
+  animation: schPage3R 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
+}
+.is-snapped .emblem-sch .sch-wing-l .sch-page-2 {
+  animation: schPage2L 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both;
+}
+.is-snapped .emblem-sch .sch-wing-r .sch-page-2 {
+  animation: schPage2R 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both;
+}
+.is-snapped .emblem-sch .sch-wing-l .sch-page-1 {
+  animation: schPage1L 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.39s both;
+}
+.is-snapped .emblem-sch .sch-wing-r .sch-page-1 {
+  animation: schPage1R 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.39s both;
+}
+.is-snapped .emblem-sch .sch-wisp-2 {
+  animation: snapStrokeDraw 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+.is-snapped .emblem-sch .sch-wisp-1 {
+  animation: snapStrokeDraw 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.74s both;
+}
+.is-snapped .emblem-sch .sch-wisp-3 {
+  animation: snapStrokeDraw 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.80s both;
+}
+.is-snapped .emblem-sch .sch-moon {
+  animation: schMoonRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+}
+.is-snapped .emblem-sch .sch-w1 {
+  animation:
+    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.00s both,
+    schStarShimmer 5.6s ease-in-out calc(1.9s + var(--si, 0) * 0.27s) infinite;
+}
+.is-snapped .emblem-sch .sch-w2 {
+  animation:
+    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both,
+    schStarShimmer 6.2s ease-in-out calc(2.1s + var(--si, 0) * 0.31s) infinite;
+}
+.is-snapped .emblem-sch .sch-w3 {
+  animation:
+    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.30s both,
+    schStarShimmer 5.9s ease-in-out calc(2.2s + var(--si, 0) * 0.23s) infinite;
+}
+.is-snapped .emblem-sch .sch-w4 {
+  animation:
+    schStarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.44s both,
+    schStarShimmer 6.6s ease-in-out calc(2.3s + var(--si, 0) * 0.29s) infinite;
+}
+.is-snapped .stage-poster-sch .poster-sch-line {
+  animation: snapStrokeDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.is-snapped .stage-poster-sch .poster-sch-ticks {
+  animation: snapStrokeDraw 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+.is-snapped .stage-poster-sch .poster-sch-num {
+  animation: schPosterNum 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+@keyframes schSpineGleam {
+  0% { opacity: 0.65; }
+  45% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes schWingLeftOpen {
+  0% { transform: scaleX(0.06) skewY(-8deg); opacity: 0.92; }
+  100% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+}
+@keyframes schWingRightOpen {
+  0% { transform: scaleX(0.06) skewY(8deg); opacity: 0.92; }
+  100% { transform: scaleX(1) skewY(0deg); opacity: 1; }
+}
+@keyframes schLayerSpread {
+  0% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+@keyframes schPage3L {
+  0% { transform: rotate(8deg) scaleX(0.84); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schPage3R {
+  0% { transform: rotate(-8deg) scaleX(0.84); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schPage2L {
+  0% { transform: rotate(16deg) scaleX(0.70); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schPage2R {
+  0% { transform: rotate(-16deg) scaleX(0.70); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schPage1L {
+  0% { transform: rotate(24deg) scaleX(0.56); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schPage1R {
+  0% { transform: rotate(-24deg) scaleX(0.56); }
+  100% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes schMoonRise {
+  0% { transform: translateY(24px) scale(0.88); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes schStarBloom {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes schStarShimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.64; }
+}
+@keyframes schPosterNum {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 04/06 602: Octagon Frame + Growing Branching Tree + Synced Fan ---------- */
+.emblem-602 .e602-outer,
+.emblem-602 .e602-inner,
+.emblem-602 .e602-trunk,
+.emblem-602 .e602-root,
+.emblem-602 .e602-br-low,
+.emblem-602 .e602-br-up,
+.emblem-602 .e602-br-top,
+.stage-poster-602 .poster-602-stem,
+.stage-poster-602 .poster-602-fan {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.emblem-602 .e602-seed,
+.stage-poster-602 .poster-602-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+}
+.emblem-602 .e602-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0) rotate(-18deg);
+  opacity: 0;
+}
+.stage-poster-602 .poster-602-num {
+  opacity: 0;
+}
+
+.is-snapped .emblem-602 .e602-seed {
+  animation: e602SeedPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+.is-snapped .emblem-602 .e602-outer {
+  animation: snapStrokeDraw 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.is-snapped .emblem-602 .e602-inner {
+  animation: snapStrokeDraw 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+.is-snapped .emblem-602 .e602-trunk {
+  animation: snapStrokeDraw 0.40s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.is-snapped .emblem-602 .e602-root {
+  animation: snapStrokeDraw 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
+.is-snapped .emblem-602 .e602-br-low {
+  animation: snapStrokeDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+.is-snapped .emblem-602 .e602-br-up {
+  animation: snapStrokeDraw 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+.is-snapped .emblem-602 .e602-br-top {
+  animation: snapStrokeDraw 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.90s both;
+}
+.is-snapped .emblem-602 .e602-star-ll {
+  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+}
+.is-snapped .emblem-602 .e602-star-lr {
+  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.99s both;
+}
+.is-snapped .emblem-602 .e602-star-ul {
+  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 1.12s both;
+}
+.is-snapped .emblem-602 .e602-star-ur {
+  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 1.16s both;
+}
+.is-snapped .emblem-602 .e602-star-top {
+  animation: e602StarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.24s both;
+}
+.is-snapped .stage-poster-602 .poster-602-dot {
+  animation: snapFadeScale 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+.is-snapped .stage-poster-602 .poster-602-stem {
+  animation: snapStrokeDraw 0.30s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+.is-snapped .stage-poster-602 .poster-602-fan {
+  animation: snapStrokeDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) calc(0.46s + var(--d, 0) * 0.042s) both;
+}
+.is-snapped .stage-poster-602 .poster-602-num {
+  animation: snapFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+@keyframes e602SeedPulse {
+  0% { transform: scale(0); opacity: 0; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(0.75); opacity: 0; }
+}
+@keyframes e602StarBloom {
+  0% { transform: scale(0) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ---------- 05/06 Lunasia: Living Crescent + Neural Lattice + Heartbeat Pulse ---------- */
+.emblem-lun .lun-glow-bg {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.86);
+  opacity: 0;
+}
+.emblem-lun .lun-orbit-outer {
+  transform-origin: 320px 320px;
+  opacity: 0;
+}
+.emblem-lun .lun-orbit-inner,
+.emblem-lun .lun-edge,
+.emblem-lun .lun-pulse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.emblem-lun .lun-crescent {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  opacity: 0;
+}
+.emblem-lun .lun-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+}
+.emblem-lun .lun-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0) rotate(-20deg);
+  opacity: 0;
+}
+
+.is-snapped .emblem-lun .lun-glow-bg {
+  animation:
+    snapFadeScale 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0s both,
+    lunGlowBreath 7.2s ease-in-out 1.8s infinite;
+}
+.is-snapped .emblem-lun .lun-crescent {
+  animation: lunCrescentDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.is-snapped .emblem-lun .lun-orbit-inner {
+  animation: snapStrokeDraw 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
+}
+.is-snapped .emblem-lun .lun-orbit-outer {
+  animation:
+    snapFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both,
+    lunOrbitDrift 90s linear 0.80s infinite;
+}
+.is-snapped .emblem-lun .lun-edge {
+  animation: snapStrokeDraw 0.38s cubic-bezier(0.16, 1, 0.3, 1) calc(0.45s + var(--i, 0) * 0.045s) both;
+}
+.is-snapped .emblem-lun .lun-node-side {
+  animation: schStarBloom 0.28s cubic-bezier(0.16, 1, 0.3, 1) calc(0.72s + var(--ni, 0) * 0.08s) both;
+}
+.is-snapped .emblem-lun .lun-pulse {
+  animation: snapStrokeDraw 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.80s both;
+}
+.is-snapped .emblem-lun .lun-node-hi {
+  animation: lunNodePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) 1.04s both;
+}
+.is-snapped .emblem-lun .lun-node-lo {
+  animation: lunNodePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) 1.14s both;
+}
+.is-snapped .emblem-lun .lun-star {
+  animation:
+    e602StarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.26s both,
+    schStarShimmer 5.8s ease-in-out 2.1s infinite;
+}
+
+@keyframes lunCrescentDraw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 0; }
+  12% { opacity: 1; }
+  62% { stroke-dashoffset: 0; fill-opacity: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; fill-opacity: 0.14; opacity: 1; }
+}
+@keyframes lunOrbitDrift {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes lunGlowBreath {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.76; transform: scale(1.03); }
+}
+@keyframes lunNodePop {
+  0% { transform: scale(0); opacity: 0; }
+  65% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Shared SVG draw primitives */
+@keyframes snapStrokeDraw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes snapFadeScale {
+  0% { transform: scale(0.84); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes snapFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ---------- 06/06 Art + /pages/art: 35mm Leica Optical Rack-Focus & Viewfinder ---------- */
+.plate[data-plate="art"]:not(.is-snapped) .art,
+.plate.gw-cover:not(.is-snapped) .art {
+  filter: blur(10px) brightness(0.92);
+  transform: scale(1.024);
+}
+.plate[data-plate="art"].is-snapped .art,
+.plate.gw-cover.is-snapped .art {
+  animation: artRackFocus 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: filter, transform;
+}
+
+.art-vf {
+  position: absolute;
+  inset: calc(var(--mast-h, 72px) + 18px) clamp(24px, 3vw, 44px) calc(var(--deck-h, 64px) + 18px);
+  z-index: 3;
+  pointer-events: none;
+}
+.art-shutter {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.plate[data-plate="art"] .art-shutter,
+.plate.gw-cover .art-shutter {
+  position: absolute;
+  inset: -80px -60px;
+}
+.plate[data-plate="art"].is-snapped .art-shutter,
+.plate.gw-cover.is-snapped .art-shutter {
+  animation: artShutterBlink 65ms linear 0.66s both;
+}
+
+/* 4 whisper-thin 1px corner frame brackets */
+.art-vf .vf-c {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  border-color: rgba(235, 229, 218, 0.36);
+  border-style: solid;
+  border-width: 0;
+}
+.art-vf .vf-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; --vx: -6px; --vy: -6px; }
+.art-vf .vf-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; --vx: 6px; --vy: -6px; }
+.art-vf .vf-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; --vx: -6px; --vy: 6px; }
+.art-vf .vf-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; --vx: 6px; --vy: 6px; }
+
+.is-snapped .art-vf .vf-c {
+  animation: artBracketLock 0.60s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+/* Ultra-delicate central optical micro-crosshair */
+.art-vf .vf-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  color: rgba(235, 229, 218, 0.92);
+  transform: translate(-50%, -50%) scale(1.14);
+  opacity: 0;
+}
+.is-snapped .art-vf .vf-reticle {
+  animation: artReticleLock 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both;
+}
+
+/* Whisper-quiet etched optical index */
+.art-vf .vf-index {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(235, 229, 218, 0.28);
+  user-select: none;
+  opacity: 0;
+}
+.is-snapped .art-vf .vf-index {
+  animation: snapFadeIn 0.40s ease-out 0.72s both;
+}
+
+/* Lightbox 55ms optical shutter blink + 220ms micro focus-settle */
+.gw-lb-shutter {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.gw-lb.is-shutter .gw-lb-shutter {
+  animation: lbShutterBlink 55ms linear 0s both;
+}
+.gw-lb.is-shutter .gw-lb-img {
+  animation: lbFocusSettle 220ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+}
+
+@keyframes artRackFocus {
+  0% { filter: blur(10px) brightness(0.92); transform: scale(1.024); }
+  100% { filter: blur(0px) brightness(1); transform: scale(1); }
+}
+@keyframes artShutterBlink {
+  0% { opacity: 0; }
+  22% { opacity: 0.88; }
+  100% { opacity: 0; }
+}
+@keyframes artBracketLock {
+  0% { transform: translate(var(--vx, 0px), var(--vy, 0px)); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes artReticleLock {
+  0% { transform: translate(-50%, -50%) scale(1.16); opacity: 0; }
+  48% { transform: translate(-50%, -50%) scale(1); opacity: 0.34; }
+  62% { transform: translate(-50%, -50%) scale(1); opacity: 0.30; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.08; }
+}
+@keyframes lbShutterBlink {
+  0% { opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes lbFocusSettle {
+  0% { filter: blur(3px); transform: scale(1.008); }
+  100% { filter: blur(0px); transform: scale(1); }
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .art-vf {
+    inset: calc(var(--mast-h, 64px) + 12px) 14px calc(100% - var(--art-image-end, 82%) + 14px);
+  }
+  .art-vf .vf-c { width: 16px; height: 16px; }
+  .art-vf .vf-reticle { width: 28px; height: 28px; }
+  .art-vf .vf-index { left: 10px; bottom: 8px; font-size: 9px; }
+}
+
+/* Reduced motion: jump cleanly to resting final state with zero animation */
+@media (prefers-reduced-motion: reduce) {
+  .emblem-svg *,
+  .stage-poster-svg *,
+  .plate[data-plate="art"] .art,
+  .plate.gw-cover .art,
+  .art-vf *,
+  .gw-lb-shutter,
+  .gw-lb-img {
+    animation: none !important;
+    transition: none !important;
+  }
+  .emblem-sch .sch-aura,
+  .emblem-sch .sch-spine,
+  .emblem-sch .sch-wing-l,
+  .emblem-sch .sch-wing-r,
+  .emblem-sch .sch-layer,
+  .emblem-sch .sch-wisp,
+  .emblem-sch .sch-moon,
+  .emblem-sch .sch-star,
+  .emblem-sch .sch-dot,
+  .stage-poster-sch .poster-sch-line,
+  .stage-poster-sch .poster-sch-ticks,
+  .stage-poster-sch .poster-sch-num,
+  .emblem-602 .e602-outer,
+  .emblem-602 .e602-inner,
+  .emblem-602 .e602-trunk,
+  .emblem-602 .e602-root,
+  .emblem-602 .e602-br-low,
+  .emblem-602 .e602-br-up,
+  .emblem-602 .e602-br-top,
+  .emblem-602 .e602-star,
+  .stage-poster-602 .poster-602-dot,
+  .stage-poster-602 .poster-602-stem,
+  .stage-poster-602 .poster-602-fan,
+  .stage-poster-602 .poster-602-num,
+  .emblem-lun .lun-glow-bg,
+  .emblem-lun .lun-orbit-outer,
+  .emblem-lun .lun-orbit-inner,
+  .emblem-lun .lun-crescent,
+  .emblem-lun .lun-edge,
+  .emblem-lun .lun-node,
+  .emblem-lun .lun-pulse,
+  .emblem-lun .lun-star {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .emblem-602 .e602-seed { opacity: 0 !important; }
+  .emblem-lun .lun-crescent { fill-opacity: 0.14 !important; }
+  .plate[data-plate="art"] .art,
+  .plate.gw-cover .art {
+    filter: none !important;
+    transform: none !important;
+  }
+  .art-shutter,
+  .gw-lb-shutter { opacity: 0 !important; }
+  .art-vf .vf-c,
+  .art-vf .vf-index { opacity: 1 !important; transform: none !important; }
+  .art-vf .vf-reticle { opacity: 0.08 !important; transform: translate(-50%, -50%) !important; }
+}
