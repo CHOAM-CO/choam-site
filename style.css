@@ -3214,75 +3214,103 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- 04/06 602: Octagon Frame + Growing Branching Tree + Synced Fan ---------- */
-.emblem-602 .e602-outer,
-.emblem-602 .e602-inner,
-.emblem-602 .e602-trunk,
-.emblem-602 .e602-root,
-.emblem-602 .e602-br-low,
-.emblem-602 .e602-br-up,
-.emblem-602 .e602-br-top,
+/* ---------- 02/06 Donguri Ryokan: Full-Bleed 1080p Ambient Hero Video ---------- */
+.plate .art-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.plate .art-film-still { z-index: 0; }
+.plate .art-film-video { z-index: 1; display: block; }
+.media-film { overflow: hidden; }
+.media-film video,
+.media-film .media-film-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+.media-film .media-film-still { z-index: 0; }
+.media-film video { z-index: 1; }
+@media (max-aspect-ratio: 4/5) {
+  .media-film video,
+  .media-film .media-film-still {
+    object-position: var(--pos-m, var(--pos, 50% 50%));
+  }
+}
+
+/* ---------- 04/06 602: Pure-Black Blended Golden Branch Video + 1px Brass Double Octagon ---------- */
+.plate[data-plate="602"] .stage,
+.plate[data-plate="602"] .six-field,
+.p-602 .stage,
+.p-602 .six-field {
+  background: #000000;
+}
+.plate[data-plate="602"] .figure-emblem,
+.p-602 .subpage-emblem {
+  mix-blend-mode: lighten;
+}
+.emblem-602-cinema {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  mix-blend-mode: lighten;
+  overflow: visible;
+}
+.emblem-602-cinema .emblem-602-vid,
+.plate .figure .emblem-602-still,
+.emblem-602-cinema .emblem-602-still {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 152%;
+  height: auto;
+  max-width: none;
+  transform: translate(-53.5%, -49.5%);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.plate .figure .emblem-602-still,
+.emblem-602-cinema .emblem-602-still {
+  display: none;
+}
+.emblem-602-cinema .emblem-602-oct {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.emblem-602-oct .e602-oct-outer,
+.emblem-602-oct .e602-oct-inner,
 .stage-poster-602 .poster-602-stem,
 .stage-poster-602 .poster-602-fan {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
 }
-.emblem-602 .e602-seed,
 .stage-poster-602 .poster-602-dot {
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0);
   opacity: 0;
 }
-.emblem-602 .e602-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0) rotate(-18deg);
-  opacity: 0;
-}
 .stage-poster-602 .poster-602-num {
   opacity: 0;
 }
-
-.is-snapped .emblem-602 .e602-seed {
-  animation: e602SeedPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+.is-snapped .emblem-602-cinema.is-oct-armed .e602-oct-outer {
+  animation: e602OctOuterDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
-.is-snapped .emblem-602 .e602-outer {
-  animation: snapStrokeDraw 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
-}
-.is-snapped .emblem-602 .e602-inner {
-  animation: snapStrokeDraw 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-}
-.is-snapped .emblem-602 .e602-trunk {
-  animation: snapStrokeDraw 0.40s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
-}
-.is-snapped .emblem-602 .e602-root {
-  animation: snapStrokeDraw 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
-}
-.is-snapped .emblem-602 .e602-br-low {
-  animation: snapStrokeDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
-}
-.is-snapped .emblem-602 .e602-br-up {
-  animation: snapStrokeDraw 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
-}
-.is-snapped .emblem-602 .e602-br-top {
-  animation: snapStrokeDraw 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.90s both;
-}
-.is-snapped .emblem-602 .e602-star-ll {
-  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
-}
-.is-snapped .emblem-602 .e602-star-lr {
-  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.99s both;
-}
-.is-snapped .emblem-602 .e602-star-ul {
-  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 1.12s both;
-}
-.is-snapped .emblem-602 .e602-star-ur {
-  animation: e602StarBloom 0.38s cubic-bezier(0.16, 1, 0.3, 1) 1.16s both;
-}
-.is-snapped .emblem-602 .e602-star-top {
-  animation: e602StarBloom 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.24s both;
+.is-snapped .emblem-602-cinema.is-oct-armed .e602-oct-inner {
+  animation: e602OctInnerDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .is-snapped .stage-poster-602 .poster-602-dot {
   animation: snapFadeScale 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
@@ -3296,17 +3324,16 @@ body.page-gallery.gw-wall .deck .now { display: none; }
 .is-snapped .stage-poster-602 .poster-602-num {
   animation: snapFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
 }
-
-@keyframes e602SeedPulse {
-  0% { transform: scale(0); opacity: 0; }
-  45% { transform: scale(1.25); opacity: 1; }
-  100% { transform: scale(0.75); opacity: 0; }
+@keyframes e602OctOuterDraw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  12% { opacity: 0.92; }
+  100% { stroke-dashoffset: 0; opacity: 0.92; }
 }
-@keyframes e602StarBloom {
-  0% { transform: scale(0) rotate(-18deg); opacity: 0; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+@keyframes e602OctInnerDraw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  16% { opacity: 0.28; }
+  100% { stroke-dashoffset: 0; opacity: 0.28; }
 }
-
 /* ---------- 05/06 Lunasia: Living Crescent + Neural Lattice + Heartbeat Pulse ---------- */
 .emblem-lun .lun-glow-bg {
   transform-box: fill-box;
@@ -3581,14 +3608,6 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   .stage-poster-sch .poster-sch-line,
   .stage-poster-sch .poster-sch-ticks,
   .stage-poster-sch .poster-sch-num,
-  .emblem-602 .e602-outer,
-  .emblem-602 .e602-inner,
-  .emblem-602 .e602-trunk,
-  .emblem-602 .e602-root,
-  .emblem-602 .e602-br-low,
-  .emblem-602 .e602-br-up,
-  .emblem-602 .e602-br-top,
-  .emblem-602 .e602-star,
   .stage-poster-602 .poster-602-dot,
   .stage-poster-602 .poster-602-stem,
   .stage-poster-602 .poster-602-fan,
@@ -3605,7 +3624,15 @@ body.page-gallery.gw-wall .deck .now { display: none; }
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
-  .emblem-602 .e602-seed { opacity: 0 !important; }
+  .plate .art-film-video,
+  .media-film-ambient video,
+  .emblem-602-cinema .emblem-602-vid { display: none !important; }
+  .plate .art-film-still,
+  .media-film-ambient .media-film-still,
+  .plate .figure .emblem-602-still,
+  .emblem-602-cinema .emblem-602-still { display: block !important; opacity: 1 !important; }
+  .emblem-602-oct .e602-oct-outer { opacity: 0.92 !important; stroke-dashoffset: 0 !important; }
+  .emblem-602-oct .e602-oct-inner { opacity: 0.28 !important; stroke-dashoffset: 0 !important; }
   .emblem-lun .lun-crescent { fill-opacity: 0.14 !important; }
   .plate[data-plate="art"] .art,
   .plate.gw-cover .art {
