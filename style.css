@@ -3554,7 +3554,7 @@ body.page-gallery.gw-wall .deck .now { display: none; }
   }
   .art-vf .vf-c { width: 16px; height: 16px; }
   .art-vf .vf-reticle { width: 28px; height: 28px; }
-  .art-vf .vf-index { left: 10px; bottom: 8px; font-size: 9px; }
+  .art-vf .vf-index { left: 12px; top: 10px; bottom: auto; font-size: 9px; }
 }
 
 /* Reduced motion: jump cleanly to resting final state with zero animation */
