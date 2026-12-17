@@ -1656,13 +1656,12 @@
     if (kind === '602') {
       const gId = `em-602-brass-${scope}`;
       return `<div class="emblem-602-cinema" data-emblem-602 aria-hidden="true">
-        <img class="emblem-602-still" src="${url('assets/602-branch-poster-20261217.webp')}" alt="" decoding="async" draggable="false">
-        <video class="emblem-602-vid" muted playsinline preload="metadata" poster="${url('assets/602-branch-poster-20261217.webp')}" aria-hidden="true">
+        <video class="emblem-602-vid" muted playsinline preload="metadata" aria-hidden="true">
           <source src="${url('assets/602-gold-branch-20261217.mp4')}" type="video/mp4">
         </video>
         <svg class="emblem-svg emblem-602-oct" viewBox="0 0 600 600" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="${gId}" x1="120" y1="14" x2="480" y2="586" gradientUnits="userSpaceOnUse">
+            <linearGradient id="${gId}" x1="120" y1="8.9" x2="480" y2="591.1" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#f3ece0" stop-opacity="0.92"/>
               <stop offset="36%" stop-color="#e4c37d" stop-opacity="0.95"/>
               <stop offset="72%" stop-color="#d9a362" stop-opacity="0.88"/>
@@ -1670,12 +1669,13 @@
             </linearGradient>
           </defs>
           <g stroke="url(#${gId})" stroke-linecap="square" stroke-linejoin="miter">
-            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 586 L 181.5 586 L 14 418.5 L 14 181.5 L 181.5 14 L 300 14" stroke-width="1.15"/>
-            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 586 L 418.5 586 L 586 418.5 L 586 181.5 L 418.5 14 L 300 14" stroke-width="1.15"/>
-            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 586 L 97.8 502.2 L 14 300 L 97.8 97.8 L 300 14" stroke-width="0.95"/>
-            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 586 L 502.2 502.2 L 586 300 L 502.2 97.8 L 300 14" stroke-width="0.95"/>
+            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 591.1 L 179.4 591.1 L 8.9 420.6 L 8.9 179.4 L 179.4 8.9 L 300 8.9" stroke-width="1.15"/>
+            <path class="e602-oct-outer" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 591.1 L 420.6 591.1 L 591.1 420.6 L 591.1 179.4 L 420.6 8.9 L 300 8.9" stroke-width="1.15"/>
+            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 577.5 L 103.8 496.2 L 22.5 300 L 103.8 103.8 L 300 22.5" stroke-width="0.95"/>
+            <path class="e602-oct-inner" pathLength="1" vector-effect="non-scaling-stroke" d="M 300 577.5 L 496.2 496.2 L 577.5 300 L 496.2 103.8 L 300 22.5" stroke-width="0.95"/>
           </g>
         </svg>
+        <img class="emblem-602-logo" src="${url('assets/602-mark.webp')}" alt="" decoding="async" draggable="false">
       </div>`;
     }
     if (kind === 'lun') {
@@ -1791,53 +1791,74 @@
     const clearWatch = () => {
       if (cinema._octRaf) { cancelAnimationFrame(cinema._octRaf); cinema._octRaf = 0; }
       if (cinema._octTimer) { clearTimeout(cinema._octTimer); cinema._octTimer = 0; }
+      if (cinema._blendTimer) { clearTimeout(cinema._blendTimer); cinema._blendTimer = 0; }
     };
-    if (!vid) return;
+    const showFallbackLogo = () => {
+      clearWatch();
+      cinema.classList.remove('is-oct-armed');
+      cinema.classList.add('is-logo-blended', 'is-fallback-logo');
+    };
+    if (!vid) {
+      showFallbackLogo();
+      return;
+    }
+    const syncPhases = () => {
+      if (!target.classList.contains('is-snapped')) return false;
+      const t = vid.currentTime || 0;
+      if (!cinema.classList.contains('is-oct-armed') && (t >= 2.30 || vid.ended)) {
+        cinema.classList.add('is-oct-armed');
+      }
+      if (!cinema.classList.contains('is-logo-blended') && (t >= 3.25 || vid.ended)) {
+        cinema.classList.add('is-logo-blended');
+        clearWatch();
+        return true;
+      }
+      return cinema.classList.contains('is-logo-blended');
+    };
     if (!cinema._wired602) {
       cinema._wired602 = true;
-      const checkArm = () => {
-        if (!target.classList.contains('is-snapped') || cinema.classList.contains('is-oct-armed')) return;
-        if (vid.currentTime >= 2.55 || vid.ended) {
-          cinema.classList.add('is-oct-armed');
-          clearWatch();
-        }
-      };
-      vid.addEventListener('timeupdate', checkArm);
-      vid.addEventListener('ended', checkArm);
+      vid.addEventListener('timeupdate', syncPhases);
+      vid.addEventListener('ended', syncPhases);
+      vid.addEventListener('error', () => {
+        if (target.classList.contains('is-snapped')) showFallbackLogo();
+      });
     }
     clearWatch();
     if (_reducedMotion.matches) {
       vid.pause();
-      cinema.classList.add('is-oct-armed');
+      showFallbackLogo();
       return;
     }
     if (snapped) {
-      cinema.classList.remove('is-oct-armed');
+      cinema.classList.remove('is-oct-armed', 'is-logo-blended', 'is-fallback-logo');
       void cinema.offsetWidth;
       vid.loop = false;
       try { vid.currentTime = 0; } catch (e) {}
       const p = vid.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) p.catch(() => {
+        if (target.classList.contains('is-snapped')) showFallbackLogo();
+      });
       const tick = () => {
-        if (!target.classList.contains('is-snapped') || cinema.classList.contains('is-oct-armed')) {
+        if (!target.classList.contains('is-snapped') || syncPhases()) {
           cinema._octRaf = 0;
-          return;
-        }
-        if (vid.currentTime >= 2.55 || vid.ended) {
-          cinema.classList.add('is-oct-armed');
-          clearWatch();
           return;
         }
         cinema._octRaf = requestAnimationFrame(tick);
       };
       cinema._octRaf = requestAnimationFrame(tick);
       cinema._octTimer = setTimeout(() => {
-        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-oct-armed') && (vid.ended || (vid.paused && vid.currentTime < 0.05))) {
-          cinema.classList.add('is-oct-armed');
+        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended') && vid.paused && (vid.currentTime || 0) < 0.05) {
+          showFallbackLogo();
         }
-      }, 2700);
+      }, 2400);
+      cinema._blendTimer = setTimeout(() => {
+        if (target.classList.contains('is-snapped') && !cinema.classList.contains('is-logo-blended')) {
+          cinema.classList.add('is-oct-armed', 'is-logo-blended');
+          clearWatch();
+        }
+      }, 5600);
     } else {
-      cinema.classList.remove('is-oct-armed');
+      cinema.classList.remove('is-oct-armed', 'is-logo-blended', 'is-fallback-logo');
       vid.pause();
       try { vid.currentTime = 0; } catch (e) {}
     }
