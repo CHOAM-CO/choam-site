@@ -1747,9 +1747,14 @@
 
   const syncCinemaNode = (cinema, vid, snapped) => {
     if (!cinema || !vid) return;
+    const RATE = 2.0;
     if (!cinema._wiredCinemaErr) {
       cinema._wiredCinemaErr = true;
       vid.addEventListener('error', () => { cinema.classList.add('is-still'); });
+      vid.addEventListener('playing', () => {
+        vid.defaultPlaybackRate = RATE;
+        if (vid.playbackRate !== RATE) vid.playbackRate = RATE;
+      });
     }
     if (_reducedMotion.matches) {
       vid.pause();
@@ -1760,6 +1765,8 @@
       cinema.classList.remove('is-still');
       vid.loop = false;
       try { vid.currentTime = 0; } catch (e) {}
+      vid.defaultPlaybackRate = RATE;
+      vid.playbackRate = RATE;
       const p = vid.play();
       if (p && p.catch) p.catch(() => { cinema.classList.add('is-still'); });
     } else {
