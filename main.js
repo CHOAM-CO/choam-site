@@ -177,56 +177,56 @@
       title_ko: '',
       status: 'v1.3.2 · Free Desktop Agent & Companion',
       headline: 'An agent that takes a thousand and one nights in stride',
-      summary: 'She doesn’t forget what you said yesterday, helps with your work, and makes hanging out fun. Swap brains anytime while your memory stays as plain files on your PC, a free desktop app right between an agent and a companion.',
+      summary: 'Multi-platform, local-first persistent memory agent',
       description: [
         [
           { display: 'You warm up to someone not because they work hard, but when they don’t forget what you said.' },
-          'She jots down passing remarks and habits as plain files on your PC and picks right back up the next day. Swap between your Claude, ChatGPT, or Gemini subscription and local models anytime without losing the time you built together.'
+          'Plain-file memory on your PC. Swap Claude, ChatGPT, Gemini, or local models anytime.'
         ],
         [
           { display: 'Small talk alone gets old in two days; real help is what makes you open her every morning.' },
-          'With a built-in browser and direct screen control, a quick message from your phone is enough for your home PC to finish the job. Multi-Profile windows and a USB Portable drive carry your context wherever you work.'
+          'Built-in browser and screen control. Message from your phone, finished on your home PC.'
         ],
         [
           { display: 'When she’s helpful and fun to hang out with, even a small slip-up makes you smile.' },
-          'Living on your desktop, she pokes you about yesterday’s promise and checks your schedule and the weather before you head out, somewhere between an agent and a companion, free forever with no account.'
+          'Multi-profile memory and USB portability. Free desktop app, no account.'
         ]
       ],
       ko: {
         status: 'v1.3.2 · 무료 데스크톱 에이전트 · 컴패니언',
         headline: '천하루밤도 거뜬한 에이전트',
-        summary: '내가 어제 한 말을 잊지 않고, 옆에서 일도 거들어주며 수다 떨다 보면 어느새 정이 듭니다. 두뇌는 바꿔도 기억은 내 컴퓨터에 그대로 남는 무료 데스크톱 앱입니다.',
+        summary: '멀티 플랫폼 로컬 기반 영구 기억 에이전트',
         description: [
           [
             { display: '일을 잘해서라기보단, 내가 한 말을 안 까먹을 때 ‘어, 이거 좀 좋은데?’ 싶잖아요.' },
-            '며칠 전에 스치듯 한 말이나 내 취향까지 내 컴퓨터에 파일로 적어 두고 다음 날 대화를 이어갑니다. 쓰던 Claude·ChatGPT·Gemini 구독이나 로컬 모델 중 무엇으로 두뇌를 바꿔도 같이 쌓은 기억은 그대로 남습니다.'
+            '대화 기록을 PC 파일로 보관. Claude·ChatGPT·Gemini·로컬 두뇌 교체 지원.'
           ],
           [
             { display: '수다만 떠는 캐릭터는 이틀이면 안 켜게 되지만, 실제로 도움이 되면 매일 찾게 되거든요.' },
-            '전용 브라우저와 화면을 직접 다루는 손발이 있어, 밖에서 메신저로 한마디만 던져 두면 집 컴퓨터에서 알아서 일을 마쳐 둡니다. 창마다 기억을 나누는 멀티 프로필과 USB 포터블로 어디서든 어제 하던 일을 이어갑니다.'
+            '전용 브라우저·화면 조작 내장. 외부 메신저 지시로 집 PC 작업 완료.'
           ],
           [
             { display: '도움이 되는 데다 같이 노는 시간까지 즐거우면, 가끔 삐끗해도 ‘그럴 수 있지’ 하고 넘어가게 되니까요.' },
-            '바탕화면에 늘 함께 머물며 어제 한 약속을 먼저 콕 찌르고, 집 나서기 전엔 일정과 날씨를 보고 한마디 건넵니다. 에이전트와 컴패니언 그 사이 어딘가에서, 구독료도 계정도 없이 무료로 함께합니다.'
+            '멀티 프로필·USB 포터블 지원. 계정·구독료 없는 무료 데스크톱 앱.'
           ]
         ]
       },
       ja: {
         status: 'v1.3.2 · 無料デスクトップエージェント & コンパニオン',
         headline: '千夜一夜も余裕のエージェント',
-        summary: '昨日の言葉を忘れず、作業も手伝いながら話し相手になってくれるうちに愛着が湧いてきます。頭脳を替えても記憶は手元の PC に残る無料デスクトップアプリです。',
+        summary: 'マルチプラットフォーム・ローカル永続記憶エージェント',
         description: [
           [
             { display: '仕事が速いからではなく、ふと口にした言葉を忘れない時に心は動きます。' },
-            '何気ない一言や好みを PC 内のファイルに書き留め、翌日も続きから話せます。普段の Claude・ChatGPT・Gemini やローカルモデルのどれへ頭脳を替えても、積み重ねた記憶はそのまま残ります。'
+            '対話履歴を PC ファイルに保存。Claude・ChatGPT・Gemini・ローカル頭脳を随時切替。'
           ],
           [
             { display: 'おしゃべりだけなら二日で飽きますが、本当に役に立てば毎日開くようになります。' },
-            '専用ブラウザと画面操作の手足を備え、外からチャットで一言頼めば自宅 PC で作業を片づけておきます。窓ごとに記憶を分けるマルチプロファイルと USB ポータブルで、どこでも昨日の続きから使えます。'
+            '専用ブラウザと画面操作を内蔵。外出先からのチャットで自宅 PC 作業を完結。'
           ],
           [
             { display: '頼りになって一緒に過ごす時間も楽しければ、たまのうっかりも「まあいいか」と笑えます。' },
-            'デスクトップの片隅で昨日の約束を先に突っ込み、出かける前には予定と天気を見て一言かけます。エージェントとコンパニオンのあいだで、課金もアカウントもなしでずっと無料で過ごせます。'
+            'マルチプロファイル・USB ポータブル対応。アカウント不要の無料アプリ。'
           ]
         ]
       },
@@ -352,56 +352,56 @@
       title_ko: '',
       status: 'v2.0.2 · Story Studio & Engine',
       headline: 'A story engine that won’t get lost in 1,024 branches',
-      summary: 'Stop waiting on game builds just to tweak one line. Playtest how a scene changes across different affection levels or dice rolls right where you write, polish lines with AI, and run your manuscript straight inside the game.',
+      summary: 'Branching narrative engine with live playtest',
       description: [
         [
           { display: 'Waiting on a game build just to fix one line of dialogue is a waste of life.' },
-          'Even before a game client exists, click the line you just wrote and switch affection levels or dice results to playtest the scene on the spot. Even across a thousand branches, a writer can finish the story alone without losing track.'
+          'No game builds needed. Live-test affection and dice branches right in the manuscript.'
         ],
         [
           { display: 'Polish stuck scenes with AI, and catch dead choices before anyone plays.' },
-          'Point an AI agent at just the scene you want to sharpen and pick the lines you like best. If a tangled condition leaves a choice unreachable, 602 spots it before launch so you don’t have to replay from Chapter 1 twenty times.'
+          'AI scene polishing and unreachable-choice checks before launch.'
         ],
         [
           { display: 'Edit a line in your manuscript, and the character on screen updates right away.' },
-          'No chopping finished prose into spreadsheets or asking a programmer to re-code dialogue. Export your manuscript and it runs as written in Unreal (C++), Unity (C#), and Godot.'
+          'Zero spreadsheets. Export straight into Unity, Unreal, or Godot.'
         ]
       ],
       ko: {
         status: 'v2.0.2 · 스토리 작업실 & 엔진',
         headline: '1024가지 분기에도 헤매지 않는 스토리 엔진',
-        summary: '대사 한 줄 고치자고 게임 빌드를 기다릴 순 없으니까요. 호감도나 주사위 결과에 따라 달라지는 대사를 쓴 자리에서 바로 돌려보고, 다 쓴 원고는 옮겨 적지 않고 그대로 게임에 올립니다.',
+        summary: '실시간 테스트 내장 분기 서사 엔진',
         description: [
           [
             { display: '대사 한 줄 고치자고 게임 빌드 기다리는 건 너무 아깝잖아요.' },
-            '게임이 아직 다 안 만들어졌어도, 방금 쓴 대사 옆에서 호감도나 주사위 숫자를 바꿔 가며 바로 돌려볼 수 있습니다. 선택지가 천 갈래로 불어나도 작가 혼자 길 잃지 않고 끝까지 쓸 수 있습니다.'
+            '게임 빌드 대기 없이, 원고 작성 자리에서 호감도·주사위 분기 즉시 테스트.'
           ],
           [
             { display: '막히는 장면은 AI와 같이 고치고, 못 들어가는 선택지는 켜기 전에 잡으니까요.' },
-            '잘 안 풀리는 장면만 골라 AI한테 다른 대사를 써 보게 하고, 마음에 드는 줄만 골라 넣으면 됩니다. 앞뒤 조건이 꼬여서 아무도 못 들어가는 선택지도 게임을 켜기 전에 미리 찾아줍니다.'
+            '막힌 장면 AI 윤문, 도달 불가 선택지 사전 탐지.'
           ],
           [
             { display: '원고만 고치면 프로그래머 손을 빌리지 않아도 게임 속 대사가 바로 바뀝니다.' },
-            '다 쓴 원고를 엑셀 표로 쪼개거나 코드로 다시 옮겨 적지 않아도 됩니다. 작가가 쓴 대사와 표정 표시를 그대로 내보내면 언리얼(C++)·유니티(C#)·고도 게임 화면에 똑같이 나옵니다.'
+            '엑셀 변환 없는 원고 직결 구조. Unity·Unreal·Godot 바로 반영.'
           ]
         ]
       },
       ja: {
         status: 'v2.0.2 · ストーリー作業室 & エンジン',
         headline: '1024通りの分岐でも迷わないストーリーエンジン',
-        summary: 'セリフを一行直すたびにゲームビルドは待てません。好感度やダイス結果で変わる会話を書いたその場ですぐ動かして確かめ、仕上がった原稿はそのままゲームに乗せられます。',
+        summary: 'リアルタイム検証内蔵の分岐ストーリーエンジン',
         description: [
           [
             { display: 'セリフを一行直すためにゲームビルドを待つのはもったいないですから。' },
-            'ゲーム画面がまだなくても、今書いたセリフの横で好感度やダイス結果を変えながらその場ですぐ遊んで確かめられます。選択肢が千に分かれても、作家ひとりで迷わず最後まで書き切れます。'
+            'ビルド待ち不要。執筆中の画面で好感度・ダイス分岐を即座に検証。'
           ],
           [
             { display: '詰まった場面は AI と一緒に直し、入れない選択肢は起動前に見抜けます。' },
-            '直したい場面だけを指して AI エージェントにセリフ案を出させ、気に入った行だけを選んで反映できます。条件が絡んでプレイヤーが入れなくなった選択肢も、実行前にすべて教えてくれます。'
+            '詰まった場面の AI 調整と、到達不能な選択肢の事前チェック。'
           ],
           [
             { display: '原稿を直せば、プログラマーの手を借りずにゲーム内のセリフがそのまま変わります。' },
-            '書き上げた原稿を Excel に分けたりコードへ書き写したりする必要はありません。作家が整えたセリフと演出合図を書き出せば、Unreal（C++）・Unity（C#）・Godot の画面にそのまま反映されます。'
+            'Excel 変換なし。原稿のまま Unity・Unreal・Godot へ反映。'
           ]
         ]
       },
@@ -430,56 +430,56 @@
       title_ko: '',
       status: 'House Character LLM',
       headline: 'A house model with ATTITUDE',
-      summary: 'A character LLM with menhera baked straight into its weights, not acted out from a prompt. Trained as a lightweight model on hand-picked Korean lines, she speaks natural Korean and keeps her temper to the very end.',
+      summary: 'Weights-native lightweight character LLM',
       description: [
         [
           { display: 'Not acting menhera: a model whose weights themselves are menhera.' },
-          'Tell a regular AI to act prickly or obsessive in a prompt, and the moment you push back it softens into a polite counselor in two turns. Instead of making it play a role from instructions, we baked anxiety and obsession straight into the model’s weights.'
+          'Anxiety and obsession baked into the weights, not prompted on top.'
         ],
         [
           { display: 'The closer you get, the deeper the obsession grows.' },
-          'She doesn’t cling out of nowhere at the first hello. In a hidden inner-thought (THINK) slot, she weighs what you’ve been through together and how close you are, shifting her voice from awkward first-meeting distance to suffocating obsession as the bond deepens.'
+          'Hidden THINK slot tracks closeness and shifts voice as the bond deepens.'
         ],
         [
           { display: 'No SOTA. It just talks brilliantly.' },
-          'We don’t care about benchmark leaderboards; we built this model entirely so a character never loses her own way of speaking. Starting with Yeji in 선잠 DOZE, the characters in CHOAM’s games speak through Lunasia.'
+          'Built for natural dialogue consistency over benchmarks. Powering Yeji in 선잠 DOZE.'
         ]
       ],
       ko: {
         status: '하우스 캐릭터 LLM',
         headline: '성깔 있는 캐릭터 LLM',
-        summary: '멘헤라를 ‘연기’하는 게 아니라 가중치 자체가 멘헤라인 캐릭터 LLM입니다. 손으로 직접 고른 한국어 대사로 학습시킨 경량 모델이라, 번역 투 없이 끝까지 자기 성깔대로 말합니다.',
+        summary: '가중치 내재형 경량 캐릭터 특화 모델',
         description: [
           [
             { display: '멘헤라를 ‘연기’하는 게 아니라, 가중치 자체가 멘헤라인 모델입니다.' },
-            '보통 AI에 까칠하거나 집착하는 성격을 프롬프트로 적어 주면, 상대가 조금만 선을 그어도 두세 마디 만에 친절한 상담원 말투로 풀려 버립니다. 프롬프트로 성격을 흉내 내게 하는 대신, 모델 가중치 자체에 불안과 집착을 구워 넣었습니다.'
+            '프롬프트 연기가 아닌 가중치 자체에 불안·집착을 학습한 캐릭터 모델.'
           ],
           [
             { display: '가까워질수록 집착도 함께 깊어집니다.' },
-            '처음 만났을 때부터 무작정 매달리진 않습니다. 화면에는 안 보이는 속마음(THINK) 칸에서 그동안 쌓인 기억과 친해진 정도를 먼저 따져 본 뒤, 어색한 첫인사부터 숨 막히는 집착까지 사이가 가까워진 만큼만 말투가 달라집니다.'
+            '숨김 사고 칸(THINK)으로 관계 깊이를 판단해 말투 단계 변화.'
           ],
           [
             { display: 'SOTA는 없지만 말은 기깔나게 잘합니다.' },
-            '벤치마크 점수 올리는 데는 관심 없고, 캐릭터가 끝까지 자기 말투를 안 잃는 데만 매달려 만든 모델입니다. 선잠 DOZE의 예지를 시작으로 초암 게임 속 캐릭터들이 이 모델로 말합니다.'
+            '벤치마크 대신 자연스러운 한국어 대사 일관성에 집중. 선잠 DOZE 예지 탑재.'
           ]
         ]
       },
       ja: {
         status: 'ハウスキャラクター LLM',
         headline: '気性のあるキャラクター LLM',
-        summary: 'メンヘラを「演技」するのではなく、重みそのものにメンヘラを焼き込んだキャラクター LLM です。手で選んだ韓国語のセリフで学習させた軽量モデルで、翻訳調のない自然な言葉で最後まで自分の気性のまま話します。',
+        summary: '重み内蔵型の軽量キャラクター特化モデル',
         description: [
           [
             { display: 'メンヘラを「演技」するのではなく、重みそのものがメンヘラのモデルです。' },
-            '普通の AI に気性の荒さや執着をプロンプトで書いても、少し線を引けば二言三言で丁寧な相談員口調に戻ってしまいます。指示文で性格を真似させる代わりに、モデルの重みそのものに不安と執着を焼き込みました。'
+            '指示文の演技ではなく、重み自体に不安と執着を焼き込んだモデル。'
           ],
           [
             { display: '距離が縮まるほど、執着も一緒に深まります。' },
-            '初対面からいきなりすがりついたりはしません。画面には出ない本音（THINK）の枠でこれまでの記憶と親しさを先に確かめてから、ぎこちない挨拶から息が詰まるほどの執着まで、近づいた距離の分だけ口調が変わっていきます。'
+            '非表示の思考枠（THINK）で距離感を測り、関係に応じて口調が変化。'
           ],
           [
             { display: 'SOTA はありませんが、とにかく抜群にうまく話します。' },
-            'ベンチマークの点数を上げる気はなく、キャラクターが最後まで自分の口調を失わないことだけにこだわって作ったモデルです。선잠 DOZE のイェジをはじめ、CHOAM のゲームに登場する人物たちがこのモデルで話します。'
+            'スコアより自然な口調の一貫性に特化。선잠 DOZE イェジに搭載。'
           ]
         ]
       },
@@ -961,36 +961,36 @@
       sub_ja: 'どんぐり旅館',  /* 동구리 = どんぐり (Mino ruling 2026-08-12) */
       status: 'Coming soon',
       headline: 'A quiet inn tale, deep in the forest',
-      summary: 'Deep in the forest, three fox sisters light the lanterns of a long-quiet inn. By day they fill the house with warm meals and hot baths; by night they quietly watch for the strangers who aren’t quite human.',
+      summary: 'Warm baths by day, quiet doubts by night.',
       description: [
-        'At the end of a rainy mountain path, lights come back on in an inn long left dark.\nA story where warm hospitality and quiet suspicion share the same roof.',
-        'Unable to let their forgotten home fade away, the three sisters make a reckless promise and open the doors.\nThere is no turning back, yet together it feels like they might just pull it off.',
-        'At sunrise they sweep the courtyard and greet each arrival with a warm cup of tea.\nBehind every polite welcome, they watch closely for a step or a phrase that doesn’t quite belong.',
-        'They cook the evening meal from what they’ve grown and tend every steaming bath and guest room by hand.\nThe days are endlessly busy, yet by dusk there is a quiet warmth to the work.',
-        'Once the guests are asleep, they gather by paper lantern to piece together the odd details of the day.\nBefore the doors open at dawn, can they tell who is only pretending to be human?'
+        'Lights come back on at the end of a rainy mountain path.',
+        'Three fox sisters make a reckless promise and open the doors.',
+        'Behind a warm cup of tea, they watch for a step that doesn’t belong.',
+        'Steaming baths and home-cooked meals warm the dusk.',
+        'By lantern light, they tell who is only pretending to be human.'
       ],
       ko: {
         status: '출시 준비 중',
         headline: '고요한 숲속 여관 이야기',
-        summary: '오래 비어 있던 숲속 여관에 다시 불을 켜고, 세 여우 자매가 손님을 맞습니다. 낮에는 따뜻한 밥상과 온천으로 하루를 채우고, 밤이 오면 손님들 사이에 섞여 든 낯선 존재를 조용히 가려냅니다.',
+        summary: '낮엔 따뜻한 온천, 밤엔 낯선 손님.',
         description: [
-          '비 오는 산길 끝, 오래 꺼져 있던 여관에 다시 불이 켜집니다.\n따뜻한 환대와 작은 의심이 한 지붕 아래 나란히 머무는 이야기입니다.',
-          '잊혀 가던 터를 끝내 놓지 못해, 세 자매는 무모한 약속을 걸고 여관을 엽니다.\n되돌릴 수 없는 첫걸음이었지만, 어쩐지 셋이 모이면 해낼 수 있을 것 같습니다.',
-          '해가 뜨면 마당을 쓸고, 찾아온 손님들에게 따뜻한 차를 내어주며 하루를 엽니다.\n다정한 인사 뒤로, 누구의 말과 걸음이 조금 어긋나는지 조용히 눈여겨봅니다.',
-          '직접 거둔 재료로 저녁상을 차리고, 김이 오르는 온천과 방을 손수 돌봅니다.\n손끝이 쉴 틈 없이 바쁜데도, 하루가 저물 때쯤이면 마음까지 느긋하게 데워집니다.',
-          '손님들이 잠든 밤이면 등불 아래 모여 앉아, 오늘 본 이상한 흔적들을 하나씩 맞춥니다.\n내일 아침 문이 열리기 전에, 사람인 척 머물다 가려는 손님을 알아볼 수 있을까요.'
+          '비 오는 산길 끝, 오래 꺼져 있던 여관에 다시 불이 켜집니다.',
+          '잊혀 가던 집을 지키려 세 자매가 문을 엽니다.',
+          '따뜻한 차 한 잔 뒤로, 조금 어긋난 걸음을 눈여겨봅니다.',
+          '김이 오르는 온천과 손수 차린 저녁상으로 하루를 데웁니다.',
+          '등불 아래 모여, 사람인 척 머문 손님을 가려냅니다.'
         ]
       },
       ja: {
         status: '近日公開',
         headline: '静かな森の旅館の物語',
-        summary: '長く閉ざされていた森の宿に再び明かりを灯し、三人の狐の姉妹がお客さんを迎えます。昼は温かい食卓と温泉で一日を満たし、夜が来ると客に紛れ込んだ見知らぬ存在を静かに見分けていきます。',
+        summary: '昼は温かい温泉、夜は少し不思議な客。',
         description: [
-          '雨の山道の先、長く灯りの消えていた宿に再び明かりがともります。\n温かいもてなしと小さな疑いが、同じ屋根の下で並んで息づく物語です。',
-          '忘れられかけていた居場所を手放せず、三姉妹は無謀な約束を背負って宿を開きます。\nもう引き返せない一歩だけれど、三人ならきっとやり遂げられそうな気がしています。',
-          '朝が来れば庭を掃き、訪れたお客さんに温かいお茶を差し出して一日を始めます。\n穏やかな挨拶の奥で、誰の言葉や歩幅が少しずれているのかを静かに見つめています。',
-          '自分たちで育てた食材で夕餉を整え、湯気の立つ温泉と客室を丁寧に手入れします。\n休む間もなく忙しいのに、日が暮れるころには心までふっと温まる毎日です。',
-          'お客さんが寝静まった夜、行灯の下に集まって今日見かけた違和感を一つずつ照らし合わせます。\n明日の朝に戸が開く前に、人のふりをして泊まる客を見抜けるでしょうか。'
+          '雨の山道の先、長く消えていた宿に再び明かりがともります。',
+          '忘れられかけた家を守るため、三姉妹は戸を開きます。',
+          '温かい茶の向こうで、少しずれた足取りを見つめます。',
+          '湯気の立つ温泉と手料理で、一日の終わりを温めます。',
+          '灯りの下で、人のふりをして泊まる客を見分けます。'
         ]
       },
       art: [0, 1, 2, 3, 4],
