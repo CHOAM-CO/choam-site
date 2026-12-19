@@ -175,7 +175,7 @@
       id: 'scheherazade',
       title: 'Scheherazade',
       title_ko: '',
-      status: 'v1.3.3 · Free Desktop Agent & Companion',
+      status: 'v1.3.4 · Free Desktop Agent & Companion',
       headline: 'An agent that takes a thousand and one nights in stride',
       summary: 'Multi-platform, local-first persistent memory agent',
       description: [
@@ -193,7 +193,7 @@
         ]
       ],
       ko: {
-        status: 'v1.3.3 · 무료 데스크톱 에이전트 · 컴패니언',
+        status: 'v1.3.4 · 무료 데스크톱 에이전트 · 컴패니언',
         headline: '천하루밤도 거뜬한 에이전트',
         summary: '멀티 플랫폼 로컬 기반 영구 기억 에이전트',
         description: [
@@ -212,7 +212,7 @@
         ]
       },
       ja: {
-        status: 'v1.3.3 · 無料デスクトップエージェント & コンパニオン',
+        status: 'v1.3.4 · 無料デスクトップエージェント & コンパニオン',
         headline: '千夜一夜も余裕のエージェント',
         summary: 'マルチプラットフォーム・ローカル永続記憶エージェント',
         description: [
