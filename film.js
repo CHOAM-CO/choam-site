@@ -55,36 +55,42 @@
   const DAWN_F = COMMON + `
   uniform sampler2D uTex, uEyes, uMaps; uniform vec3 uF; uniform vec2 uPar; uniform float uOpen, uBreath, uFace, uLid, uP, uTexA, uDark; uniform vec4 uSide; out vec4 o;
   const vec2 IMG = vec2(1536., 2736.);
-  vec4 eye(vec2 px, vec2 c0, vec2 ax, vec3 up, vec3 cl, float low, float k){
+  /* cn: the inner corner where the lids meet (place along the eye, direction into it, length of the eyeball). Past either end there is only skin and hair, so nothing may darken there */
+  vec4 eye(vec2 px, vec2 c0, vec2 ax, vec3 up, vec3 cl, float low, vec3 cn, float k){
     vec2 cd = vec2(-ax.y, ax.x), d = px-c0; float s = dot(d, ax), t = dot(d, cd), k0 = k;
     float tU = up.x+up.y*s+up.z*s*s, tC = cl.x+cl.y*s+cl.z*s*s, tL = low - .004*s*s; k = pow(k, 1. + 2.2*smoothstep(22., 82., abs(s))); /* corners part last */
-    float L = mix(tC, tU, k), Lo = mix(tC+7., tL, smoothstep(0.,.75,k)), T0 = tU-46., q;
+    float a = (s-cn.x)*cn.y, lid = smoothstep(0., 16., a)*(1.-smoothstep(cn.z, cn.z+24., a)), lash = smoothstep(10., 26., a)*(1.-smoothstep(cn.z-18., cn.z-4., a)), ball = smoothstep(30., 54., a)*(1.-smoothstep(cn.z-22., cn.z, a));
+    float L = mix(tU, mix(tC, tU, k), lid), Lo = mix(tL, mix(tC+7., tL, smoothstep(0.,.75,k)), lid), T0 = tU-46., q;
     if(t < L) q = t < T0 ? t : T0 + (t-T0)*(tU-T0)/max(L-T0, 1.);
-    else if(t > Lo) q = t + (tL-Lo)*(1.-smoothstep(0., 46., t-Lo));
     else q = t;
+    float low1 = t + (tL-Lo)*(1.-smoothstep(0., 46., t-Lo)), under = t < L ? 0. : smoothstep(-.8, .8, t-Lo); /* the lower lid, met softly rather than cut */
     vec2 e = (c0 + ax*s + cd*q - vec2(420.,1160.))/vec2(464.,480.);
-    vec4 r = texture(uEyes, clamp(e, 0., 1.));
+    vec4 r = textureLod(uEyes, clamp(e, 0., 1.), 0.);
+    if(under > 0.) r = mix(r, textureLod(uEyes, clamp((c0 + ax*s + cd*low1 - vec2(420.,1160.))/vec2(464.,480.), 0., 1.), 0.), under);
     float fx = 1. - smoothstep(.72, .98, k0); /* settle smoothly into painted 02b eyes at full open */
-    if(t >= L && fx > .001){ float sh = smoothstep(27., 6., t-L)*step(t, Lo)*fx; r.rgb *= 1. - .46*sh; /* the lid's shadow on the eye */
-      vec2 e2 = (c0 + ax*s + cd*(tU+(t-L)) - vec2(420.,1160.))/vec2(464.,480.); vec3 la = texture(uEyes, clamp(e2,0.,1.)).rgb;
-      float dk = (1.-smoothstep(.17,.33,lum(la)))*(1.-smoothstep(14.,24.,t-L))*fx; r.rgb = mix(r.rgb, la, dk); } /* lashes keep their own silhouette */
+    if(t >= L && fx > .001){ float sh = smoothstep(27., 6., t-L)*(1.-smoothstep(Lo-7., Lo, t))*smoothstep(4., 30., Lo-L)*ball*fx; r.rgb *= 1. - .46*sh; /* the lid's shadow, on the eyeball only */
+      vec2 e2 = (c0 + ax*s + cd*(tU+(t-L)) - vec2(420.,1160.))/vec2(464.,480.); vec3 la = textureLod(uEyes, clamp(e2,0.,1.), 0.).rgb;
+      float dk = (1.-smoothstep(.17,.33,lum(la)))*(1.-smoothstep(7.,13.,t-L))*(1.-smoothstep(Lo-3., Lo, t))*lash*fx; r.rgb = mix(r.rgb, la, dk); } /* lashes keep their own silhouette */
     return r; }
   void main(){
     vec2 s = gl_FragCoord.xy/uRes; s.y = 1.-s.y; float A = uRes.x/uRes.y;
-    vec2 base = uF.xy + (s-.5)*vec2(uF.z*A/uTexA, uF.z), uv = base; vec3 mp = texture(uMaps, uv).rgb;
-    for(int i=0;i<3;i++){ uv = base + (mp.r-.38)*uPar; mp = texture(uMaps, uv).rgb; }
+    vec2 base = uF.xy + (s-.5)*vec2(uF.z*A/uTexA, uF.z), uv = base; vec3 mp = textureLod(uMaps, uv, 0.).rgb;
+    for(int i=0;i<3;i++){ uv = base + (mp.r-.38)*uPar; mp = textureLod(uMaps, uv, 0.).rgb; }
     float near = smoothstep(.10,.30,mp.r);
     uv.y += uBreath*.0019*near*smoothstep(.30,.44,uv.y)*(1.-smoothstep(.70,.82,uv.y));
     float sea = mp.g; float w1 = vn(vec2(uv.x*46., uv.y*820. - uT*.9)), w2 = vn(vec2(uv.x*90.+uT*.5, uv.y*1500.));
     uv.x += sea*(w1-.5)*.0042;
     float lod = (1.-near)*uFace*1.6 + uLid*4.6;
-    vec3 c = lod < .05 ? texture(uTex, uv).rgb : blur(uTex, uv, lod);
+    /* never texture() behind a condition: the GPU guesses the mip from its neighbours, and where the condition flips it guesses the smallest one, a grey 1px line along the depth contour.
+       The frame's own scale is known, so say it; and let the soft read fade in, so the focus has no edge either */
+    vec3 c = textureGrad(uTex, uv, vec2(uF.z*A/(uTexA*uRes.x), 0.), vec2(0., uF.z/uRes.y)).rgb;
+    if(lod > .002) c = mix(c, blur(uTex, uv, lod), smoothstep(.0, .30, lod));
     if(uOpen > .001 && uLid < .9){
       vec2 px = uv*IMG, e = (px-vec2(420.,1160.))/vec2(464.,480.);
       if(e.x>0. && e.y>0. && e.x<1. && e.y<1.){
-        vec4 r = (px.x-420.)*.75 + 1252. > px.y ? eye(px, vec2(740.,1310.), vec2(.54,-.8417), vec3(-38.7,0.,.00255), vec3(16.5,0.,-.00246), 34., uOpen)
-                                                 : eye(px, vec2(585.,1537.), vec2(.64,-.7684), vec3(-35.3,.3555,.00558), vec3(10.9,.017,-.0017), 36., uOpen);
-        vec4 rawEye = texture(uEyes, e);
+        vec4 r = (px.x-420.)*.75 + 1252. > px.y ? eye(px, vec2(740.,1310.), vec2(.54,-.8417), vec3(-38.7,0.,.00255), vec3(16.5,0.,-.00246), 34., vec3(-106.,1.,190.), uOpen)
+                                                 : eye(px, vec2(585.,1537.), vec2(.64,-.7684), vec3(-35.3,.3555,.00558), vec3(10.9,.017,-.0017), 36., vec3(64.,-1.,132.), uOpen);
+        vec4 rawEye = textureLod(uEyes, e, 0.);
         r.rgb = mix(r.rgb, rawEye.rgb, smoothstep(.82, 1., uOpen));
         float m = rawEye.a*smoothstep(.0,.22,uOpen); c = mix(c, r.rgb, m); } }
     vec3 wide = blur(uTex, uv, 5.);
