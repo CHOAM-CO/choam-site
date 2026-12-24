@@ -81,11 +81,11 @@
 </script>
 <script>(function(){var h=document.documentElement;try{h.classList.remove('no-js');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')h.lang=l;if(window.WebGL2RenderingContext&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('gl')}catch(e){}})()</script>
 <link rel="preload" href="assets/choam-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/v2/reel-desktop.webp" as="image" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" href="assets/v2/reel-mobile.webp" as="image" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="assets/v2/reel-desktop.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" href="assets/v2/reel-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=20261224b">
-<link rel="stylesheet" href="polish.css?v=20261224a">
-<link rel="stylesheet" href="home.css?v=20261224b">
+<link rel="stylesheet" href="polish.css?v=20261224e">
+<link rel="stylesheet" href="home.css?v=20261224e">
 <link rel="stylesheet" href="easter-eggs.css?v=v22-20261207a">
 <script type="module">
   if (['choam.studio', 'www.choam.studio'].includes(location.hostname)) {
@@ -144,7 +144,7 @@
   <section class="room room-top" id="top" aria-label="CHOAM">
     <div class="plate-media" aria-hidden="true">
       <video data-film="reel" muted playsinline webkit-playsinline loop preload="auto" data-d="assets/v2/reel-desktop" data-m="assets/v2/reel-mobile"></video>
-      <script>(function(v){var b=matchMedia('(max-width: 760px)').matches?v.dataset.m:v.dataset.d;v.muted=true;v.poster=b+'.webp';v.src=b+'.mp4';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(function(){})}})(document.currentScript.previousElementSibling)</script>
+      <script>(function(v){var b=matchMedia('(max-width: 767px)').matches?v.dataset.m:v.dataset.d;v.muted=true;v.poster=b+'.webp';v.src=b+'.mp4';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(function(){})}})(document.currentScript.previousElementSibling)</script>
       <noscript><img src="assets/v2/reel-desktop.webp" alt=""></noscript>
     </div>
     <div class="top-copy">
@@ -227,10 +227,10 @@
 </main>
 
 <div class="grain" aria-hidden="true"></div>
-<script src="main.js?v=20261224b" defer></script>
+<script src="main.js?v=20261224e" defer></script>
 <script src="home.js?v=20261224b" defer></script>
-<script src="film.js?v=20261224c" defer onerror="document.documentElement.classList.remove('gl')"></script>
-<script src="stage.js?v=20261224b" defer onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="film.js?v=20261224e" defer onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="stage.js?v=20261224e" defer onerror="document.documentElement.classList.remove('gl')"></script>
 <script src="easter-eggs.js?v=20261224b" defer></script>
 </body>
 </html>

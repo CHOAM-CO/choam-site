@@ -1086,6 +1086,7 @@
      Product names, CULTURE MUST FLOW and the copyright line stay as written in both languages. ---------- */
   const LANG_KEY = 'choam-lang';
   const html = document.documentElement;
+  addEventListener('load', () => setTimeout(() => html.classList.add('settled'), 400), { once: true }); /* home.css: from here on, in-page links travel. Before, they arrive */
   const HAS_ZHTW = body.classList.contains('dl-page');
   const LANGS = HAS_ZHTW ? ['ko', 'en', 'ja', 'zh-TW'] : ['ko', 'en', 'ja'];
   const norm = v => (LANGS.includes(v) ? v : 'en');
