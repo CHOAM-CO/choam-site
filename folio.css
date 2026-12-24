@@ -1,0 +1,174 @@
+/* CHOAM folio: Us and Philosophy. Loads after home.css and keeps its ground, ink, brass, buttons and footer.
+   html.gl        folio.js can run: the pages take their long, scroll-driven shape
+   html.gl-live   the first frame is on the canvas
+   Without either, both pages are complete as plain HTML: ruled lines, stills, and the seal as a picture. */
+@view-transition { navigation: auto; }
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.folio-page { --brass-ink: #d9a362; }
+.folio { position: relative; z-index: 1; color: var(--ink); }
+:where(.folio) :is(h1, h2, p, ol, li, dl, dt, dd) { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+.folio a { color: inherit; text-decoration: none; }
+.leaf { position: relative; min-height: var(--lh); padding: calc(var(--mast-h) + 24px) var(--g) clamp(40px, 8vh, 84px); display: flex; flex-direction: column; justify-content: flex-end; }
+.dom { color: var(--ink-2); font-size: 13px; font-weight: 420; letter-spacing: .04em; }
+
+/* ---------- a line of type is lit once, left to right, when it is reached ---------- */
+.gl [data-lit] { --p: 0; transition: --p 1.55s cubic-bezier(.36,.02,.18,1) calc(var(--d, 0) * 1s);
+  -webkit-mask-image: linear-gradient(97deg, #000 calc(var(--p) * 142% - 42%), transparent calc(var(--p) * 142%)); mask-image: linear-gradient(97deg, #000 calc(var(--p) * 142% - 42%), transparent calc(var(--p) * 142%)); }
+.gl [data-lit].in { --p: 1; }
+.gl [data-lit].done { -webkit-mask-image: none; mask-image: none; }
+
+/* ---------- display. Each page shows one language at a time, so the element itself always knows which ---------- */
+.say { font-size: clamp(46px, 11.4vw, 236px); font-weight: 200; line-height: 1.04; letter-spacing: -.035em; }
+.say, .say span { text-wrap: balance; }
+.say:lang(en) { font-size: clamp(46px, 10.5vw, 218px); line-height: .98; letter-spacing: -.04em; }
+.say:lang(en) > [data-lang-block="en"] { max-width: 7.2em; }
+html:not([lang="ko"]):not([lang="ja"]) .open .say > [data-lang-block="en"] { display: block; }
+.say:lang(ja) { font-size: clamp(42px, 10.3vw, 212px); letter-spacing: -.05em; }
+.say.say-m { font-size: clamp(31px, 4.9vw, 98px); font-weight: 230; line-height: 1.22; letter-spacing: -.03em; }
+.say.say-m:lang(en) { line-height: 1.12; }
+.say.say-m:lang(en) > [data-lang-block="en"] { max-width: none; }
+.say.say-m:lang(ja) { font-size: clamp(27px, 4.1vw, 82px); font-weight: 300; letter-spacing: -.045em; word-break: auto-phrase; }
+.say-2 { margin-top: clamp(18px, 3.2vh, 34px); font-size: clamp(18px, 2.05vw, 38px); font-weight: 300; line-height: 1.5; letter-spacing: -.012em; text-wrap: balance; }
+.folio .acts { margin-top: clamp(26px, 4.4vh, 44px); }
+
+/* ---------- us: the crew. One thread, one thread, and then the rest of them ---------- */
+.loom { position: relative; }
+.crew { position: relative; min-height: var(--lh); display: grid; grid-template-columns: 1fr 1fr 1.18fr; gap: 0 clamp(32px, 5vw, 96px); padding: 0 var(--g) clamp(56px, 11vh, 120px); }
+.one { position: relative; display: grid; grid-template-rows: minmax(46vh, 1fr) auto auto auto; }
+.one .hang { display: block; grid-row: 1; margin-bottom: clamp(20px, 3.4vh, 36px); }
+.one h2 { font-size: clamp(44px, 5.9vw, 122px); font-weight: 200; line-height: 1; letter-spacing: -.02em; margin-left: -.05em; }
+.one h2 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); }
+.one h2 a:hover, .one h2 a:focus-visible { background-size: 100% 1px; }
+.one .role { margin-top: 20px; font-size: 14px; font-weight: 450; letter-spacing: .02em; color: var(--brass-ink); }
+.one .bio { margin-top: 14px; max-width: 23em; min-height: 9em; font-size: clamp(16px, 1.2vw, 20px); font-weight: 370; line-height: 1.8; color: rgba(235, 229, 218, .84); }
+/* kana and kanji from one family, so a thin line stays one weight */
+.folio :lang(ja) { line-break: strict; font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', Meiryo, 'CHOAM Sans', sans-serif; }
+.folio :is(.one h2, .one h2 a, .chap, .mail, .mail a, .dom, .run-y, .card-motto) { font-family: 'CHOAM Sans', 'Helvetica Neue', Arial, sans-serif; }
+.one .bio :lang(ja) { word-break: auto-phrase; }
+html:not(.gl) .hang { width: 1px; background: linear-gradient(to bottom, transparent, var(--brass-ink) 30%); }
+html:not(.gl) [data-hang="2"] { width: auto; background: repeating-linear-gradient(to right, rgba(235,229,218,.42) 0 1px, transparent 1px 7px); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%); }
+
+/* ---------- us: 2026, to scale. One tick is one day ---------- */
+.year { position: relative; }
+.gl .year { height: calc(var(--lh) * 9); }
+.gl .year .pin { position: sticky; top: 0; height: var(--lh); overflow: clip; }
+.run { position: absolute; z-index: 2; left: var(--g); bottom: calc(var(--lh) - var(--sh) + clamp(196px, 31vh, 312px)); font-variant-numeric: tabular-nums; }
+.run-y { display: block; margin-bottom: .1em; font-size: clamp(17px, 1.7vw, 30px); font-weight: 380; letter-spacing: .02em; color: var(--brass-ink); }
+.run-d { display: block; margin-left: -.045em; font-size: clamp(76px, 13.6vw, 280px); font-weight: 170; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
+:lang(ja) .run-d { font-size: clamp(64px, 10.1vw, 208px); font-weight: 200; }
+.gl .days > .yr, .gl .days .when-d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gl .days li { position: absolute; z-index: 2; left: var(--g); right: var(--g); top: calc(var(--sh) - clamp(196px, 31vh, 312px) + 22px); opacity: 0; }
+.gl .days .plain { display: none; }
+.what { font-size: clamp(20px, 2.25vw, 44px); font-weight: 300; line-height: 1.35; letter-spacing: -.018em; }
+.days .acts { margin-top: clamp(14px, 2.2vh, 24px); }
+.gl .days li .what { --q: clamp(0, var(--k, 0), 1); -webkit-mask-image: linear-gradient(97deg, #000 calc(var(--q) * 142% - 42%), transparent calc(var(--q) * 142%)); mask-image: linear-gradient(97deg, #000 calc(var(--q) * 142% - 42%), transparent calc(var(--q) * 142%)); }
+.gl .days li.is-lit .what { -webkit-mask-image: none; mask-image: none; }
+html:not(.gl) .run { display: none; }
+html:not(.gl) .year { padding: 12vh var(--g); }
+html:not(.gl) .year .pin { height: auto; overflow: visible; }
+html:not(.gl) .yr { margin: 1.4em 0 .5em; font-size: clamp(40px, 5.9vw, 110px); font-weight: 200; letter-spacing: -.03em; line-height: 1; }
+html:not(.gl) .days li { display: grid; grid-template-columns: minmax(6.4em, 1fr) 3fr; gap: 6px 32px; padding: 26px 0; border-top: 1px solid var(--hair); font-size: 18px; }
+html:not(.gl) .when-d { font-size: clamp(20px, 2.25vw, 36px); font-weight: 300; }
+html:not(.gl) .days li > :not(.when-d) { grid-column: 2; }
+.plain { display: flex; gap: 1px; margin-top: 18px; }
+.plain img { min-width: 0; flex: 1; width: 100%; height: auto; display: block; }
+
+.third { justify-content: center; }
+.third .say { max-width: 64vw; }
+.say .nb { white-space: nowrap; text-wrap: nowrap; }
+
+/* ---------- the letter: one card, black ink, and a seal pressed by hand ---------- */
+.letter { min-height: var(--lh); justify-content: center; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+.card { position: relative; width: min(100%, max(65vw, 620px), 112vh, 1240px); aspect-ratio: 94 / 58; background: #e6dfd2; color: #1d1814; }
+.card-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+.card.is-live .card-gl { visibility: visible; }
+.card-seal { position: absolute; left: 44%; top: 80%; width: var(--seal, 168px); height: var(--seal, 168px); max-width: none; mix-blend-mode: multiply; transform: translate(-50%, -50%); }
+.no-js .card-seal { left: 82%; }
+.gl .card:not(.is-plain) .card-seal { display: none; }
+.card-ink { position: absolute; left: clamp(26px, 7.4%, 70px); right: clamp(26px, 7.4%, 70px); bottom: clamp(28px, 11.5%, 66px); }
+.card-motto { margin-bottom: clamp(22px, 4.4vh, 44px); font-size: clamp(22px, 2.5vw, 38px); font-weight: 300; letter-spacing: -.02em; line-height: 1.2; }
+.sign > div { display: grid; grid-template-columns: 5.4em 1fr; align-items: baseline; }
+.sign > div + div { margin-top: clamp(8px, 1.4vh, 14px); }
+.sign dt { font-size: clamp(14px, 1.05vw, 19px); font-weight: 450; color: rgba(29, 24, 20, .72); }
+.sign dd { font-size: clamp(19px, 1.9vw, 35px); font-weight: 380; letter-spacing: -.01em; line-height: 1.4; white-space: nowrap; }
+html:not([lang="ko"]):not([lang="ja"]) .sign > div { grid-template-columns: 8em 1fr; }
+.seal-at { display: inline-block; width: 0; height: 1em; }
+
+/* ---------- philosophy ---------- */
+.folio-ph article { position: relative; }
+.hark .answer { margin-top: .42em; }
+.hark .say.say-m:lang(ja) { max-width: 18em; font-size: clamp(26px, 3.35vw, 66px); line-height: 1.42; }
+article:lang(ja) .read p { font-weight: 300; }
+article:lang(ja) .alone { font-size: clamp(26px, 3.6vw, 70px); }
+.hark .say-m { max-width: 12.6em; }
+.hark .say-m:first-child { color: rgba(235, 229, 218, .62); }
+html:not(.gl) .hark { background: linear-gradient(to right, #000 38%, rgba(0,0,0,.12) 78%), url('assets/v2/dawn-awake.webp') 100% 52% / auto 190vh no-repeat; }
+.chapter { position: relative; }
+.chap-top { justify-content: flex-end; padding-bottom: clamp(44px, 9vh, 96px); }
+.chap { max-width: 9.4em; font-size: clamp(46px, 8.6vw, 176px); font-weight: 190; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+[data-scene="gloss"] .chap { font-size: clamp(48px, 9.4vw, 196px); font-weight: 620; letter-spacing: -.05em; }
+.gl-live [data-scene="gloss"] .chap { color: transparent; }
+html:not(.gl) .chap-top { min-height: 0; padding-top: 20vh; border-top: 1px solid var(--hair); }
+html:not(.gl) [data-scene="ship"] { min-height: 92vh; background: linear-gradient(to top, #000, rgba(0,0,0,.1) 60%), url('assets/gallery/mo-departure.webp') 60% 40% / cover no-repeat; }
+.read { padding: clamp(28px, 7vh, 72px) var(--g) clamp(96px, 17vh, 180px); }
+.read p { max-width: 35em; margin: 0 0 1.7em 38.2%; font-size: clamp(17px, 1.32vw, 22px); font-weight: 360; line-height: 1.95; letter-spacing: -.004em; color: rgba(235, 229, 218, .90); }
+.gl .read p { color: rgba(235, 229, 218, var(--lamp, .90)); }
+.read p:lang(en), :lang(en) > .chapter .read p { line-height: 1.78; }
+article:lang(en) .read p { max-width: 33em; line-height: 1.76; }
+article:lang(ja) .read p { max-width: 36em; word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+.read p:last-child { margin-bottom: 0; }
+.alone { align-items: center; justify-content: center; text-align: center; font-size: clamp(28px, 4.3vw, 86px); font-weight: 230; line-height: 1.34; letter-spacing: -.028em; text-wrap: balance; }
+.alone > span { max-width: 17em; }
+.call { min-height: calc(var(--lh) * 1.12); }
+.sent { display: block; }
+.call .say.say-m { max-width: 15.5em; font-size: clamp(30px, 4.1vw, 82px); }
+.call .say.say-m:lang(ja) { font-size: clamp(26px, 3.6vw, 72px); }
+.mail { margin-top: clamp(26px, 5vh, 52px); font-size: clamp(21px, 2.6vw, 48px); font-weight: 280; letter-spacing: -.015em; }
+.mail a { padding-bottom: .18em; background: linear-gradient(var(--brass-ink), var(--brass-ink)) 0 100% / 100% 1px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); }
+.mail a:hover { background-size: 0 1px; background-position: 100% 100%; }
+.folio a:focus-visible { outline: 1px solid var(--brass-ink); outline-offset: 5px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .say, .say:lang(en) { font-size: 14.2vw; line-height: 1.1; }
+  .say:lang(ja) { font-size: 11.3vw; line-height: 1.1; white-space: nowrap; }
+  .say.say-m, .say.say-m:lang(en) { font-size: 8.7vw; }
+  .say.say-m:lang(ja) { font-size: 7.4vw; white-space: normal; }
+  .say-2 { font-size: 18px; }
+  .leaf { padding-bottom: calc(var(--lh) - var(--sh) + 44px); }
+  .crew { display: block; padding-bottom: 40px; }
+  .one { min-height: calc(var(--sh) * .86); grid-template-rows: 1fr auto auto auto; padding-top: 8vh; }
+  .one h2 { font-size: 17vw; }
+  .one .bio { min-height: 0; font-size: 16px; }
+  .run { bottom: calc(var(--lh) - var(--sh) + 236px); }
+  .run-y { font-size: 17px; }
+  .run-d { font-size: 21.5vw; }
+  :lang(ja) .run-d { font-size: 17.6vw; }
+  .gl .days li { top: calc(var(--sh) - 236px + 14px); }
+  .what { font-size: 20px; }
+  .third .say { max-width: none; }
+  .card { width: 100%; aspect-ratio: auto; height: 66vh; max-height: 540px; min-height: 430px; }
+  .card-ink { bottom: 46px; }
+  .card-motto { margin-bottom: 34px; font-size: 25px; }
+  .sign > div, html:not([lang="ko"]):not([lang="ja"]) .sign > div { grid-template-columns: 1fr; gap: 2px; }
+  .sign > div + div { margin-top: 18px; }
+  .sign dt { font-size: 13px; }
+  .sign dd { font-size: 19px; }
+  html:not([lang="ko"]):not([lang="ja"]) .sign dd { font-size: 17.5px; }
+  .hark .say-m { max-width: none; }
+  .hark .say.say-m:lang(ja) { font-size: 6.6vw; }
+  article:lang(ja) .alone { font-size: 7vw; }
+  .chap { font-size: 14.4vw; }
+  [data-scene="gloss"] .chap { font-size: 14.8vw; }
+  .call .say.say-m, .call .say.say-m:lang(en) { font-size: 8.4vw; }
+  .call .say.say-m:lang(ja) { font-size: 7.6vw; }
+  .read { padding-top: 34px; padding-bottom: 15vh; }
+  .read p { margin-left: 0; font-size: 17px; line-height: 1.9; }
+  article:lang(en) .read p { font-size: 17px; line-height: 1.7; }
+  .alone { font-size: 7.6vw; }
+  .mail { font-size: 6.4vw; }
+  html:not(.gl) .hark { background: linear-gradient(to top, #000 34%, rgba(0,0,0,.1) 74%), url('assets/v2/dawn-awake.webp') 50% 0 / cover no-repeat; }
+  html:not(.gl) .days li { grid-template-columns: 1fr; }
+  html:not(.gl) .days li > :not(.when-d) { grid-column: 1; }
+}

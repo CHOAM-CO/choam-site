@@ -442,7 +442,7 @@
         ],
         [
           { display: 'No SOTA. It just talks brilliantly.' },
-          'Built for natural dialogue consistency over benchmarks. Powering Yeji in 선잠 DOZE.'
+          'Built for natural dialogue consistency over benchmarks. Being raised separately in-house.'
         ]
       ],
       ko: {
@@ -460,7 +460,7 @@
           ],
           [
             { display: 'SOTA는 없지만 말은 기깔나게 잘합니다.' },
-            '벤치마크 대신 자연스러운 한국어 대사 일관성에 집중. 선잠 DOZE 예지 탑재.'
+            '벤치마크 대신 자연스러운 한국어 대사 일관성에 집중. 자체 경량 모델로 따로 키우는 중.'
           ]
         ]
       },
@@ -479,7 +479,7 @@
           ],
           [
             { display: 'SOTA はありませんが、とにかく抜群にうまく話します。' },
-            'スコアより自然な口調の一貫性に特化。선잠 DOZE イェジに搭載。'
+            'スコアより自然な口調の一貫性に特化。軽量な自社モデルとして別に育成中。'
           ]
         ]
       },
@@ -490,14 +490,14 @@
         {
           kind: 'lun',
           mode: 'ba',
-          cap: 'How the untrained base model and Lunasia 0.4.0 answer the same line (선잠 DOZE · Yeji)',
-          capKo: '같은 말에 학습 전 기본 모델과 Lunasia 0.4.0이 답하는 차이 (선잠 DOZE · 예지)',
-          capJa: '同じ言葉に対する学習前モデルと Lunasia 0.4.0 の返事の違い（선잠 DOZE · イェジ）',
+          cap: 'Lunasia 0.4.0 · Before and After Training',
+          capKo: '루나시아 0.4.0 학습 전후 비교',
+          capJa: 'Lunasia 0.4.0 学習前後の比較',
           alt: 'Before and after comparison between the untrained base model and Lunasia 0.4.0.',
           altKo: '같은 말을 건넸을 때 학습 전 기본 모델과 Lunasia 0.4.0의 대사를 비교합니다.',
           altJa: '同じ場面での学習前モデルと Lunasia 0.4.0 のセリフ比較。',
           ko: {
-            title: '같은 말을 건넸을 때 / 학습 전후 대사 비교 (선잠 DOZE · 예지)',
+            title: '루나시아 0.4.0 학습 전후 비교',
             tabs: ['01 집에 가려 할 때', '02 전화 받으러 나갈 때', '03 내일 못 온다고 할 때', '04 묶어 준 신발 끈'],
             cases: [
               {
@@ -551,7 +551,7 @@
             ]
           },
           en: {
-            title: 'When you say the same line / Base model vs Lunasia 0.4.0',
+            title: 'Lunasia 0.4.0 · Before and After Training',
             tabs: ['01 Going home', '02 Taking a call', '03 Canceling tomorrow', '04 Tied shoelaces'],
             cases: [
               {
@@ -605,7 +605,7 @@
             ]
           },
           ja: {
-            title: '同じ言葉をかけたとき / 学習前後のセリフ比較',
+            title: 'Lunasia 0.4.0 学習前後の比較',
             tabs: ['01 帰ろうとするとき', '02 電話に出るとき', '03 明日の約束を断るとき', '04 結んでくれた靴紐'],
             cases: [
               {
@@ -832,10 +832,10 @@
                 p: '처음 만났을 때의 어색한 거리감부터 기억이 쌓인 뒤의 집착까지, 사이가 가까워지는 과정이 모델 안에 그대로 들어 있습니다.'
               },
               {
-                k: '03 · 지금 돌아가는 방식',
+                k: '03 · 따로 키우는 중',
                 m: '',
-                h: '경량 모델, 설치 없이 브라우저에서 바로',
-                p: '무료 브라우저 체험판은 직접 파인튠한 모델을 서버에서 API로 불러 씁니다. 본편과 테크니컬 테스트용으로는 더 가볍고 빠른 모델을 준비해 두었습니다.'
+                h: '데이터를 직접 모아 가볍게 키우는 자체 모델',
+                p: '남의 모델을 불러다 쓰면 누구에게나 비슷한 대사가 나옵니다. 데이터를 직접 모으고 골라, 가중치에 성격을 새긴 경량 모델 루나시아를 따로 키우고 있습니다.'
               }
             ]
           },
@@ -855,10 +855,10 @@
                 p: 'From awkward first-meeting distance to obsession built on shared memories, the shift as you grow closer lives right inside the model.'
               },
               {
-                k: '03 · How it runs today',
+                k: '03 · Raising it in-house',
                 m: '',
-                h: 'Lightweight model, playable in your browser',
-                p: 'The free browser demo calls a model we fine-tuned over an API, so there is nothing to install. A lighter, faster model is ready for the full game and technical test.'
+                h: 'A lightweight model raised from hand-picked data',
+                p: 'Borrow someone else’s model and everyone hears the same lines. We gather and pick the data ourselves, raising Lunasia separately as a lightweight model with personality carved into its weights.'
               }
             ]
           },
@@ -878,10 +878,10 @@
                 p: '初対面のぎこちない距離感から記憶が重なった後の執着まで、距離が縮まっていく過程がモデルの中にそのまま入っています。'
               },
               {
-                k: '03 · いまの動かし方',
+                k: '03 · 自分たちで育てる',
                 m: '',
-                h: '軽量モデルで、ブラウザからすぐ遊べる',
-                p: '無料のブラウザ体験版は、直接ファインチューニングしたモデルを API で呼び出しているので、インストールは要りません。本編とテクニカルテスト向けには、さらに軽くて速いモデルを用意してあります。'
+                h: 'データを集めて選ぶ軽量な自社モデル',
+                p: '他人のモデルを呼び出すと誰にでも同じセリフが返ってきます。データを自分たちで集めて選び、重みに性格を刻んだ軽量モデル Lunasia を別に育てています。'
               }
             ]
           }
@@ -920,7 +920,7 @@
       id: 'seonjam',
       title: '선잠 DOZE',
       status: 'Web demo live',
-      headline: 'Asleep, or only pretending?',
+      headline: 'Love eats last.',
       summary: 'Chat-based interactive movie',
       description: [
         'Chat-based interactive movie',
@@ -928,7 +928,7 @@
       ],
       ko: {
         status: '웹 데모 공개',
-        headline: '자니, 자는 척하니?',
+        headline: 'Love eats last.',
         summary: '채팅 기반 인터랙티브 무비',
         description: [
           '채팅 기반 인터랙티브 무비',
@@ -937,7 +937,7 @@
       },
       ja: {
         status: 'Web体験版公開中',
-        headline: '寝てるの、寝たふりしてるの？',
+        headline: 'Love eats last.',
         summary: 'チャット型インタラクティブムービー',
         description: [
           'チャット型インタラクティブムービー',
@@ -947,11 +947,11 @@
       action: { label: 'Try', href: 'https://doze.choam.studio' },
       art: [0, 1, 2, 3, 4],
       panels: [
-        { kind: 'art', optics: true, src: 'assets/seonjam-lobby/W11_R1_dark_corridor.webp', alt: 'A girl in the foreground of a dark corridor', altKo: '어두운 복도에 서 있는 소녀', altJa: '暗い廊下に立つ少女' },
-        { kind: 'art', src: 'assets/seonjam-20261216/W11_R4_rough55_yeji_cold_shore_wind_16x9.webp', alt: 'Wind sweeps a girl’s hair across her face on a rocky shore', altKo: '바위 해안에서 머리카락이 바람에 날리는 소녀', altJa: '岩場の海岸で髪を風になびかせる少女', pos: '72% 50%', posM: '58% 50%' },
-        { kind: 'art', src: 'assets/seonjam-20261216/W6_C2_opt25_yeji_chiaroscuro_corridor_16x9.webp', alt: 'A girl stands where sunlight reaches into a dark hall', altKo: '어두운 복도에서 햇빛을 받으며 서 있는 소녀', altJa: '暗い廊下で日差しを浴びて立つ少女', pos: '42% 50%', posM: '29% 50%' },
-        { kind: 'art', src: 'assets/seonjam-20261216/W12_K3_k50_yeji_kinetic_shore_whipturn_16x9.webp', alt: 'A girl looks back as a wave breaks behind her', altKo: '등 뒤에서 파도가 부서질 때 돌아보는 소녀', altJa: '背後で波が砕ける中、振り向く少女', pos: '65% 50%', posM: '59% 50%' },
-        { kind: 'video', fullBleed: true, activeOnly: true, src: 'assets/seonjam-20261216/seonjam-ingame-rain-20261216.mp4', poster: 'assets/seonjam-20261216/seonjam-ingame-rain-poster-20261216.webp', alt: 'Dialogue over a rain-streaked window', altKo: '빗물이 흐르는 창가의 대화 화면', altJa: '雨粒が流れる窓辺での会話シーン' }
+        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/v2/doze-desktop.mp4', poster: 'assets/v2/doze-desktop.webp', alt: 'Opening film: flower field, shore, sunset, fireworks', altKo: '오프닝 필름: 유채꽃밭, 바닷가, 노을, 불꽃놀이', altJa: 'オープニングフィルム: 菜の花畑、海辺、夕焼け、花火', pos: '50% 40%', posM: '50% 40%' },
+        { kind: 'art', src: 'assets/v2/snow-canola.webp', alt: 'A girl holding snow-covered flowers at dusk', altKo: '눈 쌓인 유채꽃을 안고 선 해 질 녘의 소녀', altJa: '雪をかぶった菜の花を抱えて夕暮れに立つ少女', pos: '50% 30%', posM: '50% 40%' },
+        { kind: 'art', src: 'assets/v2/dawn-awake.webp', alt: 'A girl resting on a desk by a sea window at dawn, eyes open', altKo: '새벽 바다 창가 책상에 엎드린 채 눈을 뜬 소녀', altJa: '夜明けの海の窓辺で、机に伏せたまま目を開けた少女', pos: '50% 51%', posM: '46% 50%' },
+        { kind: 'art', src: 'assets/v2/haesol-breakwater.webp', alt: 'A girl laughing on a sunlit breakwater', altKo: '햇빛 쏟아지는 방파제에서 웃는 소녀', altJa: '陽の差す防波堤で笑う少女', pos: '50% 22%', posM: '50% 40%' },
+        { kind: 'art', src: 'assets/v2/seoa-eaves.webp', alt: 'A girl under the eaves in a sun shower, sharing a steamed bun', altKo: '여우비 내리는 처마 아래에서 호빵을 나누는 소녀', altJa: '天気雨の軒下で、あんまんを半分こする少女', pos: '50% 20%', posM: '50% 40%' }
       ]
     },
     {
@@ -959,9 +959,9 @@
       title: 'Donguri Ryokan',
       title_ko: '동구리 료칸',
       sub_ja: 'どんぐり旅館',  /* 동구리 = どんぐり (Mino ruling 2026-08-12) */
-      status: 'Coming soon',
+      status: 'Launches Q1 2027',
       headline: 'A quiet inn tale, deep in the forest',
-      summary: 'Warm baths by day, quiet doubts by night.',
+      summary: 'Warm springs by day, strange guests by night.',
       description: [
         'Lights come back on at the end of a rainy mountain path.',
         'Three fox sisters make a reckless promise and open the doors.',
@@ -970,7 +970,7 @@
         'By lantern light, they tell who is only pretending to be human.'
       ],
       ko: {
-        status: '출시 준비 중',
+        status: '2027 1분기 출시',
         headline: '고요한 숲속 여관 이야기',
         summary: '낮엔 따뜻한 온천, 밤엔 낯선 손님.',
         description: [
@@ -982,9 +982,9 @@
         ]
       },
       ja: {
-        status: '近日公開',
+        status: '2027年 第1四半期発売',
         headline: '静かな森の旅館の物語',
-        summary: '昼は温かい温泉、夜は少し不思議な客。',
+        summary: '昼は温かい温泉、夜は不思議な客。',
         description: [
           '雨の山道の先、長く消えていた宿に再び明かりがともります。',
           '忘れられかけた家を守るため、三姉妹は戸を開きます。',
@@ -995,13 +995,13 @@
       },
       art: [0, 1, 2, 3, 4],
       panels: [
-        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/donguri-hero-B-20261217.mp4', poster: 'assets/donguri-hero-B-20261217.webp', altKo: '동구리 료칸 키 아트: 비 오는 저녁, 빨간 우산을 든 여우 소녀가 불 켜진 료칸 입구 앞에 서 있고 두 여우 자매가 뒤에서 지켜보는 모습', altJa: 'どんぐり旅館 のキーアート: 雨の夕暮れ、赤い傘を差した狐の少女が灯りのともる旅館の入口に立ち、二人の狐の姉妹が後ろで見守る', alt: 'Donguri Ryokan key art: on a rainy evening a fox girl with a red umbrella stands before the lit inn entrance while her two fox sisters look on', pos: '42% 45%', posM: '39% 40%' },
+        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/v2/ryokan-desktop.mp4', poster: 'assets/v2/ryokan-desktop.webp', altKo: '동구리 료칸 플레이 화면: 걷는 동안 네 계절이 바뀌고, 구름이 걷힌 폐허에 물길이 닿아 지붕이 되살아나는 모습', altJa: 'どんぐり旅館 のプレイ画面: 歩くうちに四季がめぐり、雲の晴れた廃墟に水が通って屋根がよみがえる', alt: 'Donguri Ryokan gameplay: four seasons pass in one walk, clouds part over a ruined shrine, and running water mends the roof', pos: '50% 50%', posM: '58% 50%' },
         { kind: 'art', src: 'assets/ryokan_loan.webp', altKo: '동구리 료칸 컨셉 아트: 산속 신사의 세 여우 신이 너구리 코가네 앞에서 차용증에 도장을 찍는 모습', altJa: 'どんぐり旅館 のコンセプトアート: 山の神社の三柱の狐神が、狸のコガネを前に借用書へ判を押す', alt: 'Donguri Ryokan concept art: three fox spirits stamping a loan contract across a low table from the tanuki Kogane', pos: '50% 35%', posM: '38% 50%' },
         { kind: 'art', src: 'assets/ryokan_salute.webp', altKo: '동구리 료칸 컨셉 아트: 햇살 드는 료칸 마당에서 세 여우 자매가 손님을 맞이하는 모습', altJa: 'どんぐり旅館 のコンセプトアート: 日の差す旅館の中庭で、狐の三姉妹がお茶とチェックリストを手にお客さんを出迎える', alt: 'Donguri Ryokan concept art: three fox sisters greeting guests in the sunny inn courtyard with tea and a checklist', pos: '50% 30%', posM: '50% 50%' },
         { kind: 'art', src: 'assets/ryokan_course.webp', altKo: '동구리 료칸 컨셉 아트: 주방에서 술을 따르고 저녁 코스 요리를 담아내는 여우 자매', altJa: 'どんぐり旅館 のコンセプトアート: 厨房で酒を注ぎ、夕食のコース料理を盛りつける狐の姉妹', alt: 'Donguri Ryokan concept art: fox sisters pouring sake and plating an evening course dish in the kitchen', pos: '50% 35%', posM: '48% 50%' },
         { kind: 'art', src: 'assets/ryokan_kv_B2.webp', altKo: '동구리 료칸 키 아트: 밤의 다다미방에서 종이 등불과 펼친 장부를 두고 낮은 상에 둘러앉은 여우 소녀와 너구리 소녀', altJa: 'どんぐり旅館 のキーアート: 夜の畳の間で、紙の行灯と開いた帳簿を前に、低い卓を囲む狐の少女と狸の少女', alt: 'Donguri Ryokan key art: fox and tanuki girls around a low table in a tatami room at night, with a paper lantern and an open ledger', pos: '50% 40%', posM: '56% 50%' }
       ],
-      info: { kind: 'art', src: 'assets/donguri-hero-B-20261217.webp', pos: '42% 45%', posM: '39% 40%' }
+      info: { kind: 'art', src: 'assets/v2/ryokan-day.webp', pos: '50% 45%', posM: '60% 45%' }
     }
   ];
 
@@ -1027,7 +1027,7 @@
     panel.classList.remove('drop-open');
   }
 
-  /* Bidirectional Works <-> Tech flywheel badges on all 6 detail pages */
+  /* Works <-> Tech flywheel badges on the detail pages. Lunasia carries none until a live title runs on it */
   const FLYWHEEL = {
     'donguri-ryokan': {
       label: { en: 'Built with', ko: '쓰인 기술', ja: '使った技術' },
@@ -1040,7 +1040,6 @@
     seonjam: {
       label: { en: 'Built with', ko: '쓰인 기술', ja: '使った技術' },
       links: [
-        { href: 'pages/lunasia', en: 'Lunasia', ko: '루나시아', ja: 'Lunasia' },
         { href: 'pages/602', en: '602', ko: '602', ja: '602' },
         { href: 'pages/art', en: 'Art', ko: 'Art', ja: 'Art' }
       ]
@@ -1055,12 +1054,6 @@
       label: { en: 'Used in', ko: '쓰인 작품', ja: '使われた作品' },
       links: [
         { href: 'pages/donguri-ryokan', en: 'Donguri Ryokan', ko: '동구리 료칸', ja: 'どんぐり旅館' },
-        { href: 'pages/seonjam', en: '선잠 DOZE', ko: '선잠 DOZE', ja: '선잠 DOZE' }
-      ]
-    },
-    lunasia: {
-      label: { en: 'Used in', ko: '쓰인 작품', ja: '使われた作品' },
-      links: [
         { href: 'pages/seonjam', en: '선잠 DOZE', ko: '선잠 DOZE', ja: '선잠 DOZE' }
       ]
     }
@@ -1114,7 +1107,7 @@
       return;
     }
     if (p.id === 'donguri-ryokan') {
-      el.innerHTML = `<img class="wm-donguri" src="${url('assets/logo-donguri-ryokan.webp')}" alt="${esc(T)}" draggable="false">`;
+      el.innerHTML = `<img class="wm-donguri" src="${url(`assets/v2/logo-donguri-${lang === 'ko' || lang === 'ja' ? lang : 'en'}.webp`)}" alt="${esc(T)}" draggable="false">`;
       return;
     }
     el.textContent = T;
@@ -1827,6 +1820,14 @@
     const DATA = window.CHOAM_GALLERY || {};
     const spreads = [
       ['left',
+        ['assets/v2/snow-canola.webp', 'She holds snow-covered flowers at dusk', '눈 쌓인 유채꽃을 안고 선 해 질 녘의 소녀', '雪をかぶった菜の花を抱えて夕暮れに立つ少女', [1920, 1080]]],
+      ['pair',
+        ['assets/v2/dawn-awake.webp', 'She rests on a desk by a sea window at dawn', '새벽 바다 창가 책상에 엎드린 소녀', '夜明けの海の窓辺で机に伏せる少女', [1080, 1924]],
+        ['assets/v2/haesol-breakwater.webp', 'She laughs on a sunlit breakwater', '햇빛 쏟아지는 방파제에서 웃는 소녀', '陽の差す防波堤で笑う少女', [1080, 1924]]],
+      ['pair',
+        ['assets/v2/seoa-eaves.webp', 'She halves a steamed bun under the eaves', '처마 아래에서 호빵을 반으로 가른 소녀', '軒下であんまんを半分に割る少女', [1080, 1924]],
+        ['assets/v2/yubin-pines.webp', 'She walks through a sunlit pine grove', '햇살 드는 솔숲을 걷는 소녀', '陽の差す松林を歩く少女', [1080, 1924]]],
+      ['left',
         ['W11_R4_rough55_yeji_cold_shore_wind_16x9', 'Wind sweeps her hair across her face on a rocky shore', '바위 해안에서 머리카락이 바람에 날리는 소녀', '岩場の海岸で髪を風になびかせる少女']],
       ['pair',
         ['W7_A1_opt25_yeji_rain_glass_fg_4x3', 'She rests her cheek on her hand behind rain-streaked glass', '빗방울 맺힌 유리 너머로 턱을 괸 소녀', '雨粒のついたガラス越しに頬杖をつく少女'],
@@ -1848,11 +1849,11 @@
       ['pair',
         ['W7_A3_opt25_yeji_sunstar_silhouette_4x3', 'Her profile is silhouetted against the glittering sea', '반짝이는 바다를 등진 소녀의 옆모습', 'きらめく海を背にした少女の横顔'],
         ['W9_H2_opt25_yeji_sheer_curtain_4x3', 'A sheer curtain billows beside her', '얇은 커튼이 바람에 부푸는 창가의 소녀', '薄いカーテンが風にふくらむ窓辺の少女']],
-      ['pair',
-        ['W11_R1_rough55_yeji_dark_corridor_16x9', 'She looks back in a dark hall lined with windows', '창이 늘어선 어두운 복도에서 돌아보는 소녀', '窓が並ぶ暗い廊下で振り向く少女'],
+      ['right',
         ['W4_R1A_film55_yeji_classroom_1row_16x9', 'She sits at a desk beside the classroom windows', '교실 창가의 책상에 앉은 소녀', '教室の窓際の机に座る少女']]
     ];
-    const ITEMS = archiveWall ? spreads.flatMap(([, ...frames]) => frames.map(([file, alt, altKo, altJa]) => {
+    const ITEMS = archiveWall ? spreads.flatMap(([, ...frames]) => frames.map(([file, alt, altKo, altJa, dim]) => {
+      if (dim) return { src: file, w: dim[0], h: dim[1], ratio: `${dim[0]} / ${dim[1]}`, alt, altKo, altJa };
       const wide = file.endsWith('_16x9');
       return { src: `assets/seonjam-20261216/${file}.webp`, w: 1920, h: wide ? 1078 : 1440, ratio: wide ? '16 / 9' : '4 / 3', alt, altKo, altJa };
     })) : (Array.isArray(DATA.items) ? DATA.items : []);
@@ -2076,19 +2077,6 @@
   body.classList.add('v');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => (reduce.matches ? 'instant' : 'smooth');
-  const lobbyHTML = (spec, cls, attrs = '') => `<div class="seonjam-lobby ${cls}" data-lobby ${attrs}>
-    <img class="lobby-still" src="${url(spec.src)}" alt="" decoding="async">
-    <video class="lobby-video" muted playsinline loop preload="none" poster="${url(spec.src)}" aria-hidden="true">
-      <source data-src="${url('assets/seonjam-lobby/w11r1_lobby_loop_kling4_1080_1x.webm')}" type="video/webm">
-      <source data-src="${url('assets/seonjam-lobby/w11r1_lobby_loop_kling4_1080_1x.mp4')}" type="video/mp4">
-    </video>
-    <canvas class="lobby-canvas" hidden aria-hidden="true"></canvas>
-  </div>`;
-  const mountLobby = () => {
-    const el = track.querySelector('[data-lobby]');
-    if (el) import(url('lobby-optics.js?v=20261216r2')).then(({ mountLobbyOptics }) => mountLobbyOptics(el));
-  };
-
   /* ---------- landing (2026-10-13, Mino): one plate per project and an index rail on the left, the format of the
      choam-landing.html mockup. The opening above is untouched. Copy is the first sentence (EN) or first line (KO) of each
      project's existing description; artwork is each project's current first picture. Project pages keep the stepped
@@ -2104,7 +2092,6 @@
     };
     const altOf = o => pick(o, 'alt');
     const stageHTML = p => {
-      if (p.panels[0].optics) return `<div class="stage">${lobbyHTML(p.panels[0], 'art', 'aria-hidden="true"')}<div class="scrim" aria-hidden="true"></div></div>`;
       if (p.field === '602') return `<div class="stage"><div class="field sch-field six-field" aria-hidden="true">${posterSvgHTML('602')}</div>
           <figure class="figure figure-emblem" aria-hidden="true">${emblemHTML('602', 'home')}</figure></div>`;
       if (p.field === 'lun') return `<div class="stage"><div class="field sch-field lun-field" aria-hidden="true"></div>
@@ -2139,7 +2126,6 @@ return `<div class="stage"><img class="art" src="${url(a.src)}" alt="" style="--
         wrap.insertAdjacentHTML('beforeend', getMenuHTML(p.id));
       }
     });
-    mountLobby();
     track.querySelectorAll('[data-stage-video]').forEach(vid => {
       const host = vid.closest('.plate') || vid;
       let visible = false;
@@ -2501,7 +2487,6 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
   /* captions, alt text and copy are filled by labelSec, in the current language */
   const visual = (spec, j, i, reel) => {
     const on = j === 0 ? ' is-on' : '', cap = spec.cap ? '<figcaption></figcaption>' : '';
-    if (spec.optics) return lobbyHTML(spec, `media${on}`, `data-art="${i}"`);
     if (spec.kind === 'voice') return voice.visual(on, i);
     /* gallery: real artwork, as large as the plate allows; cut-out standings stand unframed, a full image sits framed */
     if (spec.kind === 'gallery') { const multi = spec.items.length > 1;
@@ -2545,7 +2530,7 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
       <div class="stage">${stage(p)}</div>
       <div class="prod-veil" aria-hidden="true"></div>
       <div class="prod-copy">
-        ${p.id === 'seonjam' ? '<div class="seonjam-film-dialogue" lang="ko"><p>비 냄새가 유리 안쪽까지 스며든다.</p><p class="seonjam-film-speaker">예지</p><p>창문 닫아. 비 들어오잖아.</p></div>' : ''}
+        ${p.id === 'seonjam' ? '' : ''}
         <p class="cap-meta"><span class="ch">${numOf(p)}</span><span aria-hidden="true">/ ${pad(PROJECTS.length)}</span>${p.status ? '<span data-status></span>' : ''}</p>
         <h2 class="cap-title" id="t-${p.id}">${only ? esc(p.heading || p.title) : `<a href="${pageOf(p)}">${esc(p.heading || p.title)}</a>`}</h2>
         ${p.title_ko ? `<p class="cap-ko" lang="ko">${esc(p.title_ko)}</p>` : ''}
@@ -2568,7 +2553,6 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
     </section>`;
   }).join('');
   const secs = [...track.querySelectorAll('.prod')];
-  mountLobby();
   track.querySelectorAll('[data-active-video]').forEach(footage => {
     const frame = footage.closest('.media');
     const isAmbient = footage.hasAttribute('data-ambient-video');
@@ -2655,7 +2639,7 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
       if (cv) { cv.replaceChildren(...chatBlocks(spec[lang] || spec.en)); if (alt) m.setAttribute('aria-label', alt); }
       if (lv) { const activeTab = Number(lv.querySelector('.lv-tab.is-on')?.dataset.lunTab || 0); lv.innerHTML = lunHTML(spec[lang] || spec.en, spec.mode, activeTab); if (alt) m.setAttribute('aria-label', alt); }
       if (spec.items) { if (alt) m.setAttribute('aria-label', alt); m.querySelectorAll('.gi').forEach((g, k) => { const it = spec.items[k]; g.querySelector('img').alt = pick(it, 'alt'); const n = g.querySelector('.gn'); if (n) n.textContent = pick(it, 'name'); }); }
-      else if (spec.optics && img) img.alt = alt; else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
+      else if (svg) svg.setAttribute('aria-label', alt); else if (vid) vid.setAttribute('aria-label', alt); else if (img) img.alt = alt;
       if (cap) cap.textContent = pick(spec, 'cap');
     });
   };
@@ -2754,7 +2738,7 @@ const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
       const on = Number(m.dataset.art) === p.panels.indexOf(art);
       m.classList.toggle('is-on', on);
       if (on) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true');
-      const vid = m.querySelector('video:not(.lobby-video, [data-active-video])');
+      const vid = m.querySelector('video:not([data-active-video])');
       if (vid) {
         if (on && !_reducedMotion.matches) { if (vid.paused) { vid.currentTime = 0; vid.play().catch(() => {}); } }
         else if (!on && !vid.paused) vid.pause();

@@ -531,24 +531,27 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
 }
 
 // ============================================================================
-// P-10: Astra match-flame opening sequence intact
+// P-10: Opening stage wired, with the plain <video> page underneath it
+// (2026-12-24 rebrand: replaces the astra-hero match-flame check)
 // ============================================================================
 {
   const issues = [];
-  for (const f of ['astra-hero.js', 'text-reveal.js', 'assets/astra-hero.webp']) {
+  for (const f of ['stage.js', 'home.js', 'home.css', 'text-reveal.js', 'assets/v2/reel-desktop.mp4', 'assets/v2/reel-desktop.webp', 'assets/v2/reel-mobile.mp4', 'assets/v2/reel-mobile.webp']) {
     if (!existsFile(f)) issues.push(`Missing ${f}`);
   }
   if (existsFile('index.html')) {
     const idx = readUtf8('index.html');
-    if (!idx.includes('astra-hero.js') || !idx.includes('text-reveal.js')) {
-      issues.push('index.html does not reference astra-hero.js and text-reveal.js');
-    }
+    if (!idx.includes('stage.js') || !idx.includes('home.js')) issues.push('index.html does not reference stage.js and home.js');
+    if (!/<video data-film="reel"/.test(idx)) issues.push('index.html has no native opening <video> for the fallback');
+    if (!/data-slot="seonjam-catchphrase"/.test(idx)) issues.push('index.html lost the seonjam catchphrase slot');
+    const d = /<meta name="description" content="([^"]*)"/.exec(idx);
+    if (!d || d[1].length >= 155) issues.push('index.html meta description is missing or 155+ characters');
   }
   record(
     'P-10',
     issues.length === 0,
     issues.length === 0
-      ? 'astra-hero.js, text-reveal.js, and assets/astra-hero.webp present and wired in index.html'
+      ? 'stage.js, home.js, and the native opening video present and wired in index.html'
       : issues.join('; ')
   );
 }
@@ -706,6 +709,35 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
     issues.length === 0
       ? `0 forbidden strings/dashes/#FE0000, dat-g-classroom.webp absent, and all JSON-LD valid across ${textFiles.length} files`
       : `${issues.length} violation(s): ${issues.slice(0, 14).join(' | ')}${issues.length > 14 ? ' ...' : ''}`
+  );
+}
+
+// ============================================================================
+// P-14: Us and Philosophy as pages for an investor (2026-12-24): scenes wired, plain page underneath,
+// the retired Lawrence of Arabia note gone everywhere, and nothing about raising money
+// ============================================================================
+{
+  const issues = [];
+  for (const f of ['film.js', 'folio.js', 'folio.css', 'assets/v2/seal-field.webp', 'assets/v2/seal-mino.webp', 'assets/v2/foil-choam.webp', 'assets/v2/ryokan-desktop.mp4', 'assets/v2/ryokan-mobile.mp4']) {
+    if (!existsFile(f)) issues.push(`Missing ${f}`);
+  }
+  for (const [f, needs] of [
+    ['us.html', ['사람은 둘입니다.', 'There are two humans here.', '人間は二人です。', 'data-card', 'data-scene="year"', 'folio.js']],
+    ['philosophy.html', ['저희 애들은 듣고 대답합니다.', 'Ours listen, and answer.', 'うちの子たちは、聞いて答えます。', 'data-card', 'folio.js']],
+  ]) {
+    const txt = existsFile(f) ? readUtf8(f) : '';
+    for (const n of needs) if (!txt.includes(n)) issues.push(`${f} lost "${n}"`);
+    if (/투자\s*유치|라운드|텀시트|기업\s*가치|보통주|fundrais|term sheet|valuation|資金調達/i.test(txt)) issues.push(`${f} mentions raising money`);
+  }
+  for (const abs of walkFiles(SITE_ROOT, (f) => /\.(html|js|css|txt)$/i.test(f))) {
+    if (/lawrence of arabia|아라비아|アラビア/i.test(fs.readFileSync(abs, 'utf8'))) issues.push(`${rel(abs)}: retired Lawrence of Arabia note`);
+  }
+  record(
+    'P-14',
+    issues.length === 0,
+    issues.length === 0
+      ? 'us.html and philosophy.html scenes, seal and trilingual openings present; 0 Lawrence of Arabia notes, 0 fundraising mentions'
+      : issues.slice(0, 12).join('; ')
   );
 }
 

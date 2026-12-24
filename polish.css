@@ -1343,3 +1343,11 @@ body.dl-page:lang(zh-TW) .dl .dlbtn {
     letter-spacing: 0.12em;
   }
 }
+
+/* 2026-12-24: the ryokan film is brighter than the old plate; hold the copy on a darker lower half on phones */
+@media (max-width: 767px) {
+  .prod.p-donguri-ryokan > .stage::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, #000 0, rgba(0, 0, 0, .86) 30%, rgba(0, 0, 0, .60) 52%, transparent 74%);
+  }
+}

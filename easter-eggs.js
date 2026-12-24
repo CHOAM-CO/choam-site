@@ -72,19 +72,19 @@
   /* ---------------- 2. Answer Key Panel (Konami / Console) ---------------- */
   const ANSWER_KEY = {
     home: [
-      { k: 'HERO', ko: '아스트라가 성냥불을 끄며 CHOAM이 열리는 오프닝은 1962년 영화 아라비아의 로렌스 오마주입니다.', en: 'Opening match cut: Lawrence of Arabia (1962).', ja: '冒頭のマッチカットは映画『アラビアのロレンス』(1962)へのオマージュです。' },
+      { k: 'HERO', ko: '비단에 비추는 건 저희가 만든 필름이고, CHOAM은 그 비단에 짜 넣은 글자입니다. 스크롤하면 커튼이 걷힙니다. 이번엔 오마주가 아닙니다.', en: 'Our own films, projected on silk, with CHOAM woven into the cloth. Scroll to draw the curtain. No homage in this one.', ja: '絹に映しているのは自分たちのフィルムで、CHOAM はその絹に織り込んだ文字です。スクロールすると幕が開きます。今回はオマージュではありません。' },
       { k: 'CHOAM', ko: '사명과 Culture must flow는 1984년 데이비드 린치판 듄과 이언 뱅크스 컬처 시리즈에서 따왔습니다.', en: 'Name and motto: David Lynch 1984 Dune + Iain M. Banks The Culture.', ja: '社名とモットーは1984年リンチ版『デューン』とバンクス『カルチャー』に由来します。' },
       { k: 'TOOLS', ko: '세헤라자드(천일야화), 602(보르헤스 602번째 밤), 루나시아(소녀전선 M4A1), Art(초암 컨셉아트 갤러리).', en: 'Scheherazade (1001 Nights), 602 (Borges 602nd night), Lunasia (Girls Frontline M4A1), Art (CHOAM Concept Art Gallery).', ja: 'Scheherazade(千夜一夜)、602(ボルヘス602夜)、Lunasia(ドルフロM4A1)、Art(CHOAMコンセプトアートギャラリー)。' }
     ],
     philosophy: [
       { k: '01', ko: 'Culture Must Flow: 1984년 린치판 듄 + 이언 뱅크스 컬처.', en: 'Culture Must Flow: David Lynch 1984 Dune + Iain M. Banks The Culture.', ja: 'Culture Must Flow: 1984年リンチ版『デューン』+ バンクス『カルチャー』。' },
       { k: '02', ko: 'Tech Otakus Save The World는 호요버스, 거대한 IF문 덩어리는 사쿠라장의 애완 그녀 류노스케 인용입니다.', en: 'Tech Otakus Save The World: HoYoverse. Giant bundles of IF statements: Ryunosuke from The Pet Girl of Sakurasou.', ja: 'Tech Otakus Save The WorldはHoYoverse、巨大なIF文の塊は『さくら荘のペットな彼女』龍之介の引用です。' },
-      { k: '03', ko: '여명을 여는 칼끝과 2세대 마인드맵은 선본(소녀전선 / 소녀전선2: 망명) 오마주입니다.', en: 'Cutting Edge of the Brave New World & 2nd-gen mind-map: Sunborn (Girls Frontline / Exilium).', ja: '『夜明けを切り開く刃先』と第2世代マインドマップはサンボーン『ドールズフロントライン』です。' },
+      { k: '03', ko: 'Cutting Edge of the Brave New World는 선본 《소녀전선2: 망명》의 캐치프레이즈입니다.', en: 'Cutting Edge of the Brave New World: the catchphrase of Girls Frontline 2: Exilium (Sunborn).', ja: 'Cutting Edge of the Brave New World はサンボーン『ドールズフロントライン2:エクシリウム』のキャッチフレーズです。' },
       { k: '04', ko: '42개의 섬은 은하수를 여행하는 히치하이커를 위한 안내서의 숫자 42 오마주입니다.', en: '42 islands: The Hitchhiker Guide to the Galaxy.', ja: '42の島は『銀河ヒッチハイク・ガイド』の数字42へのオマージュです。' }
     ],
     us: [
-      { k: 'SEELE', ko: '/us의 붉은색(#FE0000)과 TEXT ONLY 타이포는 에반게리온 제레(SOUND ONLY) 오마주입니다.', en: '/us layout and #FE0000 red accent: Evangelion SEELE (SOUND ONLY).', ja: '/usの赤(#FE0000)とタイポは『エヴァンゲリオン』ゼーレ(SOUND ONLY)へのオマージュです。' },
-      { k: 'MAGI', ko: '이 페이지에서 magi를 입력하거나 US 제목을 세 번 누르면 3대 표결이 열립니다.', en: 'Type magi or click the US heading three times for the 3-node MAGI vote.', ja: 'magiと打つかUS見出しを3回押すとMAGI 3台採決が開きます。' }
+      { k: 'SEELE', ko: '이름을 누르면 나오는 프로필의 붉은 TEXT ONLY 타이포는 에반게리온 제레(SOUND ONLY) 오마주입니다.', en: 'Open a name: the red TEXT ONLY type on each profile is Evangelion SEELE (SOUND ONLY).', ja: '名前を開いた先の赤い TEXT ONLY のタイポは『エヴァンゲリオン』ゼーレ(SOUND ONLY)へのオマージュです。' },
+      { k: 'MAGI', ko: '이 페이지에서 magi를 입력하거나 첫 문장을 세 번 누르면 3대 표결이 열립니다.', en: 'Type magi or click the headline three times for the 3-node MAGI vote.', ja: 'magiと打つか、最初の一文を3回押すとMAGI 3台採決が開きます。' }
     ],
     mino: [
       { k: '9 TITLES', ko: '첫 문단의 직함 아홉 개는 진짜 전직 경력이 아니라 소전·붕괴3rd·블아·명방·원신·스타레일·젠존제·엔드필드·소전2 플레이어 호칭입니다.', en: 'The nine opening titles are player roles from GFL, Honkai 3rd, Blue Archive, Arknights, Genshin, HSR, ZZZ, Endfield, and GFL2.', ja: '冒頭の9つの肩書きはドルフロ・崩壊3rd・ブルアカ・アークナイツ・原神・スタレ・ゼンゼロ・エンドフィールド・ドルフロ2の呼称です。' }
@@ -238,8 +238,19 @@
     magiTimers = [];
     if (magiBackdrop) { magiBackdrop.remove(); magiBackdrop = null; }
   };
-  const openMagi = () => {
+  /* the vote is drawn by about.css, which the profiles already carry. /us fetches it when somebody asks for a vote */
+  const magiStyle = () => new Promise((done) => {
+    if ([...document.styleSheets].some((s) => /about\.css/.test(s.href || ''))) { done(); return; }
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = new URL('about.css?v=v22-20261207a', eeScriptSrc).href;
+    l.onload = l.onerror = () => done();
+    document.head.appendChild(l);
+  });
+  const openMagi = async () => {
     closeAnswerKey();
+    closeMagi();
+    await magiStyle();
     closeMagi();
 
     const bd = document.createElement('div');
@@ -469,7 +480,7 @@
       '------------------------------------',
       'MINO       CEO (Minho Jang)',
       'CAYDE      Co-founder & CAIO (Eunho Jung)',
-      'MAGI       IDEA, Caspar, Melchior, Balthazar, Skia, Sirin',
+      'MAGI       IDEA, Caspar, Melchior, Balthazar, Skia, Sirin, Antheia, Leto',
       'WORKS      Seonjam DOZE / Donguri Ryokan',
       'TOOLS      Scheherazade / 602 / Lunasia / Art',
       'MOTTO      Go with the Bravery',
