@@ -1,22 +1,3 @@
-.seonjam-lobby {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.seonjam-lobby :is(.lobby-still, .lobby-video, .lobby-canvas) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.seonjam-lobby :is(.lobby-still, .lobby-video) {
-  object-fit: cover;
-  object-position: 60% 38%;
-}
-.seonjam-lobby:not([data-lobby-mode="video"]) .lobby-video,
-.seonjam-lobby:not([data-lobby-mode="optics"]) .lobby-canvas {
-  visibility: hidden;
-}
 .p-seonjam .prod-copy { pointer-events: none; }
 .p-seonjam .prod-copy > * { pointer-events: auto; }
 .prod.p-seonjam .media-film { overflow: hidden; }
@@ -27,7 +8,6 @@
   object-fit: cover;
   object-position: 50% 50%;
 }
-.seonjam-film-dialogue { display: none; }
 .prod.p-seonjam .rail:has(.slide:not([inert]) .contact-memo) { border-top-color: transparent; }
 .prod.p-seonjam .slide p.contact-memo {
   color: rgba(234,238,242,.48);
@@ -101,8 +81,7 @@ body.seonjam-archive-reading .deck { visibility: hidden; }
   }
 }
 @media (max-width: 767px) {
-  .seonjam-lobby :is(.lobby-still, .lobby-video) { object-position: 40.5% 30%; }
-  .prod.p-seonjam .media-film video { object-position: 18% 50%; }
+  .prod.p-seonjam .media-film video { object-position: 60% 40%; }
   /* The portrait crop ends at the copy, so the baked widescreen text does not sit under it. */
   .prod.p-seonjam:has(.media-film.is-on) .prod-copy::before {
     content: '';

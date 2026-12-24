@@ -2,6 +2,12 @@
 window.CHOAM_GALLERY = {
   cover: {"src": "assets/gallery/seonjam-dof-20261216/T3_twoshot_dof_bgdesat.webp", "pos": "42% 52%", "posM": "45% 52%", "alt": "Two girls sitting inside a rain-streaked harbor waiting room at blue hour", "altKo": "비 갠 푸른 저녁, 빗방울 맺힌 항구 대합실에 나란히 앉은 두 소녀", "altJa": "雨上がりの青い夕方、雨粒のついた港の待合室に並んで座る二人の少女"},
   items: [
+    {"src": "assets/v2/dawn-awake.webp", "w": 1080, "h": 1924, "alt": "A girl resting on a desk by a sea window at dawn", "altKo": "새벽 바다 창가 책상에 엎드린 소녀", "altJa": "夜明けの海の窓辺で机に伏せる少女"},
+    {"src": "assets/v2/haesol-breakwater.webp", "w": 1080, "h": 1924, "alt": "A girl laughing on a sunlit breakwater", "altKo": "햇빛 쏟아지는 방파제에서 웃는 소녀", "altJa": "陽の差す防波堤で笑う少女"},
+    {"src": "assets/v2/snow-canola.webp", "w": 1920, "h": 1080, "alt": "A girl holding snow-covered flowers at dusk", "altKo": "눈 쌓인 유채꽃을 안은 해 질 녘의 소녀", "altJa": "雪をかぶった菜の花を抱える夕暮れの少女"},
+    {"src": "assets/v2/seoa-eaves.webp", "w": 1080, "h": 1924, "alt": "A girl under the eaves, halving a steamed bun", "altKo": "처마 아래에서 호빵을 반으로 가른 소녀", "altJa": "軒下であんまんを半分に割る少女"},
+    {"src": "assets/v2/yubin-pines.webp", "w": 1080, "h": 1924, "alt": "A girl walking through a sunlit pine grove", "altKo": "햇살 드는 솔숲을 걷는 소녀", "altJa": "陽の差す松林を歩く少女"},
+    {"src": "assets/v2/ryokan-day.webp", "w": 2560, "h": 1440, "alt": "Three fox sisters on the inn veranda in autumn", "altKo": "가을 료칸 툇마루의 여우 세 자매", "altJa": "秋の旅館の縁側にいる狐の三姉妹"},
     {"src": "assets/gallery/seonjam-dof-20261216/T3_twoshot_dof_bgdesat.webp", "w": 1920, "h": 1080, "alt": "Two girls seen through rain-speckled glass, with a clear umbrella beside them", "altKo": "빗방울 맺힌 유리 너머로 보이는 두 소녀와 곁에 놓인 투명 우산", "altJa": "雨粒のついたガラス越しに見える二人の少女と、そばに置かれた透明な傘"},
     {"src": "assets/seonjam-20261216/W7_A1_opt25_yeji_rain_glass_fg_4x3.webp", "w": 1920, "h": 1440, "alt": "A girl resting her cheek on her hand behind rain-speckled glass", "altKo": "빗방울 맺힌 유리 너머로 턱을 괸 소녀", "altJa": "雨粒のついたガラス越しに頬杖をつく少女"},
     {"src": "assets/gallery/seonjam-dof-20261216/S3_seoa_breakwater_tetrapod_spray_dof_bgdesat.webp", "w": 1920, "h": 1080, "alt": "A girl beside the concrete blocks of a breakwater as spray rises behind her", "altKo": "방파제의 콘크리트 블록 곁에 앉은 소녀와 뒤로 튀어 오르는 물보라", "altJa": "防波堤の消波ブロックのそばに座る少女と、背後に上がる波しぶき"},
