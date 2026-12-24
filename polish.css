@@ -1351,3 +1351,11 @@ body.dl-page:lang(zh-TW) .dl .dlbtn {
     background: linear-gradient(to top, #000 0, rgba(0, 0, 0, .86) 30%, rgba(0, 0, 0, .60) 52%, transparent 74%);
   }
 }
+
+/* --------------------------------------------------------------------------
+   FINGERS: small text links keep their size and get room to be hit
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  .choam-flywheel-link { position: relative; }
+  .choam-flywheel-link::after { content: ''; position: absolute; inset: -8px -6px; } /* 44px tall to a thumb, 28px on the page */
+}

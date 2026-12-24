@@ -1409,3 +1409,8 @@ input[data-doc-filter]:focus {
     min-height: 36px;
   }
 }
+
+@media (pointer: coarse) {
+  .p602-crumbs a { position: relative; }
+  .p602-crumbs a::after { content: ''; position: absolute; inset: -12px -4px; }
+}

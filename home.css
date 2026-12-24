@@ -15,8 +15,9 @@
   overflow-x: clip; overflow-y: visible;
 }
 @supports (height: 100lvh) { .home { --lh: 100lvh; --sh: 100svh; } }
-html:has(> body.home) { background: #000; overflow-x: clip; overflow-y: auto; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html:has(> body.home) { scroll-behavior: auto; } }
+html:has(> body.home) { background: #000; overflow-x: clip; overflow-y: auto; }
+html.settled:has(> body.home) { scroll-behavior: smooth; } /* a link straight to a room opens in that room; only later does the page travel */
+@media (prefers-reduced-motion: reduce) { html.settled:has(> body.home) { scroll-behavior: auto; } }
 .reelhouse a { color: inherit; text-decoration: none; }
 .home .grain { display: none; } /* the stock's own grain is in the shader */
 :where(.reelhouse) :is(h1, h2, p, ul) { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
@@ -58,6 +59,7 @@ html:has(> body.home) { background: #000; overflow-x: clip; overflow-y: auto; sc
 
 /* without the stage: the same rooms as plain plates */
 .gl .plain, html:not(.gl) .room-doze video { display: none; }
+html:not(.gl) .plate-media::after { background: linear-gradient(to bottom, rgba(0,0,0,.42), transparent 15%, transparent 48%, rgba(0,0,0,.34) 74%, rgba(0,0,0,.66)), radial-gradient(90% 74% at 0 100%, rgba(0,0,0,.46), transparent 72%); } /* what the shader does for the type, done plainly */
 html:not(.gl) .plain { object-position: 50% 51%; }
 html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh, 232px); transform: none; }
 
@@ -71,12 +73,15 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
   transition: background-color .24s cubic-bezier(.22,1,.36,1), border-color .24s cubic-bezier(.22,1,.36,1);
 }
 .line-btn:hover { background: rgba(217, 163, 98, .14); border-color: var(--brass); }
+.line-btn:active { background: rgba(217, 163, 98, .24); transition-duration: .06s; }
 .line-link {
   display: inline-flex; align-items: center; min-height: 46px; color: var(--ink-2); font-size: 13px; font-weight: 450; letter-spacing: .04em; white-space: nowrap;
   background: linear-gradient(currentColor, currentColor) left calc(50% + 12px) / 100% 1px no-repeat; background-size: 0 1px;
   transition: color .2s, background-size .36s cubic-bezier(.22,1,.36,1);
 }
 .line-link:hover { color: var(--ink); background-size: 100% 1px; }
+.line-link:active { color: var(--brass); transition-duration: .06s; }
+.home a { -webkit-tap-highlight-color: transparent; } /* the press is answered above, not by the browser's grey box */
 .home a:focus-visible { outline: 1px solid var(--brass); outline-offset: 5px; }
 .acts { display: flex; align-items: center; gap: 30px; }
 
@@ -93,6 +98,8 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
 
 /* ---------- seonjam ---------- */
 .doze-title { position: absolute; left: 36.4%; top: 51%; width: clamp(196px, 16.4vw, 330px); transform: translate(-50%, -50%); }
+/* the name hangs beside the sun: a breath less light behind it, in the sun's own colour, with no edge to find */
+.doze-title::before { content: ''; position: absolute; z-index: -1; inset: -40% -4% -34% -34%; pointer-events: none; background: radial-gradient(closest-side, rgba(74,30,22,.33), rgba(74,30,22,.23) 42%, rgba(74,30,22,.06) 76%, transparent); }
 .doze-title img { display: block; width: 100%; height: auto; }
 .doze-title .genre { margin-top: 24px; font-size: clamp(14px, 1.08vw, 18px); font-weight: 460; color: var(--ink); white-space: nowrap; }
 .doze-line { position: absolute; left: var(--g); bottom: clamp(26px, 5vh, 52px); }
@@ -108,7 +115,7 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
 .ryokan-copy :lang(ko) > img, .ryokan-copy :lang(ja) > img, .ryokan-copy span > img { width: clamp(196px, 21vw, 372px); }
 .ryokan-copy .line { margin: 20px 0 22px; font-size: clamp(16px, 1.45vw, 24px); }
 .gl .dusk { opacity: 0; }
-.when { font-size: 13px; font-weight: 420; letter-spacing: .04em; color: var(--ink-2); }
+.when { font-size: 13px; font-weight: 420; letter-spacing: .04em; color: rgba(235, 229, 218, .92); }
 
 /* ---------- tech: gold on black paper ---------- */
 .room.room-tech { height: auto; min-height: var(--lh); display: flex; align-items: center; background: #0a0908; padding: calc(var(--mast-h) + 5vh) var(--g) 9vh; }
@@ -122,7 +129,8 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
 .foil img { width: 100%; height: 100%; object-fit: contain; }
 .gl-live .foil img { visibility: hidden; }
 .marks h2 { font-size: clamp(21px, 1.9vw, 32px); font-weight: 340; letter-spacing: .05em; line-height: 1.2; }
-.marks .line { margin: 14px 0 18px; min-height: 3.2em; font-size: clamp(15px, 1.12vw, 18px); color: var(--ink-2); max-width: 25em; }
+.marks .line { margin: 14px 0 18px; min-height: 3.2em; font-size: clamp(15px, 1.12vw, 18px); color: var(--ink-2); max-width: 25em; text-wrap: balance; }
+.marks .line :lang(ja) { word-break: auto-phrase; line-break: strict; }
 
 /* ---------- art ---------- */
 .hang-row { display: flex; gap: 2vw; padding: 12vh var(--g); overflow-x: auto; }
@@ -149,6 +157,7 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
   .line-btn { padding: 0 18px; font-size: 12.5px; }
   .catch { font-size: 10.2vw; }
   .doze-title { left: 50%; top: 27%; width: 56vw; }
+  .doze-title::before { inset: -14% -10% -46%; background: radial-gradient(closest-side at 50% 62%, rgba(58,26,24,.30), rgba(58,26,24,.20) 45%, transparent); }
   html:not(.gl) .doze-title { width: 46vw; bottom: 176px; }
   .doze-line, .ryokan-copy { bottom: calc(var(--lh) - var(--sh) + 30px); right: var(--g); }
   .ryokan-copy .line { font-size: 16px; margin: 16px 0 16px; }
@@ -163,5 +172,6 @@ html:not(.gl) .doze-title { left: var(--g); top: auto; bottom: clamp(168px, 25vh
   .art-copy { bottom: calc(var(--lh) - var(--sh) + 16px); }
   .hang-row > img { height: 100%; }
   .end-links { grid-template-columns: 1fr 1fr; }
+  .end-links a { min-height: 40px; min-width: 40px; }
   .end-links .sns { grid-template-columns: repeat(2, max-content); justify-content: start; }
 }

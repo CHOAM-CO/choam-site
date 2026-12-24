@@ -37,9 +37,22 @@
   function sealAt(c, r, s) { const x = r.left - c.left + s * .56, y = r.top - c.top + r.height * .48 - s * .06, room = c.width - s * .62; return x <= room ? [x, y] : [room, r.top - c.top - s * .47]; }
   const sealSize = w => (w < 520 ? 78 : clamp(w * .114, 82, 134));
   placeStill(); addEventListener('load', placeStill); addEventListener('resize', placeStill); new MutationObserver(placeStill).observe(html, { attributes: true, attributeFilter: ['lang'] });
+
+  /* changing the language keeps the reader's place. The passages line up one to one, so it is the same passage, as far down it as before,
+     and whatever had already been lit stays lit */
+  let moved = () => {};
+  const passages = () => $$('.folio section > :not(.read), .folio .read > p, .folio .one').filter(shown), lines = () => $$('[data-lit]').filter(shown);
+  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('[data-set-lang], [data-page-lang]')) return;
+    const was = html.lang, eye = innerHeight * .4, from = passages(), read = lines().map(l => l.classList.contains('in')); let n = -1, k = 0, past = 0;
+    from.forEach((p, i) => { const r = p.getBoundingClientRect(); if (r.height && r.top <= eye) { n = i; k = Math.min(1, (eye - r.top) / r.height); past = Math.max(0, eye - r.bottom); } });
+    const o = new MutationObserver(() => { o.disconnect(); if (html.lang === was) return;
+      lines().forEach((l, i) => { if (read[i]) l.classList.add('in', 'done'); });
+      const p = passages()[n]; if (!p || scrollY < 8) { moved(0); return; } const r = p.getBoundingClientRect(), d = Math.round(r.top + k * r.height + past - eye); if (d) scrollBy({ top: d, behavior: 'instant' }); moved(d); });
+    o.observe(html, { attributes: true, attributeFilter: ['lang'] }); }, true);
+
   if (!html.classList.contains('gl') || !canvas) return;
   if (!FILM) { plain(); return; }
-  const { COMMON, FULL, DAWN_F } = FILM;
+  const { COMMON, FULL, DAWN_F, plates } = FILM;
 
   /* ================================================================ type: lit once, when it is reached */
   const born = performance.now();
@@ -59,31 +72,31 @@
       P.u = {}; for (let i = 0, n = gl.getProgramParameter(P.p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(P.p, i); P.u[a.name.replace('[0]', '')] = { at: gl.getUniformLocation(P.p, a.name), type: a.type, n: a.size }; } return P; };
     const mkTex = (min, px) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(px || [0, 0, 0, 255]));
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
-    const dark = mkTex(gl.LINEAR);
+    const dark = mkTex(gl.LINEAR), lab = plates(gl), print = c => { const t = mkTex(gl.LINEAR_MIPMAP_LINEAR); load(t, c); gl.generateMipmap(gl.TEXTURE_2D); return t; };
     const use = (P, vals) => { ready(P); gl.useProgram(P.p); let unit = 0; vals.uRes = [cv.width, cv.height];
       for (const k in vals) { const u = P.u[k], v = vals[k]; if (!u) continue;
         switch (u.type) {
           case gl.FLOAT: u.n > 1 ? gl.uniform1fv(u.at, v) : gl.uniform1f(u.at, v); break;
           case gl.FLOAT_VEC2: gl.uniform2fv(u.at, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(u.at, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(u.at, v); break;
-          case gl.SAMPLER_2D: gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.tex) || dark); gl.uniform1i(u.at, unit++); break;
+          case gl.SAMPLER_2D: if (v && v.rough) v.seen = performance.now(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.tex) || dark); gl.uniform1i(u.at, unit++); break;
         } } };
     const load = (t, src) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); };
     const still = (src, flat) => { const S = { tex: null, ok: false, w: 1, h: 1, asked: false };
-      S.ask = () => { if (S.asked) return S; S.asked = true; const im = new Image(); im.decoding = 'async';
-        im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { const t = mkTex(flat ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR); load(t, im); if (!flat) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4); } S.tex = t; S.w = im.naturalWidth; S.h = im.naturalHeight; S.ok = true; });
-        im.src = at(src); return S; }; return S; };
+      S.ask = () => { if (S.asked) return S; S.asked = true;
+        lab.fetch(at(src), im => { const t = mkTex(flat ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR); load(t, im); if (!flat) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4); } if (S.tex) gl.deleteTexture(S.tex); S.tex = t; S.w = im.naturalWidth; S.h = im.naturalHeight; S.ok = true; lab.land(S); });
+        return S; }; return flat ? S : lab.rough(S, src, print); };
     const film = (src, loop = true, spare) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.loop = loop; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
       const F = { tex: null, ok: false, w: 16, h: 9, video: v, want: false, last: -1, asked: false };
-      const put = (s, w, h) => { if (!F.tex) F.tex = mkTex(gl.LINEAR_MIPMAP_LINEAR); load(F.tex, s); gl.generateMipmap(gl.TEXTURE_2D); F.w = w; F.h = h; F.ok = true; };
-      const picture = () => { F.want = false; const im = new Image(); im.onload = () => { if (!F.ok) put(im, im.naturalWidth, im.naturalHeight); }; if (spare) im.src = at(spare); }; /* a phone that will not autoplay still gets the frame */
+      const put = (s, w, h) => { if (!F.tex) F.tex = mkTex(gl.LINEAR_MIPMAP_LINEAR); load(F.tex, s); gl.generateMipmap(gl.TEXTURE_2D); F.w = w; F.h = h; F.ok = true; lab.land(F); };
+      let hung = false; F.poster = () => { if (hung || !spare) return; hung = true; lab.fetch(at(spare), im => { if (!F.ok) put(im, im.naturalWidth, im.naturalHeight); }); }; /* first the still: a phone that will not autoplay keeps it */
       F.ask = () => { if (F.asked) return F; F.asked = true; v.preload = 'auto'; v.src = at(src); v.load(); return F; };
-      F.play = on => { if (on === F.want) return; F.want = on; if (on) { F.ask(); if (!loop) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } } const p = v.play(); if (p) p.catch(() => { if (F.want) picture(); }); } else v.pause(); };
+      F.play = on => { if (on === F.want) return; F.want = on; if (on) { F.ask(); if (!loop) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } } const p = v.play(); if (p) p.catch(() => { if (F.want) { F.want = false; F.poster(); } }); } else v.pause(); };
       F.tick = now => { if (v.readyState < 2 || v.seeking || now - F.last < 30 || (v.paused && F.ok)) return; F.last = now; try { put(v, v.videoWidth, v.videoHeight); } catch (e) { /* frame not ready */ } };
-      return F; };
+      return spare ? lab.rough(F, spare, print) : F; };
     const empty = gl.createVertexArray();
     const full = () => { gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const strips = (verts, n) => { gl.bindVertexArray(empty); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, verts, n); };
-    return { gl, program, linked, use, still, film, full, strips, mkTex };
+    return { gl, program, linked, use, still, film, full, strips, mkTex, tick: lab.tick };
   };
 
   /* ================================================================ GLSL */
@@ -269,10 +282,13 @@
   const { gl, use, full } = main, P = {}, prog = (n, v, f) => (P[n] || (P[n] = main.program(v, f)));
   const scenes = $$('[data-scene]').map(el => ({ el, name: el.dataset.scene, t0: -1, m: {} }));
   const has = n => scenes.some(s => s.name === n);
-  let T = 0, W = 1, H = 1, dpr = 1, scale = 1, prev = 0, raf = 0, alive = false, slow = 0, count = 0, crawl = 0, wasClear = false;
+  let T = 0, W = 1, H = 1, dpr = 1, scale = 1, prev = 0, raf = 0, alive = false, slow = 0, count = 0, crawl = 0, wasClear = false, ahead = false;
   const head = { x: scrollY, v: 0 }, hand = { x: .5, y: .42, sx: .5, sy: .42, seen: false, near: 0 }, lamp = { x: .5, y: .4 };
   const blend = on => { if (on) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } else gl.disable(gl.BLEND); };
   const cut = (x, y, w, h) => { gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.round(x * dpr), Math.round((H - y - h) * dpr), Math.ceil(w * dpr), Math.ceil(h * dpr)); };
+
+  /* the same scene in another language is the same scene: nobody falls asleep again, no lamp starts over */
+  moved = d => { head.x += d; const live = {}; scenes.forEach(s => { if (s.on || !live[s.name]) if (s.t0 >= 0) live[s.name] = s; }); scenes.forEach(s => { const o = live[s.name]; if (o && o !== s) { s.t0 = o.t0; s.lit = o.lit; s.seen = o.seen; } }); };
 
   /* ---------- hand ---------- */
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; hand.x = e.clientX / W; hand.y = e.clientY / H; hand.seen = true; }, { passive: true });
@@ -303,14 +319,14 @@
     if (txt + yr !== Y.last) { Y.last = txt + yr; Y.y.textContent = yr; Y.d.textContent = txt; }
     /* how brightly each stop is lit: up as its day comes, out as the days start running again */
     const on = Y.marks.map((m, i) => ease(u, m.a - .07, m.a + .10) * (i === last ? 1 : 1 - ease(u, m.b - .02, m.b + .20)));
-    Y.lis.forEach((li, i) => { const m = Y.marks[i], k = Math.round(ramp(u, m.a - .02, m.a + .30) * 100) / 100, o = Math.round((i === last ? 1 - ease(u, Y.end + .25, Y.end + .7) : 1 - ease(u, m.b - .04, m.b + .05)) * (u > m.a - .02 ? 1 : 0) * 100) / 100;
+    Y.lis.forEach((li, i) => { const m = Y.marks[i], from = i ? m.a - .02 : -.34, k = Math.round(ramp(u, from, from + .32) * 100) / 100, /* the first day comes in with the page, so its line is lit by the time the page stops */ o = Math.round((i === last ? 1 - ease(u, Y.end + .25, Y.end + .7) : 1 - ease(u, m.b - .04, m.b + .05)) * (u > from ? 1 : 0) * 100) / 100;
       if (li._o !== o || li._k !== k) { li._o = o; li._k = k; li.style.opacity = o; li.style.pointerEvents = o > .5 ? '' : 'none'; li.style.setProperty('--k', k); li.classList.toggle('is-lit', k >= 1); } });
     const wide = W > 767, sit = wide ? { x: W * .772, y: H * .46, r: Math.min(H * .56, W * .27) } : { x: W * .5, y: H * .32, r: W * .56 };
-    if (u > -.9) { Y.book.ask(); Y.foil.ask(); Y.tree.ask(); } if (u > Y.marks[1].a) { Y.doze.ask(); } if (u > Y.marks[3].a - .5) Y.inn.ask();
+    if (u > -.9) { Y.book.ask(); Y.foil.ask(); Y.tree.ask(); } if (u > Y.marks[1].a) { Y.doze.poster(); Y.doze.ask(); } if (u > Y.marks[3].a - .5) { Y.inn.poster(); Y.inn.ask(); }
     Y.book.play(on[1] > .02); Y.tree.play(on[3] > .02); Y.doze.play(on[4] > .01 || on[5] > .01); Y.inn.play(on[5] > .01);
     if (on[0] > .003) loom({ uIn: ease(u, -.75, .25), uTwo: 1, uDim: on[0], uMask: .9 });
     const shade = wide ? [.93, .30, .92, 0] : [.94, .42, 1.06, 0];
-    const show = (f, rect, ex, o) => { if (!f.ok || ex < .003) return; const add = o && o.add; if (add || ex < 1) blend(true); use(prog('show', FULL, SHOW_F), { uT: T, uTex: f, uTexA: f.w / f.h, uRect: rect, uEx: ex, uPx: dpr, uFoc: (o && o.foc) || [.5, .5], uLens: .34, uEdge: 0, uZoom: (o && o.zoom) || 1.02, uAdd: add ? 1 : 0, uShade: (o && o.shade) || [0, 0, 1, 0] }); full(); blend(false); };
+    const show = (f, rect, ex, o) => { if (!f.tex || ex < .003) return; const add = o && o.add; if (add || ex < 1) blend(true); use(prog('show', FULL, SHOW_F), { uT: T, uTex: f, uTexA: f.w / f.h, uRect: rect, uEx: ex, uPx: dpr, uFoc: (o && o.foc) || [.5, .5], uLens: .34, uEdge: 0, uZoom: (o && o.zoom) || 1.02, uAdd: add ? 1 : 0, uShade: (o && o.shade) || [0, 0, 1, 0] }); full(); blend(false); };
     /* the two games, then the two together */
     if (on[4] > .003 || on[5] > .003) { Y.doze.tick(now); const k = soft(u, Y.marks[5].a - .10, Y.marks[5].a + .42), ex = Math.max(on[4], on[5]) * (1 + .5 * Math.exp(-Math.pow((u - Y.marks[4].a - .02) / .05, 2)));
       if (wide) { const w = mix(W, W / 2 - .5, k); show(Y.doze, [0, 0, w, H], ex, { shade, foc: [mix(.5, .56, k), .5], zoom: mix(1.10, 1.02, on[4]) }); if (k > .001) { Y.inn.tick(now); show(Y.inn, [w + 1, 0, W - w - 1, H], on[5], { foc: [.46, .5], zoom: mix(1.14, 1.02, k) }); } }
@@ -330,7 +346,7 @@
     if (t > 4) { if (t > eyes.next) { const b = t - eyes.next; o = b < .09 ? 1 - ramp(b, 0, .09) : soft(b, .12, .34); if (b > .35) { eyes.next = t + 2.8 + Math.random() * 3.6; o = 1; } } else if (eyes.next > t + 7) eyes.next = t + 3; }
     const u = -r.top / H, fz = wide ? Math.min(.315, .52 / A) : .40, cx = wide ? .43 - .185 * fz * A / (1536 / 2736) : .43, cy = wide ? .520 : .548 + .02;
     const par = [(hand.sx - .5) * -.016, (hand.sy - .5) * -.010 + u * .012];
-    use(prog('dawn', FULL, DAWN_F), { uT: T, uTex: tex.dawn, uEyes: tex.eyes, uMaps: tex.map, uF: [cx, cy + u * .03, fz * (1.05 - .05 * up)], uPar: par, uOpen: tex.eyes.ok ? o : 0, uBreath: Math.sin(T * 1.35) * .6 + Math.sin(T * 1.35 - .7) * .4, uFace: 1, uLid: 0, uP: 0, uTexA: 1536 / 2736, uDark: tex.dawn.ok ? 1 - mix(.10 * ease(t, .2, 1.6), 1, up) * (1 - .9 * ease(u, .25, .95)) : 1, uSide: wide ? [.17, .62, 0, 1] : [.16, .60, 1, 1] }); full();
+    use(prog('dawn', FULL, DAWN_F), { uT: T, uTex: tex.dawn, uEyes: tex.eyes, uMaps: tex.map, uF: [cx, cy + u * .03, fz * (1.05 - .05 * up)], uPar: par, uOpen: tex.eyes.ok ? o : 0, uBreath: Math.sin(T * 1.35) * .6 + Math.sin(T * 1.35 - .7) * .4, uFace: 1, uLid: 0, uP: 0, uTexA: 1536 / 2736, uDark: tex.dawn.tex ? 1 - mix(.10 * ease(t, .2, 1.6), 1, up) * (1 - .9 * ease(u, .25, .95)) : 1, uSide: wide ? [.17, .62, 0, 1] : [.16, .60, 1, 1] }); full();
   };
 
   /* ---------- a heading, traced where it sits ---------- */
@@ -370,11 +386,13 @@
     const on = []; for (const s of scenes) { const r = s.el.getBoundingClientRect(); if (!r.width || r.bottom <= 0 || r.top >= H) { if (s.on) { s.on = false; if (s.name === 'year') [year.book, year.tree, year.doze, year.inn].forEach(f => f.play(false)); } continue; } if (s.t0 < 0) s.t0 = T; s.on = true; s.t = T - s.t0; const half = r.top < H * .62 && r.bottom > H * .25; s.seen = (s.seen || 0) + (half ? dt : 0); s.lit = clamp((s.lit || 0) + (half ? dt / 1.8 : 0)); on.push([s, r]); }
     reads.forEach(p => { const r = p.getBoundingClientRect(); if (!r.height || r.bottom < -80 || r.top > H + 80) return; const d = Math.max(0, r.top - H * .60, H * .26 - r.bottom) / (H * .30), a = Math.round((.92 - .36 * ease(d, 0, 1)) * 50) / 50; if (p._a !== a) { p._a = a; p.style.setProperty('--lamp', a); } });
     if (alive && rest.length && T > .8 && !(count % 14)) prog(...rest.shift());
+    if (alive && T > 1.6 && !ahead) { ahead = true; if (tex.ship) tex.ship.ask(); if (year) [year.doze, year.inn].forEach(f => f.poster()); } /* once the first room is standing, the last ones are sent for */
+    main.tick();
     if (!on.length) { if (!wasClear) { gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); wasClear = true; } return; }
     wasClear = false; gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.DEPTH_TEST); blend(false); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     for (const [s, r] of on) { const a = Math.max(0, r.top), b = Math.min(H, r.bottom); cut(0, a, W, b - a); if (DRAW[s.name]) DRAW[s.name](s, r, now); }
     gl.disable(gl.SCISSOR_TEST);
-    if (!alive && (!has('hark') || tex.dawn.ok)) { alive = true; html.classList.add('gl-live'); }
+    if (!alive && (!has('hark') || tex.dawn.tex)) { alive = true; html.classList.add('gl-live'); }
     state.t = T; state.ms = slow * 1000; state.scale = scale; state.head = head.x;
   };
   const state = window.CHOAM_FOLIO = {};

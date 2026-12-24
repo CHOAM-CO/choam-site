@@ -40,7 +40,7 @@
   const coarse = matchMedia('(pointer: coarse)').matches;
 
   /* ================================================================ GLSL */
-  const { COMMON, FULL, DAWN_F } = window.CHOAM_FILM; /* film.js: the stock every page is shot on, and the eyes */
+  const { COMMON, FULL, DAWN_F, plates } = window.CHOAM_FILM; /* film.js: the stock every page is shot on, the eyes, and how a plate arrives */
 
   /* ---------------------------------------------------------------- silk: the reel, on cloth */
   const SILK_V = COMMON + `
@@ -308,7 +308,7 @@
         case gl.FLOAT_VEC2: gl.uniform2fv(u.at, v); break;
         case gl.FLOAT_VEC3: gl.uniform3fv(u.at, v); break;
         case gl.FLOAT_VEC4: gl.uniform4fv(u.at, v); break;
-        case gl.SAMPLER_2D: gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.tex) || dark); gl.uniform1i(u.at, unit++); break;
+        case gl.SAMPLER_2D: if (v && v.rough) v.seen = performance.now(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.tex) || dark); gl.uniform1i(u.at, unit++); break;
       }
     }
   };
@@ -320,34 +320,31 @@
     return t;
   };
   const dark = mkTex(gl.LINEAR);
-  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic'), lab = plates(gl);
+  const load = (t, src) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); };
+  const print = c => { const t = mkTex(gl.LINEAR_MIPMAP_LINEAR); load(t, c); gl.generateMipmap(gl.TEXTURE_2D); return t; };
   const still = (src, opt = {}) => { /* an <img> that becomes a texture when it is needed */
     const S = { tex: null, ok: false, w: 1, h: 1, asked: false };
-    S.ask = () => {
+    S.ask = near => { /* near: the reader is already in the room */
       if (S.asked) return S; S.asked = true;
-      const im = new Image(); im.decoding = 'async'; if (opt.low) im.fetchPriority = 'low';
-      im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
-        const t = mkTex(opt.flat ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      lab.fetch(at(src), im => {
+        const t = mkTex(opt.flat ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR); load(t, im);
         if (!opt.flat) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4); }
-        S.tex = t; S.w = im.naturalWidth; S.h = im.naturalHeight; S.ok = true;
-      });
-      im.src = at(src); return S;
+        if (S.tex) gl.deleteTexture(S.tex); S.tex = t; S.w = im.naturalWidth; S.h = im.naturalHeight; S.ok = true; lab.land(S);
+      }, opt.low && !near); return S;
     };
-    return S;
+    return opt.flat ? S : lab.rough(S, src, print);
   };
   const film = (video, poster) => { /* a <video> in the page, read as film. Its poster stands in until the first frame is there */
     const F = { tex: null, ok: false, w: 16, h: 9, video, last: -1, want: false, moving: false, blocked: 0 };
     const put = (src, w, h) => {
       if (!F.tex) F.tex = mkTex(gl.LINEAR_MIPMAP_LINEAR);
-      gl.bindTexture(gl.TEXTURE_2D, F.tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
-      F.w = w; F.h = h; F.ok = true;
+      load(F.tex, src); gl.generateMipmap(gl.TEXTURE_2D);
+      F.w = w; F.h = h; F.ok = true; lab.land(F);
     };
     F.poster = () => {
       if (F.asked) return F; F.asked = true;
-      const im = new Image(); im.onload = () => { if (!F.moving) put(im, im.naturalWidth, im.naturalHeight); if (F.onready) F.onready(); }; im.src = poster();
+      lab.fetch(poster(), im => { if (!F.moving) put(im, im.naturalWidth, im.naturalHeight); if (F.onready) F.onready(); });
       return F;
     };
     F.play = on => {
@@ -367,7 +364,7 @@
       if (now - F.last < 30) return; F.last = now;
       try { put(video, video.videoWidth, video.videoHeight); F.moving = true; } catch (e) { /* frame not ready */ }
     };
-    return F;
+    return lab.rough(F, poster(), print);
   };
   const grid = (nx, ny) => {
     const v = new Float32Array((nx + 1) * (ny + 1) * 2), ix = new Uint32Array(nx * ny * 6); let k = 0;
@@ -408,6 +405,8 @@
   const day = still('assets/v2/ryokan-day.webp', { low: 1 }), dayMap = still('assets/v2/ryokan-maps.webp', { flat: 1, low: 1 }), foil = still('assets/v2/foil.webp', { flat: 1, low: 1 });
   const HANG = [['silk-haesol', 0, .10], ['silk-seoa', -.20, -.10], ['silk-snow', .10, .06], ['silk-yubin', -.16, -.12], ['silk-ryokan', .02, .08]]
     .map(([f, z, r], i) => ({ s: still(`assets/v2/${f}.webp`, { low: 1 }), z, r, i }));
+
+  const ahead = [dawn, eyes, dawnMap, op, foil, day, dayMap, night, ...HANG.map(h => h.s)], saver = navigator.connection && navigator.connection.saveData;
 
   const P = { silk: program(SILK_V, SILK_F) }; /* the first room compiles first, alone */
   const later = () => { P.dawn = program(FULL, DAWN_F); P.dream = program(FULL, DREAM_F); P.ryokan = program(FULL, RYOKAN_F); P.stamp = program(QUAD_V, STAMP_F); P.drop = program(QUAD_V, DROP_F);
@@ -528,7 +527,7 @@
     if (q !== a.o) { a.o = q; a.el.style.opacity = q; a.el.style.pointerEvents = q > .5 && k > .4 ? '' : 'none'; } });
 
   /* ---------- lamp, hall ---------- */
-  const lamp = { x: 0, y: 0 }; let cam = 0, wind = 0; const stamp = [0, 0, 0], struck = [-1, -1, -1];
+  const lamp = { x: 0, y: 0 }; let cam = 0, wind = 0; const stamp = [0, 0, 0], struck = [-1, -1, -1], late = [0, 0, 0];
   const order0 = HANG.map(h => h.i);
   const emblems = [...document.querySelectorAll('[data-foil]')];
 
@@ -562,7 +561,10 @@
     const inTop = u.top < 1, inDawn = u.doze < 2.74, inDream = u.doze >= 2.74 && u.ry < 0, inRy = u.ry >= 0 && techTop > 0, inTech = techTop < H && techBot > 0, inArt = techBot < H && endTop > 0;
     reel.play(inTop); op.play(u.doze > 1.9 && u.ry < .05);
     if (u.ry < 1.9) { if (u.doze > 2.8) night.cue(CLOUD); else night.play(false); } else night.play(techTop > -2); /* held on the cloud until the hand reaches the glass */
+    if (alive) { if (inArt) HANG.forEach(h => h.s.ask(1)); if (inTech) foil.ask(1); if (inRy) { day.ask(1); dayMap.ask(1); night.poster(); } if (inDream) op.poster(); } /* the room being stood in goes first */
     if (u.top > .02 || T > 1.2) { dawn.ask(); eyes.ask(); dawnMap.ask(); } if (u.doze > .2) op.poster(); if (u.doze > 1) { day.ask(); dayMap.ask(); night.poster(); } if (u.ry > 1) foil.ask(); if (u.ry > 2) HANG.forEach(h => h.s.ask());
+    if (alive && T - born > 3 && ahead.length && !saver) { const n = ahead[0]; if (n.ok) ahead.shift(); else (n.ask || n.poster)(); } /* then the rest, one at a time and out of the way, so a dragged scrollbar finds the lights on */
+    lab.tick();
     if (!P.dawn && alive && (T - born > .5 || u.top > .001)) later(); if (P.dawn && T - born > 2.4) warm();
     if (inTop) reel.tick(now); if (inDream) op.tick(now); if (inRy || inTech) night.tick(now);
 
@@ -611,15 +613,15 @@
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       const order = [...HANG].sort((a, b) => a.z - b.z);
       for (const mir of [1, 0]) { gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); for (const b of order) { const x = b.i * gap; if (Math.abs(x - cam) > A * .5 + w * 1.4 + .3) continue;
-        use(P.hang, { uA: A, uCam: cam, uWind: wind, uSeed: b.i * 1.7 + .3, uFloor: floor, uMir: mir, uB: [x, top + b.z * .02, w, h], uZ: [b.z, b.r], uHand: [cam + (hand.sx - .5) * A, hand.sy, coarse ? 0 : -1], uTex: b.s, uLit: b.s.ok ? .04 + .96 * light(b.i) : 0 }); length.draw(); } }
+        use(P.hang, { uA: A, uCam: cam, uWind: wind, uSeed: b.i * 1.7 + .3, uFloor: floor, uMir: mir, uB: [x, top + b.z * .02, w, h], uZ: [b.z, b.r], uHand: [cam + (hand.sx - .5) * A, hand.sy, coarse ? 0 : -1], uTex: b.s, uLit: b.s.tex ? .04 + .96 * light(b.i) : 0 }); length.draw(); } }
       gl.disable(gl.DEPTH_TEST);
-      for (const b of order) { const D = 1.9, wz = (D - b.z) / D, x = ((b.i * gap - cam) / A) / wz + .5, yy = .5 + (top + b.z * .02 - .5) / wz; spr.add(x, 1 - yy, w * .53 / wz, 1.6 / H, b.s.ok ? .12 + .88 * light(b.i) : 0, .6); [-.42, .42].forEach(o => spr.add(x + o * w / A / wz, 1 - yy / 2, .55 / H, yy / 2, .5 * light(b.i), 0)); }
+      for (const b of order) { const D = 1.9, wz = (D - b.z) / D, x = ((b.i * gap - cam) / A) / wz + .5, yy = .5 + (top + b.z * .02 - .5) / wz; spr.add(x, 1 - yy, w * .53 / wz, 1.6 / H, b.s.tex ? .12 + .88 * light(b.i) : 0, .6); [-.42, .42].forEach(o => spr.add(x + o * w / A / wz, 1 - yy / 2, .55 / H, yy / 2, .5 * light(b.i), 0)); }
       use(P.rod, { uA: A }); spr.draw(); gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
     }
     if (inTech && P.paper) {
       cut(0, Math.max(techTop, 0), W, Math.min(techBot, H) - Math.max(techTop, 0));
       const lx = coarse || !hand.seen ? W * (.5 + .42 * Math.sin(T * .55)) : hand.sx * W, ly = coarse || !hand.seen ? H * (.42 + .16 * Math.sin(T * .8 + 1)) : hand.sy * H; lamp.x = damp(lamp.x, lx, 5, dt); lamp.y = damp(lamp.y, ly, 5, dt);
-      const E = []; emblems.slice(0, 3).forEach((el, i) => { const r = el.getBoundingClientRect(); E.push(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0); const seen = r.top + r.height * .55 < H && foil.ok && (!i || stamp[i - 1] > .42 || !wideScreen); stamp[i] = damp(stamp[i], seen ? 1 : 0, seen ? 2.0 : 1, dt); const q = Math.round(ramp(stamp[i], .30, .97) * 100) / 100; if (q !== struck[i]) { struck[i] = q; el.parentNode.style.setProperty('--k', q); el.parentNode.classList.toggle('is-lit', q >= 1); } });
+      const E = []; emblems.slice(0, 3).forEach((el, i) => { const r = el.getBoundingClientRect(); E.push(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0); const here = r.top + r.height * .55 < H, seen = here && foil.ok && (!i || stamp[i - 1] > .42 || !wideScreen); late[i] = here ? late[i] + (foil.ok ? 0 : dt) : 0; /* the words do not wait for the gold */ stamp[i] = damp(stamp[i], seen ? 1 : 0, seen ? 2.0 : 1, dt); const q = Math.round(Math.max(ramp(stamp[i], .30, .97), ramp(late[i], .8 + i * .16, 1.9 + i * .16)) * 100) / 100; if (q !== struck[i]) { struck[i] = q; el.parentNode.style.setProperty('--k', q); el.parentNode.classList.toggle('is-lit', q >= 1); } });
       use(P.paper, { uFoil: foil, uE: E, uStamp: stamp, uLamp: [lamp.x, lamp.y, H * .30], uTop: techTop, uBot: techBot, uPx: dpr }); full(); gl.disable(gl.SCISSOR_TEST);
     }
     strokes.length = 0;
@@ -640,7 +642,8 @@
   document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('[data-act]'); if (a && a.style.opacity < .5) { const c = acts.find(x => x.el === a); scrollTo({ top: tops[c.room].y + (c.r[1] + .05) * H }); } });
   const guard = f => (...a) => { try { return f(...a); } catch (e) { cancelAnimationFrame(raf); console.warn('CHOAM stage stepped aside:', e.message); leave(); } };
   const start = guard(() => { measure(); y = scrollY; const wait = guard(() => { if (!linked(P.silk)) { raf = requestAnimationFrame(wait); return; } prev = 0; step(performance.now()); });
-    reel.onready = guard(() => { cancelAnimationFrame(raf); wait(); }); reel.poster(); });
+    reel.onready = guard(() => { cancelAnimationFrame(raf); wait(); }); reel.poster();
+    const late = () => setTimeout(() => { if (alive) return; if (document.hidden) { late(); return; } cancelAnimationFrame(raf); leave(); }, 12000); late(); }); /* nothing on the canvas by now: the plain page has waited long enough */
   const step = guard(frame);
   start();
   }

@@ -41,7 +41,7 @@ html:not([lang="ko"]):not([lang="ja"]) .open .say > [data-lang-block="en"] { dis
 .one h2 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); }
 .one h2 a:hover, .one h2 a:focus-visible { background-size: 100% 1px; }
 .one .role { margin-top: 20px; font-size: 14px; font-weight: 450; letter-spacing: .02em; color: var(--brass-ink); }
-.one .bio { margin-top: 14px; max-width: 23em; min-height: 9em; font-size: clamp(16px, 1.2vw, 20px); font-weight: 370; line-height: 1.8; color: rgba(235, 229, 218, .84); }
+.one .bio { margin-top: 14px; max-width: 23em; min-height: 9em; font-size: clamp(16px, 1.2vw, 20px); font-weight: 370; line-height: 1.8; color: rgba(235, 229, 218, .84); text-wrap: pretty; }
 /* kana and kanji from one family, so a thin line stays one weight */
 .folio :lang(ja) { line-break: strict; font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', Meiryo, 'CHOAM Sans', sans-serif; }
 .folio :is(.one h2, .one h2 a, .chap, .mail, .mail a, .dom, .run-y, .card-motto) { font-family: 'CHOAM Sans', 'Helvetica Neue', Arial, sans-serif; }
@@ -106,13 +106,14 @@ article:lang(ja) .alone { font-size: clamp(26px, 3.6vw, 70px); }
 html:not(.gl) .hark { background: linear-gradient(to right, #000 38%, rgba(0,0,0,.12) 78%), url('assets/v2/dawn-awake.webp') 100% 52% / auto 190vh no-repeat; }
 .chapter { position: relative; }
 .chap-top { justify-content: flex-end; padding-bottom: clamp(44px, 9vh, 96px); }
+.chap { scroll-margin-top: calc(var(--lh) * .72); } /* a link to a chapter opens on its picture, not on the last inch of it */
 .chap { max-width: 9.4em; font-size: clamp(46px, 8.6vw, 176px); font-weight: 190; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
 [data-scene="gloss"] .chap { font-size: clamp(48px, 9.4vw, 196px); font-weight: 620; letter-spacing: -.05em; }
 .gl-live [data-scene="gloss"] .chap { color: transparent; }
 html:not(.gl) .chap-top { min-height: 0; padding-top: 20vh; border-top: 1px solid var(--hair); }
 html:not(.gl) [data-scene="ship"] { min-height: 92vh; background: linear-gradient(to top, #000, rgba(0,0,0,.1) 60%), url('assets/gallery/mo-departure.webp') 60% 40% / cover no-repeat; }
 .read { padding: clamp(28px, 7vh, 72px) var(--g) clamp(96px, 17vh, 180px); }
-.read p { max-width: 35em; margin: 0 0 1.7em 38.2%; font-size: clamp(17px, 1.32vw, 22px); font-weight: 360; line-height: 1.95; letter-spacing: -.004em; color: rgba(235, 229, 218, .90); }
+.read p { max-width: 35em; margin: 0 0 1.7em 38.2%; font-size: clamp(17px, 1.32vw, 22px); font-weight: 360; line-height: 1.95; letter-spacing: -.004em; color: rgba(235, 229, 218, .90); text-wrap: pretty; }
 .gl .read p { color: rgba(235, 229, 218, var(--lamp, .90)); }
 .read p:lang(en), :lang(en) > .chapter .read p { line-height: 1.78; }
 article:lang(en) .read p { max-width: 33em; line-height: 1.76; }
@@ -160,7 +161,7 @@ article:lang(ja) .read p { max-width: 36em; word-break: normal; line-break: stri
   .hark .say.say-m:lang(ja) { font-size: 6.6vw; }
   article:lang(ja) .alone { font-size: 7vw; }
   .chap { font-size: 14.4vw; }
-  [data-scene="gloss"] .chap { font-size: 14.8vw; }
+  [data-scene="gloss"] .chap { font-size: 13.2vw; } /* the widest that still keeps "Save The World" on one line */
   .call .say.say-m, .call .say.say-m:lang(en) { font-size: 8.4vw; }
   .call .say.say-m:lang(ja) { font-size: 7.6vw; }
   .read { padding-top: 34px; padding-bottom: 15vh; }
