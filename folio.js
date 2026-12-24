@@ -34,8 +34,8 @@
       const c = card.getBoundingClientRect(), r = m.getBoundingClientRect(), s = sealSize(c.width); i.style.setProperty('--seal', `${s * 1.28}px`); const [x, y] = sealAt(c, r, s); i.style.left = `${x}px`; i.style.top = `${y}px`; });
   }
   /* over the end of the name, as a seal goes. Where the card is too narrow for that, just above it on the right */
-  function sealAt(c, r, s) { const x = r.left - c.left + s * .455, y = r.top - c.top + r.height * .5 - s * .12, room = c.width - s * .62; return x <= room ? [x, y] : [room, r.top - c.top - s * .47]; }
-  const sealSize = w => (w < 520 ? 118 : clamp(w * .168, 118, 204));
+  function sealAt(c, r, s) { const x = r.left - c.left + s * .56, y = r.top - c.top + r.height * .48 - s * .06, room = c.width - s * .62; return x <= room ? [x, y] : [room, r.top - c.top - s * .47]; }
+  const sealSize = w => (w < 520 ? 78 : clamp(w * .114, 82, 134));
   placeStill(); addEventListener('load', placeStill); addEventListener('resize', placeStill); new MutationObserver(placeStill).observe(html, { attributes: true, attributeFilter: ['lang'] });
   if (!html.classList.contains('gl') || !canvas) return;
   if (!FILM) { plain(); return; }
@@ -392,7 +392,7 @@
     const cv = card.querySelector('.card-gl'); let K = null, C, seal, die, on = false, r2 = 0, last = 0, t = 0, ink = 0, wet = 0, idle = 0, struck = -1; const L = { x: .2, y: .1, tx: .22, ty: .10 };
     card.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = card.getBoundingClientRect(); L.tx = (e.clientX - r.left) / r.width; L.ty = (e.clientY - r.top) / r.height; idle = 0; wake(); }, { passive: true });
     const aside = () => { card.classList.remove('is-live'); card.classList.add('is-plain'); placeStill(); };
-    const start = () => { K = kit(cv, { alpha: false, antialias: false, depth: false }); if (!K) return false; C = K.program(FULL, CARD_F); seal = K.still('assets/v2/seal-field.webp', true).ask(); die = K.still('assets/v2/foil-choam.webp', true).ask(); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(r2); aside(); }); return true; };
+    const start = () => { K = kit(cv, { alpha: false, antialias: false, depth: false }); if (!K) return false; C = K.program(FULL, CARD_F); seal = K.still('assets/v2/seal-field.webp?v=20261224c', true).ask(); die = K.still('assets/v2/foil-choam.webp', true).ask(); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(r2); aside(); }); return true; };
     const draw = now => {
       r2 = 0; if (!on || document.hidden) return; const dt = Math.min((now - (last || now)) / 1000, .05); last = now; t += dt; idle += dt;
       const q = card.getBoundingClientRect(), w = q.width, h = q.height, d = Math.min(devicePixelRatio || 1, 2), pw = Math.round(w * d), ph = Math.round(h * d); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
