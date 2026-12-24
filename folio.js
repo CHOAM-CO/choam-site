@@ -209,11 +209,11 @@
   const SHIP_F = COMMON + `
   uniform sampler2D uTex; uniform vec4 uRect; uniform float uPx, uU, uTexA; uniform vec2 uFoc, uPar; out vec4 o;
   void main(){ vec2 px = vec2(gl_FragCoord.x, uRes.y-gl_FragCoord.y)/uPx, s = (px-uRect.xy)/uRect.zw; float A = uRect.z/uRect.w; vec2 uv = cover(s, A, uTexA, uFoc, 1.015+uU*.07) + uPar + vec2(0.,sin(uT*.5)*.0016);
-    float sea = smoothstep(.715,.74,uv.y)*smoothstep(.60,.72,uv.x)*(1.-smoothstep(.80,.86,uv.y)); uv.x += sea*(vn(vec2(uv.x*60., uv.y*420.-uT*1.1))-.5)*.006;
-    vec3 c = texture(uTex, uv).rgb, wide = mipB(uTex, uv, 5.); vec2 sd = (uv-vec2(.912,.694))*vec2(uTexA,1.); c += vec3(1.,.66,.32)*(.22*exp(-dot(sd,sd)*70.)+.13*exp(-length(sd)*4.))*(1.+.07*sin(uT*.9));
-    vec2 ld = (uv-vec2(.607,.943))*vec2(uTexA,1.); c += vec3(1.,.62,.26)*exp(-dot(ld,ld)*90.)*.24*(.8+.2*sin(uT*7.+sin(uT*3.1)*2.));
+    float sea = smoothstep(.83,.87,uv.y)*smoothstep(.49,.54,uv.x)*(1.-smoothstep(.74,.82,uv.x))*(1.-smoothstep(.96,1.,uv.y)); uv.x += sea*(vn(vec2(uv.x*60., uv.y*420.-uT*1.1))-.5)*.006;
+    vec3 c = texture(uTex, uv).rgb, wide = mipB(uTex, uv, 5.); vec2 sd = (uv-vec2(.6567,.1811))*vec2(uTexA,1.); c += vec3(1.,.93,.80)*(.16*exp(-dot(sd,sd)*55.)+.09*exp(-length(sd)*4.5))*(1.+.06*sin(uT*.9));
+    vec2 ld = (uv-vec2(.5828,.6085))*vec2(uTexA,1.); c += vec3(1.,.64,.24)*(.32*exp(-dot(ld,ld)*180.)+.08*exp(-length(ld)*12.))*(.84+.16*sin(uT*7.+sin(uT*3.1)*2.));
     vec2 gq = vec2(uv.x*170., uv.y*300.), id = floor(gq), f = fract(gq)-.5; float h = hash(id); c += vec3(1.,.80,.50)*exp(-dot(f,f)*13.)*pow(.5+.5*sin(uT*(1.+h*2.)+h*60.),8.)*step(.6,h)*sea*.55;
-    c = halation(c, wide); c = pow(max(c,0.), vec3(1.10)); c *= lens(s,.34); c *= smoothstep(0.,.13,s.y); c *= 1.-smoothstep(.62,1.,s.y); c *= 1. - .80*(1.-smoothstep(.05,.62,length((s-vec2(0.,1.))*vec2(.72,1.05))));
+    c = halation(c, wide); c = pow(max(c,0.), vec3(1.10)); c *= lens(s,.34); c *= smoothstep(0.,.13,s.y); c *= 1.-smoothstep(.70,1.,s.y); c *= 1. - .80*(1.-smoothstep(.05,.62,length((s-vec2(0.,1.))*vec2(.72,1.05))));
     o = vec4(stock(c, gl_FragCoord.xy, .055), 1.); }`;
   const CALL_F = COMMON + `
   uniform vec4 uRect; uniform float uPx, uU, uAns, uFar; uniform vec2 uLamp; out vec4 o;
@@ -356,7 +356,7 @@
     call: plate('call', CALL_F, (s, r) => ({ uAns: answer, uFar: ease(H - r.top, H * .35, H * 1.1) * .55 + .45 * (1 - Math.exp(-(s.seen || 0) / 26)), uLamp: [W / H > .9 ? .72 : .64, .4] }))
   };
   const reads = $$('.read p');
-  if (has('hark')) { tex.dawn = main.still('assets/v2/dawn-asleep.webp').ask(); tex.eyes = main.still('assets/v2/dawn-eyes.webp', true).ask(); tex.map = main.still('assets/v2/dawn-maps.webp', true).ask(); tex.ship = main.still('assets/gallery/mo-departure.webp'); }
+  if (has('hark')) { tex.dawn = main.still('assets/v2/dawn-asleep.webp').ask(); tex.eyes = main.still('assets/v2/dawn-eyes.webp', true).ask(); tex.map = main.still('assets/v2/dawn-maps.webp', true).ask(); tex.ship = main.still('assets/gallery/mo-departure.webp?v=20261224d'); }
   const first = has('hark') ? ['dawn', FULL, DAWN_F] : ['loom', LOOM_V, LOOM_F]; prog(...first);
   const rest = has('hark') ? [['dune', FULL, DUNE_F], ['gloss', FULL, GLOSS_F], ['blade', FULL, BLADE_F], ['ship', FULL, SHIP_F], ['call', FULL, CALL_F]] : [['show', FULL, SHOW_F], ['gild', FULL, GILD_F], ['tape', FULL, TAPE_F]];
 
