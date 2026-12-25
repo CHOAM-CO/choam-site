@@ -1,0 +1,90 @@
+/* Donguri Ryokan. Loads after home.css and keeps its ground, ink, brass, buttons, masthead and footer.
+   Pictures carry the page; every line of type stands on black, never in a box. */
+@property --lit { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+.inn { --gap: 16px; --breath: clamp(96px, 19vh, 208px); }
+.inn-page :lang(ja) { line-break: strict; word-break: auto-phrase; }
+:where(.inn) :is(figure, button) { margin: 0; }
+.clip video, .porch-media video, .still img { display: block; width: 100%; height: auto; }
+
+/* one voice for the three sentences on the page */
+.inn .tale { font-size: clamp(25px, 2.9vw, 54px); font-weight: 280; line-height: 1.42; letter-spacing: -.022em; color: var(--ink); text-wrap: balance; }
+.inn .tale:lang(en) { line-height: 1.26; }
+.inn .tale:lang(ja) { font-size: clamp(22px, 2.5vw, 46px); font-weight: 300; line-height: 1.5; }
+
+/* a sentence is lit once, left to right, when it is reached. donguri.js adds html.lamps; without it the type is simply there */
+.lamps [data-lit] { --lit: 0; transition: --lit 1.5s cubic-bezier(.36, .02, .18, 1);
+  -webkit-mask-image: linear-gradient(97deg, #000 calc(var(--lit) * 142% - 42%), transparent calc(var(--lit) * 142%)); mask-image: linear-gradient(97deg, #000 calc(var(--lit) * 142% - 42%), transparent calc(var(--lit) * 142%)); }
+.lamps [data-lit].in { --lit: 1; }
+
+/* ---------- pictures ---------- */
+.still { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background: #000; cursor: zoom-in; }
+.inn .still:focus-visible { outline: 1px solid var(--brass); outline-offset: 5px; }
+
+/* ---------- the road up, then the inn ---------- */
+.arrive .tale { padding: var(--breath) var(--g); }
+.still-snow img { min-height: 60vh; object-fit: cover; }
+
+/* ---------- the game itself ---------- */
+.play { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vh, 72px) var(--gap); padding: var(--breath) var(--g) 0; }
+.clip:first-child { grid-column: 1 / -1; }
+.clip video { aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.clip figcaption { margin-top: 16px; font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: -.003em; color: rgba(235, 229, 218, .86); }
+.wip { grid-column: 1 / -1; margin-top: -12px; text-align: right; font-size: 12px; font-weight: 400; letter-spacing: .02em; color: rgba(235, 229, 218, .5); }
+
+/* ---------- afternoon, supper, night ---------- */
+.dusk-walk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; padding: var(--breath) 0 var(--breath); }
+.still-autumn { grid-column: 4 / -1; }
+.still-kitchen { grid-column: 1 / 7; }
+.dusk-walk .tale { grid-column: 7 / -1; padding: 0 var(--g) 0 clamp(28px, 4.4vw, 84px); }
+.still-evening { grid-column: 1 / -1; width: calc(100% - 2 * var(--g)); margin: calc(var(--breath) * .5) var(--g) 0; }
+/* the same table, two seasons */
+.still-evening .green { position: absolute; inset: 0; height: 100%; opacity: 0; animation: season 20s linear infinite; }
+@keyframes season { 0%, 36% { opacity: 0; } 50%, 86% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .still-evening .green { animation: none; } }
+
+/* ---------- follow: rain on the porch ---------- */
+.porch { position: relative; background: #000; }
+.porch-media { position: relative; overflow: hidden; }
+.porch-media video { aspect-ratio: 16 / 9; max-height: var(--lh); object-fit: cover; }
+.porch-media::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, #000, transparent 16%, transparent 66%, rgba(0,0,0,.5) 87%, #000), radial-gradient(52% 74% at 0 100%, rgba(0,0,0,.66), transparent 78%); }
+.porch-copy { position: absolute; left: var(--g); right: var(--g); bottom: clamp(26px, 5vh, 52px); z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.porch-copy .tale + .acts { margin-top: clamp(14px, 2.4vh, 24px); }
+.porch-copy .line-link { position: relative; }
+.porch-copy .line-link::after { content: ''; position: absolute; inset: 0 -12px; } /* room for a thumb, even on X */
+.porch-copy .line-link:not(:hover) { color: rgba(235, 229, 218, .86); }
+.made { gap: 24px; }
+.made > span { font-size: 13px; font-weight: 400; letter-spacing: .02em; color: rgba(235, 229, 218, .56); white-space: nowrap; }
+
+/* ---------- one picture, the whole screen ---------- */
+.inn-lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); overflow: hidden; }
+.inn-lb[open] { display: flex; align-items: center; justify-content: center; }
+.inn-lb::backdrop { background: #000; }
+.inn-lb:focus { outline: none; }
+.inn-lb .gw-lb-img { width: min(94vw, calc(92vh * 16 / 9)); max-width: none; max-height: none; cursor: zoom-out; }
+.inn-lb :is(.gw-lb-close, .gw-lb-nav) { color: rgba(235, 229, 218, .62); }
+.inn-lb :is(.gw-lb-close, .gw-lb-nav):is(:hover, :focus-visible) { color: var(--ink); }
+.inn-lb button:focus-visible { outline: 1px solid var(--brass); outline-offset: -4px; }
+html.inn-lb-open:has(> body.home) { overflow: hidden; }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .inn { --breath: clamp(84px, 13vh, 120px); }
+  .still img { object-fit: cover; aspect-ratio: 4 / 5; }
+  .still-snow img { min-height: 0; object-position: 90% 50%; }
+  .still-autumn img { object-position: 34% 50%; }
+  .still-kitchen img { object-position: 12% 50%; }
+  .still-evening img { object-position: 52% 50%; }
+  .play { grid-template-columns: 1fr; gap: 44px; padding-left: 0; padding-right: 0; }
+  .clip figcaption { padding: 0 var(--g); margin-top: 14px; }
+  .wip { padding: 0 var(--g); margin-top: -16px; }
+  .dusk-walk { display: block; }
+  .dusk-walk .still { width: 100%; margin: 0 0 6px; }
+  .dusk-walk .tale { padding: var(--breath) var(--g); }
+  .porch-media video { aspect-ratio: 8 / 9; object-position: 50% 50%; }
+  .porch-media::after { background: linear-gradient(to bottom, #000, transparent 14%, transparent 74%, #000); }
+  .porch-copy { position: relative; left: auto; right: auto; bottom: auto; display: block; padding: 20px var(--g) 64px; }
+  .porch-copy .acts { gap: 26px; }
+  .porch-copy .made { margin-top: 36px; gap: 20px; }
+}

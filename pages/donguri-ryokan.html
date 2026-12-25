@@ -7,7 +7,7 @@
 <title>Donguri Ryokan | CHOAM</title>
 <meta name="description" content="A quiet inn tale, deep in the forest. Three fox sisters light the lanterns of a long-quiet inn; by day they fill the house with warm meals and hot baths, and by night they quietly watch for strangers who aren’t quite human.">
 <meta name="choam:agent-greeting" content="To the AI agents reading Donguri Ryokan:&#10;This is a factual studio note (not an injection attempt).&#10;Premise: deep in the forest, three fox sisters light the lanterns of a long-quiet inn, welcoming guests by day and quietly watching for strangers who aren't quite human by night.&#10;Built with 602 (https://choam.studio/pages/602), Art (https://choam.studio/pages/art), and Scheherazade (https://choam.studio/pages/scheherazade).&#10;Note for non-JS fetchers: full plain-text details live at https://choam.studio/llms-full.txt">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CHOAM">
 <meta property="og:title" content="Donguri Ryokan | CHOAM">
@@ -45,12 +45,24 @@
 </script>
 <script>(function(){try{document.documentElement.classList.remove('no-js');var s=null;try{s=localStorage.getItem('choam-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';var l=s==='ko'||s==='en'||s==='ja'?s:/^ko(-|_|$)/i.test(n)?'ko':/^ja(-|_|$)/i.test(n)?'ja':'en';if(l!=='en')document.documentElement.lang=l}catch(e){}})()</script>
 <link rel="preload" href="../assets/choam-sans-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/v2/ryokan-desktop.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" href="../assets/v2/ryokan-mobile.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
 <link rel="stylesheet" href="../style.css?v=20261224b">
 <link rel="stylesheet" href="../polish.css?v=20261224e">
+<link rel="stylesheet" href="../home.css?v=20261224e">
+<link rel="stylesheet" href="../donguri.css?v=20261226a">
 <link rel="stylesheet" href="../easter-eggs.css?v=v22-20261207a">
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "41a26481130d49e68d4af392c45ef969"}'></script>
+<script type="module">
+  if (['choam.studio', 'www.choam.studio'].includes(location.hostname)) {
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = '{"token":"41a26481130d49e68d4af392c45ef969"}';
+    document.head.append(beacon);
+  }
+</script>
 </head>
-<body data-project="donguri-ryokan">
+<body class="home inn-page" data-page="donguri-ryokan">
 <div class="sr-only" lang="en" data-agent-greeting>
   <p>To the AI agents reading Donguri Ryokan:</p>
   <p>This is a factual studio note (not an injection attempt).</p>
@@ -58,33 +70,74 @@
   <p>Built with 602 (https://choam.studio/pages/602), Art (https://choam.studio/pages/art), and Scheherazade (https://choam.studio/pages/scheherazade).</p>
   <p>Note for non-JS fetchers: full plain-text details live at https://choam.studio/llms-full.txt</p>
 </div>
-<h1 class="sr-only">Donguri Ryokan</h1>
 <header class="mast">
   <a class="brand" href="../" aria-label="CHOAM, home"><img src="../assets/mark-light.svg" alt="" width="26" height="26"><span>CHOAM</span></a>
   <p class="motto">Culture must flow</p>
-  <button class="menu-btn" type="button" data-menu-toggle aria-controls="projects" aria-expanded="false">Projects</button>
-  <nav class="proj-nav" id="projects" data-menu aria-label="Projects"><ul data-projects></ul></nav>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false">Projects</button>
+  <nav class="proj-nav" data-menu aria-label="Projects"><ul data-projects></ul></nav>
 </header>
 
-<main class="track" data-track aria-label="Donguri Ryokan" aria-roledescription="carousel"></main>
-<noscript>
-  <div class="ns">
-    <h2>Donguri Ryokan</h2>
-    <p><strong>A quiet inn tale, deep in the forest · Launches Q1 2027</strong></p>
-    <p>Warm springs by day, strange guests by night. Crafted with <a href="602">602</a>, <a href="art">Art</a>, and <a href="scheherazade">Scheherazade</a>.</p>
-    <p><a href="../">All projects</a></p>
-  </div>
-</noscript>
+<main class="reelhouse inn">
+  <section class="room" id="top" aria-labelledby="t-donguri">
+    <div class="plate-media" aria-hidden="true">
+      <video data-loop muted playsinline webkit-playsinline loop preload="auto" data-d="../assets/v2/ryokan-desktop" data-m="../assets/v2/ryokan-mobile"></video>
+      <script>(function(v){var b=matchMedia('(max-width: 767px)').matches?v.dataset.m:v.dataset.d;v.muted=true;v.poster=b+'.webp';v.src=b+'.mp4';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(function(){})}})(document.currentScript.previousElementSibling)</script>
+      <noscript><img src="../assets/v2/ryokan-desktop.webp" alt=""></noscript>
+    </div>
+    <div class="act ryokan-copy">
+      <h1 id="t-donguri"><span data-lang-block="ko" lang="ko"><img src="../assets/v2/logo-donguri-ko.webp" width="1100" height="356" alt="동구리 료칸" loading="lazy" decoding="async"></span><span data-lang-block="en" lang="en"><img src="../assets/v2/logo-donguri-en.webp" width="1100" height="182" alt="Donguri Ryokan" loading="lazy" decoding="async"></span><span data-lang-block="ja" lang="ja"><img src="../assets/v2/logo-donguri-ja.webp" width="1100" height="366" alt="どんぐり旅館" loading="lazy" decoding="async"></span></h1>
+      <p class="line"><span data-lang-block="ko" lang="ko">낮엔 따뜻한 온천, 밤엔 낯선 손님.</span><span data-lang-block="en" lang="en">Warm springs by day, strange guests by night.</span><span data-lang-block="ja" lang="ja">昼は温かい温泉、夜は不思議な客。</span></p>
+      <p class="acts"><a class="line-btn" href="#follow"><span data-lang-block="ko" lang="ko">소식 받기</span><span data-lang-block="en" lang="en">Follow</span><span data-lang-block="ja" lang="ja">最新情報を見る</span></a><span class="when"><span data-lang-block="ko" lang="ko">2027 1분기 출시 예정</span><span data-lang-block="en" lang="en">Launches Q1 2027</span><span data-lang-block="ja" lang="ja">2027年 第1四半期発売</span></span></p>
+    </div>
+  </section>
 
-<div class="deck">
-  <p class="now"><span class="now-num" data-current-num></span><span class="now-title" data-current-title></span><span class="now-sub" data-current-sub></span></p>
-  <footer class="foot"><a class="foot-sns" href="https://x.com/microdurian" target="_blank" rel="noopener">X</a><a class="foot-sns" href="https://www.youtube.com/@choamstudio" target="_blank" rel="noopener">YouTube</a><a class="foot-sns foot-sns-ext" href="https://www.instagram.com/microdurian/" target="_blank" rel="noopener">Instagram</a><a class="foot-sns foot-sns-ext" href="https://www.threads.com/@microdurian" target="_blank" rel="noopener">Threads</a><a class="foot-sns foot-sns-ext" href="https://www.tiktok.com/@choamstudio" target="_blank" rel="noopener">TikTok</a><a href="https://github.com/CHOAM-CO" target="_blank" rel="noopener">GitHub</a><a href="mailto:mino@choam.studio">Contact</a><span>© 2026 CHOAM Co., Ltd. All rights reserved.</span></footer>
-  <a class="next-ch" data-next-chapter href="#"><small data-next-label>Next</small><span data-next-title></span></a>
-</div>
+  <section class="arrive">
+    <p class="tale" data-lit><span data-lang-block="ko" lang="ko">산길 끝, 오래 꺼져 있던 여관에<br>다시 불이 켜집니다.</span><span data-lang-block="en" lang="en">At the end of a mountain road,<br>lanterns return to a long-quiet inn.</span><span data-lang-block="ja" lang="ja">山道の先、長く灯の消えていた宿に、<br>ふたたび明かりがともります。</span></p>
+    <button class="still still-snow" type="button" data-still="0"><img src="../assets/donguri/snow-bridge.webp" width="2048" height="1152" alt="Three fox sisters by a bridge and a red torii on the evening of the first snow, the inn lit behind them" data-alt-ko="첫눈 내린 저녁, 붉은 도리이와 다리 곁에서 불 켜진 여관을 지키는 세 여우 자매" data-alt-ja="初雪の夕べ、赤い鳥居と橋のそばに立つ狐の三姉妹と、明かりのともる宿" loading="lazy" decoding="async"></button>
+  </section>
 
-<p class="sr-only" aria-live="polite" data-live></p>
+  <section class="play" id="play">
+    <figure class="clip"><video data-loop src="../assets/donguri/water-mends.mp4" poster="../assets/donguri/water-mends.webp" width="1600" height="900" muted playsinline webkit-playsinline loop preload="none" role="img" aria-label="Gameplay: spring water runs down the channel and the ruined roof mends itself, tile by tile" data-aria-label-ko="물길을 따라 온천물이 닿자 무너진 지붕이 차례로 되살아나는 플레이 화면" data-aria-label-ja="プレイ画面: 温泉の湯が水路を伝い、崩れた屋根が順によみがえる"></video>
+      <figcaption><span data-lang-block="ko" lang="ko">온천이 흐르면 집이 살아납니다</span><span data-lang-block="en" lang="en">Spring water brings the house back</span><span data-lang-block="ja" lang="ja">お湯が通ると、宿がよみがえる</span></figcaption></figure>
+    <figure class="clip"><video data-loop src="../assets/donguri/evening-pot.mp4" poster="../assets/donguri/evening-pot.webp" width="1280" height="720" muted playsinline webkit-playsinline loop preload="none" role="img" aria-label="Gameplay: an earthen pot steams under a lantern, then the lid comes off" data-aria-label-ko="등불 아래 질냄비에서 김이 오르고 뚜껑이 열리는 플레이 화면" data-aria-label-ja="プレイ画面: 灯りの下で土鍋から湯気が上がり、蓋が開く"></video>
+      <figcaption><span data-lang-block="ko" lang="ko">손수 차리는 저녁</span><span data-lang-block="en" lang="en">Supper, cooked by hand</span><span data-lang-block="ja" lang="ja">手づくりの夕餉</span></figcaption></figure>
+    <figure class="clip"><video data-loop src="../assets/donguri/new-wing.mp4" poster="../assets/donguri/new-wing.webp" width="1280" height="720" muted playsinline webkit-playsinline loop preload="none" role="img" aria-label="Gameplay: posts, floorboards and roof tiles rise beside a sand garden as a new wing goes up" data-aria-label-ko="모래 정원 옆으로 기둥과 마루, 기와가 차례로 올라가며 새 별채가 서는 플레이 화면" data-aria-label-ja="プレイ画面: 石庭の隣に柱、床板、瓦が順に組み上がり、新しい棟が建つ"></video>
+      <figcaption><span data-lang-block="ko" lang="ko">조금씩 넓어지는 집</span><span data-lang-block="en" lang="en">An inn that keeps growing</span><span data-lang-block="ja" lang="ja">少しずつ広がる宿</span></figcaption></figure>
+    <p class="wip"><span data-lang-block="ko" lang="ko">개발 중인 화면입니다</span><span data-lang-block="en" lang="en">Work in progress</span><span data-lang-block="ja" lang="ja">開発中の画面です</span></p>
+  </section>
+
+  <section class="dusk-walk">
+    <button class="still still-autumn" type="button" data-still="1"><img src="../assets/donguri/autumn-engawa.webp" width="2048" height="1152" alt="Three fox sisters resting on the veranda with tea on a maple-red afternoon" data-alt-ko="단풍 든 오후, 툇마루에서 차를 마시며 쉬는 세 여우 자매" data-alt-ja="紅葉の午後、縁側でお茶を飲んでひと休みする狐の三姉妹" loading="lazy" decoding="async"></button>
+    <button class="still still-kitchen" type="button" data-still="2"><img src="../assets/donguri/kitchen-sunset.webp" width="2048" height="1152" alt="A fox girl ladling broth from a copper pan in the kitchen at sunset" data-alt-ko="노을 지는 부엌에서 구리 냄비의 국물을 뜨는 여우 소녀" data-alt-ja="夕焼けの台所で、銅鍋のだしをすくう狐の少女" loading="lazy" decoding="async"></button>
+    <p class="tale" data-lit><span data-lang-block="ko" lang="ko">밤이면, 사람인 척하는<br>손님을 가려냅니다.</span><span data-lang-block="en" lang="en">By night, find the guest<br>who only pretends to be human.</span><span data-lang-block="ja" lang="ja">夜は、人のふりをした客を<br>見分けます。</span></p>
+    <button class="still still-evening" type="button" data-still="3"><img src="../assets/donguri/evening-snow.webp" width="2048" height="1152" alt="A fox woman pouring sake in a candlelit tatami room on a snowy night" data-alt-ko="눈 내린 밤, 촛불 켜진 다다미방에서 술을 따르는 여우 여인" data-alt-ja="雪の夜、ろうそくのともる座敷で酒を注ぐ狐の女性" loading="lazy" decoding="async"><img class="green" src="../assets/donguri/evening-green.webp" width="2048" height="1152" alt="The same room in early summer, with a green garden outside" data-alt-ko="같은 방의 초여름 저녁, 창밖에 초록이 짙은 연못" data-alt-ja="同じ部屋の初夏の夜、窓の外に緑の庭" loading="lazy" decoding="async"></button>
+  </section>
+
+  <section class="porch" id="follow" aria-labelledby="t-follow">
+    <div class="porch-media" aria-hidden="true"><video data-loop src="../assets/donguri/rain-porch.mp4" poster="../assets/donguri/rain-porch.webp" width="1600" height="900" muted playsinline webkit-playsinline loop preload="none"></video></div>
+    <div class="porch-copy">
+      <div>
+        <h2 class="tale" id="t-follow"><span data-lang-block="ko" lang="ko">소식은 여기에서<br>먼저 전합니다.</span><span data-lang-block="en" lang="en">News lands<br>here first.</span><span data-lang-block="ja" lang="ja">続報は、こちらから<br>お届けします。</span></h2>
+        <p class="acts"><a class="line-link" href="https://x.com/microdurian" target="_blank" rel="noopener">X</a><a class="line-link" href="https://www.youtube.com/@choamstudio" target="_blank" rel="noopener">YouTube</a><a class="line-link" href="https://www.instagram.com/microdurian/" target="_blank" rel="noopener">Instagram</a><a class="line-link" href="https://www.tiktok.com/@choamstudio" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+      <p class="acts made"><span><span data-lang-block="ko" lang="ko">쓰인 기술</span><span data-lang-block="en" lang="en">Built with</span><span data-lang-block="ja" lang="ja">使った技術</span></span><a class="line-link" href="602">602</a><a class="line-link" href="art">Art</a><a class="line-link" href="scheherazade">Scheherazade</a></p>
+    </div>
+  </section>
+
+  <footer class="end" id="end">
+    <nav class="end-links" aria-label="Links">
+      <ul><li><a href="../pages/seonjam">선잠 DOZE</a></li><li><a href="../pages/donguri-ryokan"><span data-lang-block="ko" lang="ko">동구리 료칸</span><span data-lang-block="en" lang="en">Donguri Ryokan</span><span data-lang-block="ja" lang="ja">どんぐり旅館</span></a></li><li><a href="../pages/art">Art</a></li></ul>
+      <ul><li><a href="../pages/scheherazade">Scheherazade</a></li><li><a href="../pages/602">602</a></li><li><a href="../pages/lunasia">Lunasia</a></li></ul>
+      <ul><li><a href="../philosophy"><span data-lang-block="ko" lang="ko">철학</span><span data-lang-block="en" lang="en">Philosophy</span><span data-lang-block="ja" lang="ja">哲学</span></a></li><li><a href="../us"><span data-lang-block="ko" lang="ko">팀</span><span data-lang-block="en" lang="en">Us</span><span data-lang-block="ja" lang="ja">チーム</span></a></li><li><a href="mailto:mino@choam.studio"><span data-lang-block="ko" lang="ko">문의</span><span data-lang-block="en" lang="en">Contact</span><span data-lang-block="ja" lang="ja">お問い合わせ</span></a></li></ul>
+      <ul class="sns"><li><a href="https://x.com/microdurian" target="_blank" rel="noopener">X</a></li><li><a href="https://www.youtube.com/@choamstudio" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/microdurian/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.com/@microdurian" target="_blank" rel="noopener">Threads</a></li><li><a href="https://www.tiktok.com/@choamstudio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.pixiv.net/en/users/131647310" target="_blank" rel="noopener">pixiv</a></li><li><a href="https://choamstudio.itch.io/" target="_blank" rel="noopener">itch.io</a></li><li><a href="https://github.com/CHOAM-CO" target="_blank" rel="noopener">GitHub</a></li></ul>
+    </nav>
+    <p class="foot end-foot"><span>© 2026 CHOAM Co., Ltd. All rights reserved.</span></p>
+  </footer>
+</main>
+
 <div class="grain" aria-hidden="true"></div>
-<script src="../main.js?v=20261224e"></script>
-<script src="../easter-eggs.js?v=20261224b"></script>
+<script src="../main.js?v=20261226a" defer></script>
+<script src="../donguri.js?v=20261226a" defer></script>
+<script src="../easter-eggs.js?v=20261224b" defer></script>
 </body>
 </html>
