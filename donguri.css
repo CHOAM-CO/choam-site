@@ -72,7 +72,7 @@ html.inn-lb-open:has(> body.home) { overflow: hidden; }
 @media (max-width: 767px) {
   .inn { --breath: clamp(84px, 13vh, 120px); }
   .still img { object-fit: cover; aspect-ratio: 4 / 5; }
-  .still-snow img { min-height: 0; object-position: 90% 50%; }
+  .still-snow img { min-height: 0; aspect-ratio: 16 / 9; object-position: center; }
   .still-autumn img { object-position: 34% 50%; }
   .still-kitchen img { object-position: 12% 50%; }
   .still-evening img { object-position: 52% 50%; }
