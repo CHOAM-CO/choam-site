@@ -960,43 +960,25 @@
       title_ko: '동구리 료칸',
       sub_ja: 'どんぐり旅館',  /* 동구리 = どんぐり (Mino ruling 2026-08-12) */
       status: 'Launches Q1 2027',
-      headline: 'A quiet inn tale, deep in the forest',
+      headline: 'Warm springs by day, strange guests by night.',
       summary: 'Warm springs by day, strange guests by night.',
-      description: [
-        'Lights come back on at the end of a rainy mountain path.',
-        'Three fox sisters make a reckless promise and open the doors.',
-        'Behind a warm cup of tea, they watch for a step that doesn’t belong.',
-        'Steaming baths and home-cooked meals warm the dusk.',
-        'By lantern light, they tell who is only pretending to be human.'
-      ],
+      description: ['Three fox sisters run a mountain hot-spring inn and spot the guests who aren’t human.'],
       ko: {
         status: '2027 1분기 출시',
-        headline: '고요한 숲속 여관 이야기',
+        headline: '낮엔 따뜻한 온천, 밤엔 낯선 손님.',
         summary: '낮엔 따뜻한 온천, 밤엔 낯선 손님.',
-        description: [
-          '비 오는 산길 끝, 오래 꺼져 있던 여관에 다시 불이 켜집니다.',
-          '잊혀 가던 집을 지키려 세 자매가 문을 엽니다.',
-          '따뜻한 차 한 잔 뒤로, 조금 어긋난 걸음을 눈여겨봅니다.',
-          '김이 오르는 온천과 손수 차린 저녁상으로 하루를 데웁니다.',
-          '등불 아래 모여, 사람인 척 머문 손님을 가려냅니다.'
-        ]
+        description: ['여우 자매 셋이 산속 온천 여관을 꾸리며 사람 아닌 손님을 가려내는 게임']
       },
       ja: {
         status: '2027年 第1四半期発売',
-        headline: '静かな森の旅館の物語',
+        headline: '昼は温かい温泉、夜は不思議な客。',
         summary: '昼は温かい温泉、夜は不思議な客。',
-        description: [
-          '雨の山道の先、長く消えていた宿に再び明かりがともります。',
-          '忘れられかけた家を守るため、三姉妹は戸を開きます。',
-          '温かい茶の向こうで、少しずれた足取りを見つめます。',
-          '湯気の立つ温泉と手料理で、一日の終わりを温めます。',
-          '灯りの下で、人のふりをして泊まる客を見分けます。'
-        ]
+        description: ['狐の三姉妹が山奥の温泉旅館を営み、人ならざる客を見抜くゲーム']
       },
       art: [0, 1, 2, 3, 4],
       panels: [
-        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/v2/ryokan-desktop.mp4', poster: 'assets/v2/ryokan-desktop.webp', altKo: '동구리 료칸 플레이 화면: 걷는 동안 네 계절이 바뀌고, 구름이 걷힌 폐허에 물길이 닿아 지붕이 되살아나는 모습', altJa: 'どんぐり旅館 のプレイ画面: 歩くうちに四季がめぐり、雲の晴れた廃墟に水が通って屋根がよみがえる', alt: 'Donguri Ryokan gameplay: four seasons pass in one walk, clouds part over a ruined shrine, and running water mends the roof', pos: '50% 50%', posM: '58% 50%' },
-        { kind: 'art', src: 'assets/ryokan_loan.webp', altKo: '동구리 료칸 컨셉 아트: 낮은 상을 사이에 두고 너구리 손님과 마주 앉아 약속의 도장을 찍는 세 여우 자매', altJa: 'どんぐり旅館 のコンセプトアート: 低い卓を挟んで狸の客と向かい合い、約束の判を押す狐の三姉妹', alt: 'Donguri Ryokan concept art: three fox sisters sealing a promise with a tanuki visitor across a low table', pos: '50% 35%', posM: '38% 50%' },
+        { kind: 'video', fullBleed: true, activeOnly: true, ambient: true, src: 'assets/v2/ryokan-desktop.mp4', poster: 'assets/v2/ryokan-desktop.webp', altKo: '동구리 료칸 플레이 화면: 사계절을 걷는 장면과 온천물이 흘러 지붕이 고쳐지는 장면', altJa: 'どんぐり旅館 のプレイ画面: 四季の中を歩く場面と、湯が流れて屋根が直る場面', alt: 'Donguri Ryokan gameplay: a walk through four seasons, then hot-spring water flowing in and the roof being repaired', pos: '50% 50%', posM: '58% 50%' },
+        { kind: 'art', src: 'assets/ryokan_loan.webp', altKo: '동구리 료칸 컨셉 아트: 낮은 상을 사이에 두고 너구리 손님과 마주 앉은 여우 자매 셋', altJa: 'どんぐり旅館 のコンセプトアート: 低い卓を挟んで狸の客と向かい合う狐の三姉妹', alt: 'Donguri Ryokan concept art: three fox sisters facing a tanuki visitor across a low table', pos: '50% 35%', posM: '38% 50%' },
         { kind: 'art', src: 'assets/ryokan_salute.webp', altKo: '동구리 료칸 컨셉 아트: 햇살 드는 료칸 마당에서 세 여우 자매가 손님을 맞이하는 모습', altJa: 'どんぐり旅館 のコンセプトアート: 日の差す旅館の中庭で、狐の三姉妹がお茶とチェックリストを手にお客さんを出迎える', alt: 'Donguri Ryokan concept art: three fox sisters greeting guests in the sunny inn courtyard with tea and a checklist', pos: '50% 30%', posM: '50% 50%' },
         { kind: 'art', src: 'assets/ryokan_course.webp', altKo: '동구리 료칸 컨셉 아트: 주방에서 술을 따르고 저녁 코스 요리를 담아내는 여우 자매', altJa: 'どんぐり旅館 のコンセプトアート: 厨房で酒を注ぎ、夕食のコース料理を盛りつける狐の姉妹', alt: 'Donguri Ryokan concept art: fox sisters pouring sake and plating an evening course dish in the kitchen', pos: '50% 35%', posM: '48% 50%' },
         { kind: 'art', src: 'assets/ryokan_kv_B2.webp', altKo: '동구리 료칸 키 아트: 밤의 다다미방에서 종이 등불과 펼친 장부를 두고 낮은 상에 둘러앉은 여우 소녀와 너구리 소녀', altJa: 'どんぐり旅館 のキーアート: 夜の畳の間で、紙の行灯と開いた帳簿を前に、低い卓を囲む狐の少女と狸の少女', alt: 'Donguri Ryokan key art: fox and tanuki girls around a low table in a tatami room at night, with a paper lantern and an open ledger', pos: '50% 40%', posM: '56% 50%' }

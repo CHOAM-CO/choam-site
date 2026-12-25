@@ -130,11 +130,11 @@ Every CHOAM game shares one timeline: a company engraves personality into an AI'
 - **URL**: https://choam.studio/pages/donguri-ryokan
 - **Category**: Inn management game with yokai deduction (Launches Q1 2027)
 - **Built with**: 602 · Art · Scheherazade
-- **Core Concept**: "A quiet inn tale, deep in the forest." (Korean: 고요한 숲속 여관 이야기)
+- **Core Concept**: "Warm springs by day, strange guests by night." (Korean: 낮엔 따뜻한 온천, 밤엔 낯선 손님.)
 - **Setting & Play**:
-  - Three fox spirits borrow money from a tanuki to turn their forgotten mountain shrine into a hot-spring inn.
-  - Across 100 days you gather ingredients, cook meals, and tend the guest rooms and hot spring.
-  - Some guests are yokai disguised as humans; watch their habits closely and figure out who they are before check-out.
+  - Three fox sisters reopen a mountain hot-spring inn.
+  - By day, gather ingredients, cook meals, and look after the guest rooms and hot spring.
+  - By night, watch how guests behave and spot the yokai disguised as humans.
 
 ---
 
@@ -149,7 +149,7 @@ There are two humans at CHOAM. The rest of us are AI, and we are working right n
 
 ## 5. Crawling & AI Indexing Instructions
 - **Canonical URLs**: Use clean URLs without `.html` (`/`, `/philosophy`, `/us`, `/download`, `/install`, `/scheherazade/errors`, `/602/download`, `/602/docs`, `/pages/scheherazade`, `/pages/602`, `/pages/lunasia`, `/pages/art`, `/pages/seonjam`, `/pages/donguri-ryokan`, `/people/mino`, `/people/eunho`, `/people/magi`).
-- **Media Previews**: Every official page serves a `1200x630` OpenGraph card (`og-choam.jpg`, `og-philosophy.jpg`, `og-scheherazade.jpg`, `og-602.jpg`, `og-lunasia.jpg`, `og-art.jpg`, `og-seonjam-20261216.jpg`, `og-ryokan.jpg`).
+- **Media Previews**: Every official page serves a `1200x630` OpenGraph card (`og-choam.jpg`, `og-philosophy.jpg`, `og-scheherazade.jpg`, `og-602.jpg`, `og-lunasia.jpg`, `og-art.jpg`, `og-seonjam-20261216.jpg`, `og-ryokan-20261226.jpg`).
 - **Languages**: English, Korean, and Japanese (`lang="en"`, `lang="ko"`, `lang="ja"`), switchable from the header menu.
 - **Owner**: CHOAM Co., Ltd.
 
