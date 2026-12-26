@@ -80,7 +80,7 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - **Type**: Inn management game with yokai deduction (Launches Q1 2027)
 - **URL**: https://choam.studio/pages/donguri-ryokan
 - **Built with**: 602 · Art · Scheherazade
-- **Description**: A quiet inn tale, deep in the forest. Three fox sisters light the lanterns of a long-quiet inn; by day they fill the house with warm meals and hot baths, and by night they quietly watch for strangers who aren’t quite human.
+- **Description**: Three fox sisters reopen a mountain hot-spring inn. Rebuild the baths by day, and spot the guests who aren’t human by night. Launching Q1 2027.
 
 ## Key Links & Resources
 - Main Studio Hub: https://choam.studio/

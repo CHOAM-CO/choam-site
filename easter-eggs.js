@@ -96,7 +96,7 @@
       { k: 'MAGI', ko: '왼쪽 MAGI 초상화를 세 번 누르면 멜키오르·발타자르·카스파르 3대 표결이 열립니다.', en: 'Click the MAGI portrait three times to open the 3-node MAGI vote.', ja: '左のMAGIポートレートを3回押すと3台採決が開きます。' }
     ],
     donguri: [
-      { k: 'INN', ko: '여우 셋이 너구리에게 빚을 져 여는 100일 온천 료칸과 요괴 감별 이야기입니다.', en: 'Three fox spirits, a tanuki loan, 100 days of inn management and yokai deduction.', ja: '狐3匹が狸から借金して始める100日間の温泉旅館と妖怪判別の物語です。' }
+      { k: 'INN', ko: '여우 자매 셋이 산속 온천 여관을 꾸리며 사람 아닌 손님을 가려내는 게임', en: 'Three fox sisters run a mountain hot-spring inn and spot the guests who aren’t human.', ja: '狐の三姉妹が山奥の温泉旅館を営み、人ならざる客を見抜くゲーム' }
     ],
     scheherazade: [
       { k: '1001', ko: '천일야화에서 이야기로 살아남은 주인공 이름에서 따왔습니다. 기본 페어는 세라(SERA)와 디나(DINA)입니다.', en: 'Named after the heroine of One Thousand and One Nights.', ja: '千夜一夜のヒロインの名に由来します。' }
