@@ -303,6 +303,7 @@
   const DAY0 = Date.UTC(2026, 2, 1), DAY = 864e5, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const tag = () => (html.lang === 'ko' || html.lang === 'ja' ? html.lang : 'en');
   const dayText = n => { const d = new Date(DAY0 + n * DAY), m = d.getUTCMonth(), k = d.getUTCDate(), l = tag(); return l === 'ko' ? `${m + 1}월 ${k}일` : l === 'ja' ? `${m + 1}月${k}日` : `${MON[m]} ${k}`; };
+  let held = false; addEventListener('pointerdown', () => { held = true; }, { passive: true }); ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, () => { held = false; }, { passive: true })); /* a press that has begun is allowed to finish */
   const year = (() => { const el = document.querySelector('.year'); if (!el) return null;
     const lis = $$('li[data-day]', el), stops = lis.map(li => Math.round((Date.parse(li.dataset.day + 'T00:00:00Z') - DAY0) / DAY));
     const STAY = [.62, .92, .72, .92, 1.55, 1.75], PER = .0086; /* screens per day: the same all the way */
@@ -320,7 +321,8 @@
     /* how brightly each stop is lit: up as its day comes, out as the days start running again */
     const on = Y.marks.map((m, i) => ease(u, m.a - .07, m.a + .10) * (i === last ? 1 : 1 - ease(u, m.b - .02, m.b + .20)));
     Y.lis.forEach((li, i) => { const m = Y.marks[i], from = i ? m.a - .02 : -.34, k = Math.round(ramp(u, from, from + .32) * 100) / 100, /* the first day comes in with the page, so its line is lit by the time the page stops */ o = Math.round((i === last ? 1 - ease(u, Y.end + .25, Y.end + .7) : 1 - ease(u, m.b - .04, m.b + .05)) * (u > from ? 1 : 0) * 100) / 100;
-      if (li._o !== o || li._k !== k) { li._o = o; li._k = k; li.style.opacity = o; li.style.pointerEvents = o > .05 ? '' : 'none'; li.style.setProperty('--k', k); li.classList.toggle('is-lit', k >= 1); } });
+      if (li._o !== o || li._k !== k) { li._o = o; li._k = k; li.style.opacity = o; li.style.setProperty('--k', k); li.classList.toggle('is-lit', k >= 1); }
+      const live = o > .05; if (live !== li._live && (live || !held)) { li._live = live; li.style.pointerEvents = live ? '' : 'none'; } });
     const wide = W > 767, sit = wide ? { x: W * .772, y: H * .46, r: Math.min(H * .56, W * .27) } : { x: W * .5, y: H * .32, r: W * .56 };
     if (u > -.9) { Y.book.ask(); Y.foil.ask(); Y.tree.ask(); } if (u > Y.marks[1].a) { Y.doze.poster(); Y.doze.ask(); } if (u > Y.marks[3].a - .5) { Y.inn.poster(); Y.inn.ask(); }
     Y.book.play(on[1] > .02); Y.tree.play(on[3] > .02); Y.doze.play(on[4] > .01 || on[5] > .01); Y.inn.play(on[5] > .01);
