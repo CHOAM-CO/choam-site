@@ -1,0 +1,186 @@
+/* 소안 온천료칸. choam.studio 공용 스타일을 쓰지 않는 독립 페이지.
+   뼈대는 전통 료칸 공식 사이트의 문법을 따른다: 흰 메뉴, 사진 위 어두운 예약 띠, 공지 상자,
+   두 칸 사진 격자, 색 띠 제목, 금색 정보표. 색은 눈(바탕), 노렌의 남색(띠), 등불의 금색(표와 버튼). */
+@font-face { font-family: 'Soan Batang'; src: url('/assets/soan/soan-batang.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Soan Batang'; src: url('/assets/soan/soan-batang-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Soan Sans'; src: url('/assets/soan/soan-sans.woff2') format('woff2'); font-weight: 45 920; font-display: swap; }
+
+:root {
+  --snow: #faf9f6; --ink: #22304f; --text: #434a5a; --soft: #636a79; --line: #d8d5cd; --gold: #d6b67a; --lamp: #96611c; --night: #0c1220;
+  --serif: 'Soan Batang', 'Apple SD Gothic Neo', serif;
+  --sans: 'Soan Sans', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --g: 20px; --top: 48px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--snow); }
+body { margin: 0; background: var(--snow); color: var(--text); font: 400 16px/1.8 var(--sans); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.line { display: block; text-wrap: balance; } /* 문장마다 줄을 바꾼다 */
+h2 { font: 700 24px/1.45 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+section { scroll-margin-top: 24px; }
+
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; border-radius: 2px; background: var(--gold); color: #1a243c; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .2s; }
+@media (hover: hover) { .btn:hover { background: #e2c78f; } }
+
+/* ---------- 흰 메뉴 ---------- */
+.top { height: var(--top); background: #fff; }
+.top nav { display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 12px; }
+.top a { padding: 10px 6px; font-size: 14px; font-weight: 500; letter-spacing: -.02em; line-height: 28px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.top a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.mark { display: none; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+
+/* ---------- 첫 화면: 사진과 어두운 예약 띠 ---------- */
+.hero { position: relative; height: calc(100vh - var(--top)); height: calc(100svh - var(--top)); min-height: 500px; overflow: hidden; background: var(--night); }
+.hero img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.front { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px var(--g) max(18px, env(safe-area-inset-bottom)); background: rgba(12, 18, 32, .82); color: #f8f6f2; text-align: center; }
+.front h1 { font: 700 36px/1.25 var(--serif); letter-spacing: -.02em; }
+.facts { display: flex; justify-content: center; margin: 6px 0 16px; font-weight: 500; }
+.facts span + span::before { content: '·'; margin: 0 8px; }
+.vacancy { margin-top: 10px; font-size: 14px; line-height: 1.6; }
+
+/* ---------- News ---------- */
+.news { margin: 40px var(--g) 0; padding: 16px 18px 14px; border-top: 6px solid var(--gold); background: #f3eee2; }
+.news h2 { font-size: 20px; }
+.news ul { margin-top: 6px; list-style: none; }
+.news li { display: flex; flex-wrap: wrap; column-gap: 16px; padding: 8px 0; }
+.news li + li { border-top: 1px solid #ddd4c0; }
+.news time { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.news a { font-weight: 500; color: var(--ink); text-decoration: none; }
+.news a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- 여주인 인사말 ---------- */
+.greeting { padding: 56px var(--g) 0; }
+.greeting h2 { margin: 24px 0 14px; text-align: center; }
+.greeting p { text-wrap: pretty; }
+.greeting p + p { margin-top: 14px; }
+.greeting .who { margin-top: 20px; text-align: right; font: 700 17px/1.6 var(--serif); color: var(--ink); }
+
+/* ---------- 객실, 온천, 식사, 접대 ---------- */
+.intro { padding: 24px var(--g) 0; }
+.intro section { padding: 32px 0; border-bottom: 1px solid #b9b6ae; }
+.intro img { aspect-ratio: 4 / 3; object-fit: cover; }
+.intro h2 { margin: 18px 0 8px; text-align: center; text-wrap: balance; }
+.intro p { text-wrap: pretty; }
+
+/* ---------- 기본 정보와 숙박 예약 ---------- */
+.band { padding: 7px 0 8px; background: var(--ink); color: #fff; text-align: center; letter-spacing: .02em; }
+.desk { padding: 48px var(--g) 64px; }
+dl { margin-top: 16px; border: 1px solid #e2ded4; }
+dl div { display: grid; grid-template-columns: 39% 1fr; background: #fff; }
+dl div + div { border-top: 1px solid #e2ded4; }
+dt { padding: 11px 6px 11px 12px; background: var(--gold); color: #1a243c; font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+dl div + div dt { box-shadow: 0 -1px #c4a260; }
+dd { padding: 11px 6px 11px 14px; font-size: 15px; }
+.book { margin-top: 48px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 16px; border: 1px solid #e2ded4; background: #fff; text-align: center; color: var(--ink); }
+.cal .dow { padding: 5px 0; font-size: 13px; background: #f3eee2; }
+.cal .day { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-top: 1px solid #e2ded4; font-size: 16px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.cal .day i { font-style: normal; font-size: 13px; line-height: 1.2; color: var(--lamp); }
+.cal .gone { color: #a9adb8; font-weight: 400; }
+.cal [aria-pressed='true'] { background: var(--ink); color: #fff; }
+.cal [aria-pressed='true'] i { color: var(--gold); }
+.key { margin-top: 8px; font-size: 14px; color: var(--soft); }
+.key span { color: var(--lamp); }
+.guests { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.guests div { display: flex; align-items: center; }
+.guests button { display: grid; place-items: center; width: 44px; height: 44px; }
+.guests button:disabled { opacity: .3; cursor: default; }
+.guests svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.guests output { min-width: 60px; text-align: center; font-weight: 500; }
+.pick { margin: 16px 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+@media (max-width: 374px) {
+  .pick, dt, dd { font-size: 14px; letter-spacing: -.03em; }
+  .top nav { padding: 0 6px; } .top a { padding: 10px 4px; font-size: 13px; }
+  .front h1 { font-size: 32px; }
+}
+
+footer { padding: 28px var(--g) max(32px, env(safe-area-inset-bottom)); background: #e4e2d3; font-size: 13px; line-height: 1.7; color: #4e5360; }
+
+/* ---------- 휴대폰에서 따라오는 예약 줄 ---------- */
+.bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: 8px var(--g) max(8px, env(safe-area-inset-bottom)); background: #151c2c; color: #f8f6f2; visibility: hidden; transform: translateY(100%); transition: transform .28s ease, visibility 0s .28s; }
+.bar.on { visibility: visible; transform: none; transition: transform .28s ease; }
+.bar p { font-size: 15px; }
+.bar b { font-weight: 600; }
+.bar .btn { min-height: 44px; padding: 0 26px; font-size: 16px; }
+
+/* ---------- 예약하기를 누르면 ---------- */
+.card { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 94vh; max-height: 94svh; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: var(--snow); color: var(--text); }
+.card::backdrop { background: rgba(12, 18, 32, .66); }
+.card[open] { animation: rise .36s cubic-bezier(.2, .7, .2, 1); }
+.card[open]::backdrop { animation: dim .36s ease; }
+@keyframes rise { from { transform: translateY(48px); opacity: 0; } }
+@keyframes dim { from { opacity: 0; } }
+.card img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 0; }
+.card-txt { padding: 24px var(--g) max(14px, env(safe-area-inset-bottom)); text-align: center; }
+.card h2 { font-size: 31px; outline: none; }
+.soon { margin-top: 2px; font: 400 18px/1.6 var(--serif); color: var(--ink); }
+.truth { margin: 18px 0 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.truth .line + .line { margin-top: 6px; }
+.card .btn + .btn:not([hidden]) { margin-top: 10px; }
+.card.has-steam [data-donguri] { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.stay-here { display: block; width: 100%; min-height: 48px; margin-top: 4px; font-size: 15px; color: var(--soft); }
+html.held { overflow: hidden; }
+
+/* 인스타 안에서 열리는 짧은 화면 */
+@media (max-height: 700px) and (max-width: 767px) {
+  .front { padding-top: 14px; }
+  .front h1 { font-size: 32px; }
+  .facts { margin: 2px 0 12px; }
+  .vacancy { margin-top: 8px; }
+  .card img { aspect-ratio: 2 / 1; }
+}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 768px) {
+  :root { --g: 32px; --top: 84px; }
+  .top nav { display: grid; grid-template-columns: repeat(3, 1fr) 120px repeat(3, 1fr); justify-items: center; max-width: 1140px; margin: 0 auto; padding: 0 var(--g); }
+  .top a { font-size: 16px; }
+  .mark { display: block; width: 60px; height: 60px; }
+  .hero { min-height: 560px; }
+  .hero img { object-position: 50% 60%; }
+  .front { bottom: 36px; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 72px; padding: 22px var(--g); text-align: left; }
+  .front h1 { grid-column: 1; grid-row: 1; align-self: end; font-size: 40px; white-space: nowrap; }
+  .facts { grid-column: 1; grid-row: 2; justify-content: flex-start; margin: 4px 0 0; }
+  .front .btn { grid-column: 2; grid-row: 1; width: 260px; }
+  .vacancy { grid-column: 2; grid-row: 2; margin: 4px 0 0; text-align: center; }
+
+  main { max-width: 1140px; margin: 0 auto; }
+  h2 { font-size: 27px; }
+  .news { margin-top: 56px; padding: 20px 28px 16px; }
+  .news h2 { font-size: 22px; }
+  .news li { column-gap: 28px; align-items: baseline; }
+  .news time { font-size: 15px; }
+
+  .greeting { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 88px; }
+  .greeting h2 { margin: 0 0 22px; text-align: left; }
+  .greeting p { font-size: 17px; line-height: 1.9; }
+  .greeting p + p { margin-top: 18px; }
+  .greeting .who { margin-top: 26px; font-size: 19px; }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; padding-top: 48px; }
+  .intro section { padding: 40px 28px 44px 0; }
+  .intro section:nth-child(even) { padding: 40px 0 44px 28px; }
+  .intro h2 { margin: 22px 0 10px; }
+
+  .desk { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 72px; padding-bottom: 96px; }
+  .book { margin-top: 0; }
+  dt, dd { padding-top: 14px; padding-bottom: 14px; padding-left: 18px; font-size: 16px; }
+  footer { padding: 32px var(--g) 36px; text-align: center; }
+  .bar { display: none; }
+
+  .card { inset: 0; width: min(880px, calc(100% - 80px)); height: fit-content; margin: auto; }
+  .card[open] { display: grid; grid-template-columns: 1fr 1fr; }
+  .card img { height: 100%; aspect-ratio: auto; object-position: 34% 0; }
+  .card-txt { padding: 48px 40px 24px; }
+}
+@media (max-width: 1023px) and (min-width: 768px) { .intro h2 { font-size: 22px; } .front { column-gap: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card[open], .card[open]::backdrop { animation: none; }
+  .bar, .bar.on { transition: none; }
+}
