@@ -320,7 +320,7 @@
     /* how brightly each stop is lit: up as its day comes, out as the days start running again */
     const on = Y.marks.map((m, i) => ease(u, m.a - .07, m.a + .10) * (i === last ? 1 : 1 - ease(u, m.b - .02, m.b + .20)));
     Y.lis.forEach((li, i) => { const m = Y.marks[i], from = i ? m.a - .02 : -.34, k = Math.round(ramp(u, from, from + .32) * 100) / 100, /* the first day comes in with the page, so its line is lit by the time the page stops */ o = Math.round((i === last ? 1 - ease(u, Y.end + .25, Y.end + .7) : 1 - ease(u, m.b - .04, m.b + .05)) * (u > from ? 1 : 0) * 100) / 100;
-      if (li._o !== o || li._k !== k) { li._o = o; li._k = k; li.style.opacity = o; li.style.pointerEvents = o > .5 ? '' : 'none'; li.style.setProperty('--k', k); li.classList.toggle('is-lit', k >= 1); } });
+      if (li._o !== o || li._k !== k) { li._o = o; li._k = k; li.style.opacity = o; li.style.pointerEvents = o > .05 ? '' : 'none'; li.style.setProperty('--k', k); li.classList.toggle('is-lit', k >= 1); } });
     const wide = W > 767, sit = wide ? { x: W * .772, y: H * .46, r: Math.min(H * .56, W * .27) } : { x: W * .5, y: H * .32, r: W * .56 };
     if (u > -.9) { Y.book.ask(); Y.foil.ask(); Y.tree.ask(); } if (u > Y.marks[1].a) { Y.doze.poster(); Y.doze.ask(); } if (u > Y.marks[3].a - .5) { Y.inn.poster(); Y.inn.ask(); }
     Y.book.play(on[1] > .02); Y.tree.play(on[3] > .02); Y.doze.play(on[4] > .01 || on[5] > .01); Y.inn.play(on[5] > .01);
@@ -403,7 +403,7 @@
   new MutationObserver(later).observe(html, { attributes: true, attributeFilter: ['lang'] });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); plain(); });
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && html.classList.contains('gl')) { prev = 0; raf = requestAnimationFrame(step); } });
-  document.addEventListener('focusin', e => { const li = year && e.target.closest && e.target.closest('.days li'); if (li && +li.style.opacity < .5) { const m = year.marks[year.lis.indexOf(li)]; scrollTo({ top: year.el.getBoundingClientRect().top + scrollY + (m.a + .4) * H }); } });
+  document.addEventListener('focusin', e => { const li = year && e.target.closest && e.target.closest('.days li'); if (li && +li.style.opacity < .5 && e.target.matches(':focus-visible')) { const m = year.marks[year.lis.indexOf(li)]; scrollTo({ top: year.el.getBoundingClientRect().top + scrollY + (m.a + .4) * H }); } });
 
   /* ================================================================ the letter */
   $$('[data-card]').forEach(card => {
