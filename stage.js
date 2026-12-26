@@ -16,7 +16,7 @@
   if (!canvas || !html.classList.contains('gl')) return;
   const leave = () => { /* hand the page back to its own <video> and <img>, in the room the reader is standing in */
     const here = [...document.querySelectorAll('.room, .end')].filter(r => r.getBoundingClientRect().top <= innerHeight * .4).pop();
-    html.classList.remove('gl', 'gl-live'); document.querySelectorAll('[data-act]').forEach(a => { a.style.opacity = ''; a.style.pointerEvents = ''; a.style.removeProperty('--k'); });
+    html.classList.remove('gl', 'gl-live'); document.querySelectorAll('[data-act], .lw').forEach(a => { a.style.opacity = ''; a.style.pointerEvents = ''; a.style.removeProperty('--k'); });
     dispatchEvent(new Event('choam:stage-off')); if (here && scrollY > 4) here.scrollIntoView({ behavior: 'instant' });
   };
   const BASE = new URL('.', document.currentScript.src);
@@ -520,11 +520,15 @@
   };
 
   /* ---------- type that belongs to a moment ---------- */
-  const acts = [...document.querySelectorAll('[data-act]')].map(el => ({ el, room: el.dataset.act.split(' ')[0], r: el.dataset.act.split(' ').slice(1).map(Number), o: -1, k: -1 }));
+  const acts = [...document.querySelectorAll('[data-act]')].map(el => ({ el, room: el.dataset.act.split(' ')[0], r: el.dataset.act.split(' ').slice(1).map(Number), o: -1, k: -1,
+    lines: (l => (l.length ? l : [el]))([...el.querySelectorAll('.lw')]).map(l => ({ el: l, d: +l.style.getPropertyValue('--d') || 0, live: null })) }));
+  let held = false; addEventListener('pointerdown', () => { held = true; }, { passive: true }); ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, () => { held = false; }, { passive: true })); /* a press that has begun is allowed to finish */
   /* the light crosses each line once on its way in (home.css .lw reads --k); the way out is a plain fade */
   const type = () => acts.forEach(a => { const u = (y - tops[a.room].y) / H, [i0, i1, o0, o1] = a.r, i = ramp(u, i0, i1); const o = Math.min(Math.min(1, i * 5), 1 - ease(u, o0, o1)), q = Math.round(o * 100) / 100, k = Math.round(i * 250) / 250;
     if (k !== a.k) { a.k = k; a.el.style.setProperty('--k', k); a.el.classList.toggle('is-lit', k >= 1); }
-    if (q !== a.o) { a.o = q; a.el.style.opacity = q; a.el.style.pointerEvents = q > .5 && k > .4 ? '' : 'none'; } });
+    if (q !== a.o) { a.o = q; a.el.style.opacity = q; }
+    /* what can be seen can be pressed: each line answers from the moment the light reaches it until it has faded. Checked on its own, not only when the opacity moves */
+    a.lines.forEach(l => { const live = q > .05 && k > l.d * .55; if (live !== l.live && (live || !held)) { l.live = live; l.el.style.pointerEvents = live ? '' : 'none'; } }); });
 
   /* ---------- lamp, hall ---------- */
   const lamp = { x: 0, y: 0 }; let cam = 0, wind = 0; const stamp = [0, 0, 0], struck = [-1, -1, -1], late = [0, 0, 0];
@@ -639,7 +643,7 @@
   small.addEventListener && small.addEventListener('change', later2);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); leave(); });
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) { prev = 0; raf = requestAnimationFrame(step); } });
-  document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('[data-act]'); if (a && a.style.opacity < .5) { const c = acts.find(x => x.el === a); scrollTo({ top: tops[c.room].y + (c.r[1] + .05) * H }); } });
+  document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('[data-act]'); if (a && a.style.opacity < .5 && e.target.matches(':focus-visible')) { /* keyboard only: a press must not move the page under the finger */ const c = acts.find(x => x.el === a); scrollTo({ top: tops[c.room].y + (c.r[1] + .05) * H }); } });
   const guard = f => (...a) => { try { return f(...a); } catch (e) { cancelAnimationFrame(raf); console.warn('CHOAM stage stepped aside:', e.message); leave(); } };
   const start = guard(() => { measure(); y = scrollY; const wait = guard(() => { if (!linked(P.silk)) { raf = requestAnimationFrame(wait); return; } prev = 0; step(performance.now()); });
     reel.onready = guard(() => { cancelAnimationFrame(raf); wait(); }); reel.poster();

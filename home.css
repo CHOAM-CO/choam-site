@@ -29,6 +29,9 @@ html.settled:has(> body.home) { scroll-behavior: smooth; } /* a link straight to
   background: linear-gradient(to bottom, rgba(0,0,0,.60), rgba(0,0,0,.44) 32%, rgba(0,0,0,.17) 68%, transparent);
 }
 .home.menu-open .mast, .home.lang-open .mast { background: #000 !important; border-bottom-color: var(--hair) !important; }
+/* no plate, so nothing to press between its words: links showing through the bar stay reachable */
+.home:not(.menu-open):not(.lang-open) .mast { pointer-events: none; }
+.home:not(.menu-open):not(.lang-open) .mast > * { pointer-events: auto; }
 .home .motto { color: rgba(235, 229, 218, .66); border-left-color: rgba(235, 229, 218, .26); }
 .home .nav-toggle, .home .lang-btn { color: rgba(235, 229, 218, .86); }
 
