@@ -17,10 +17,11 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 
-const OFFICIAL_HTML_16 = [
+const OFFICIAL_HTML = [
   'index.html',
   'philosophy.html',
   'us.html',
+  'privacy.html',
   'download.html',
   'install.html',
   '602/download.html',
@@ -273,11 +274,11 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
 }
 
 // ============================================================================
-// P-05: Cloudflare Web Analytics beacon in all 16 official HTML pages
+// P-05: Cloudflare Web Analytics beacon in all official HTML pages
 // ============================================================================
 {
   const missing = [];
-  for (const h of OFFICIAL_HTML_16) {
+  for (const h of OFFICIAL_HTML) {
     if (!existsFile(h)) {
       missing.push(`${h} (missing file)`);
       continue;
@@ -291,7 +292,7 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
     'P-05',
     missing.length === 0,
     missing.length === 0
-      ? `All ${OFFICIAL_HTML_16.length} official HTML pages include Cloudflare beacon (${CF_BEACON_TOKEN})`
+      ? `All ${OFFICIAL_HTML.length} official HTML pages include Cloudflare beacon (${CF_BEACON_TOKEN})`
       : `Missing Cloudflare beacon in: ${missing.join(', ')}`
   );
 }
@@ -413,11 +414,11 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
 }
 
 // ============================================================================
-// P-08: 16 Official Routes + 404.html + 12 Redirect Stubs + Local/OG Asset Resolution
+// P-08: Official Routes + 404.html + 12 Redirect Stubs + Local/OG Asset Resolution
 // ============================================================================
 {
   const issues = [];
-  for (const h of OFFICIAL_HTML_16) {
+  for (const h of OFFICIAL_HTML) {
     if (!existsFile(h)) issues.push(`Missing official HTML: ${h}`);
   }
   if (!existsFile('404.html')) {
@@ -482,7 +483,7 @@ function resolveCleanSitePath(rawTarget, fromHtmlRel) {
     'P-08',
     issues.length === 0,
     issues.length === 0
-      ? `All ${OFFICIAL_HTML_16.length} routes + 404.html + ${REDIRECT_STUBS_12.length} stubs + OG/local links verified across ${allHtml.length} HTML files`
+      ? `All ${OFFICIAL_HTML.length} routes + 404.html + ${REDIRECT_STUBS_12.length} stubs + OG/local links verified across ${allHtml.length} HTML files`
       : `${issues.length} issue(s): ${issues.slice(0, 12).join(' | ')}${issues.length > 12 ? ' ...' : ''}`
   );
 }
