@@ -1,0 +1,63 @@
+/* /privacy. Loads after home.css and keeps its ground, ink, brass and footer. Lines and space only: no plates, no boxes. */
+.pv { position: relative; z-index: 1; padding: calc(var(--mast-h) + clamp(44px, 7vh, 72px)) var(--g) clamp(80px, 14vh, 150px); }
+.pv article { max-width: 1180px; margin: 0 auto; }
+.pv :is(h1, h2, h3, p, dl, dd, dt) { margin: 0; }
+.pv-sec { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); }
+.pv-head { padding-bottom: 40px; }
+.pv h1 { font-size: 32px; font-weight: 480; line-height: 1.4; letter-spacing: -.015em; color: var(--ink); }
+.pv-head .pv-since { margin-top: 8px; font-size: 14px; line-height: 1.7; color: rgba(235, 229, 218, .6); font-variant-numeric: tabular-nums; }
+.pv-head .pv-lead { max-width: 58em; margin-top: 24px; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
+.pv-sec { padding: clamp(30px, 4.5vh, 44px) 0 clamp(36px, 5.5vh, 54px); border-top: 1px solid var(--hair); }
+.pv h2 { font-size: 18px; font-weight: 480; line-height: 1.5; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.pv-body { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--ink-2); }
+.pv-body > p { max-width: 44em; }
+.pv-body p + p { margin-top: 12px; }
+.pv h3 { font-size: 15px; font-weight: 560; line-height: 1.7; color: var(--ink); }
+.pv h3:not(:first-child) { margin-top: 32px; }
+.pv-dl > div { display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(235, 229, 218, .10); }
+.pv h3 + .pv-dl { margin-top: 6px; }
+.pv-dl dt { color: rgba(235, 229, 218, .58); }
+.pv-dl.pv-sub { font-size: 13.5px; line-height: 1.7; color: rgba(235, 229, 218, .62); }
+.pv-dl.pv-sub > div { padding: 10px 0; }
+.pv-dl.pv-sub dt { color: rgba(235, 229, 218, .5); }
+.pv-dl + p { margin-top: 18px; }
+.pv-note { font-size: 13px; line-height: 1.7; color: rgba(235, 229, 218, .55); }
+.pv-table { width: 100%; margin: 24px 0 18px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.65; text-align: left; }
+.pv-table :is(th, td) { padding: 14px 18px 14px 0; vertical-align: top; font-weight: 400; border-bottom: 1px solid rgba(235, 229, 218, .10); overflow-wrap: break-word; }
+.pv-table :is(th, td):last-child { padding-right: 0; }
+.pv-table thead th { padding-top: 0; font-size: 13px; color: rgba(235, 229, 218, .58); border-bottom-color: var(--hair); }
+.pv-table thead th:first-child { width: 23%; }
+.pv-table thead th:nth-child(2) { width: 24%; }
+.pv-table thead th:nth-child(4) { width: 17%; }
+.pv-table tbody th { font-weight: 520; color: var(--ink); }
+.pv-table tbody th a { display: block; font-size: 12.5px; font-weight: 400; color: rgba(235, 229, 218, .6); }
+.pv-body a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(235, 229, 218, .36); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.pv-table tbody th a { text-decoration: none; }
+.pv-body a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+.pv mark { background: none; color: var(--brass); } /* a blank still to be filled: build_privacy.py --final refuses to pass while one is left */
+.pv-nb { white-space: nowrap; }
+.pv-body > .pv-dl:first-child { margin-top: -13px; }
+.pv :is(p, dd, td) { text-wrap: pretty; }
+.pv :lang(ja) { line-break: strict; }
+.pv article:lang(ja) :is(h1, h2) { word-break: auto-phrase; }
+
+@media (max-width: 1023px) {
+  .pv-sec { grid-template-columns: minmax(0, 1fr); }
+  .pv h2 { margin-bottom: 20px; font-size: 20px; }
+}
+@media (max-width: 767px) {
+  .pv { padding-top: calc(var(--mast-h) + 44px); }
+  .pv h1 { font-size: 27px; }
+  .pv-dl > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .pv-dl dt { font-size: 13px; }
+  .pv-dl.pv-sub dt { font-size: 12.5px; }
+  .pv-table, .pv-table tbody, .pv-table tr, .pv-table :is(th, td) { display: block; }
+  .pv-table { font-size: 15px; margin-top: 28px; }
+  .pv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pv-table tr { padding: 18px 0; border-top: 1px solid var(--hair); }
+  .pv-table tbody :is(th, td) { padding: 0; border: 0; }
+  .pv-table tbody th { font-size: 16px; }
+  .pv-table tbody th a { font-size: 13px; min-height: 28px; }
+  .pv-table td { margin-top: 10px; }
+  .pv-table td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; color: rgba(235, 229, 218, .58); }
+}

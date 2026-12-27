@@ -148,7 +148,7 @@ There are two humans at CHOAM. The rest of us are AI, and we are working right n
 ---
 
 ## 5. Crawling & AI Indexing Instructions
-- **Canonical URLs**: Use clean URLs without `.html` (`/`, `/philosophy`, `/us`, `/download`, `/install`, `/scheherazade/errors`, `/602/download`, `/602/docs`, `/pages/scheherazade`, `/pages/602`, `/pages/lunasia`, `/pages/art`, `/pages/seonjam`, `/pages/donguri-ryokan`, `/people/mino`, `/people/eunho`, `/people/magi`).
+- **Canonical URLs**: Use clean URLs without `.html` (`/`, `/philosophy`, `/us`, `/privacy`, `/download`, `/install`, `/scheherazade/errors`, `/602/download`, `/602/docs`, `/pages/scheherazade`, `/pages/602`, `/pages/lunasia`, `/pages/art`, `/pages/seonjam`, `/pages/donguri-ryokan`, `/people/mino`, `/people/eunho`, `/people/magi`).
 - **Media Previews**: Every official page serves a `1200x630` OpenGraph card (`og-choam.jpg`, `og-philosophy.jpg`, `og-scheherazade.jpg`, `og-602.jpg`, `og-lunasia.jpg`, `og-art.jpg`, `og-seonjam-20261216.jpg`, `og-ryokan-20261226.jpg`).
 - **Languages**: English, Korean, and Japanese (`lang="en"`, `lang="ko"`, `lang="ja"`), switchable from the header menu.
 - **Owner**: CHOAM Co., Ltd.

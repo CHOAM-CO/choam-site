@@ -1072,7 +1072,9 @@
   const HAS_ZHTW = body.classList.contains('dl-page');
   const LANGS = HAS_ZHTW ? ['ko', 'en', 'ja', 'zh-TW'] : ['ko', 'en', 'ja'];
   const norm = v => (LANGS.includes(v) ? v : 'en');
-  let lang = norm(html.lang);
+  /* /privacy opens from doze.choam.studio, another origin that cannot share localStorage: ?lang=ko|ja|en in the address comes first there. It is not saved */
+  const urlLang = () => { const v = body.dataset.page === 'privacy' ? new URLSearchParams(location.search).get('lang') : null; return ['ko', 'en', 'ja'].includes(v) ? v : null; };
+  let lang = norm(urlLang() || html.lang);
   const ko = () => lang === 'ko';
   /* L(en, ko, ja, zhTW): the current language's string; falls back to English where none is given */
   const L = (en, k, j, tw) => (lang === 'ko' ? k : lang === 'ja' && j != null ? j : lang === 'zh-TW' && tw != null ? tw : en);
@@ -1117,6 +1119,7 @@
     ['[data-next]', '', '다음', '次へ'],
     ['[data-details]', '', '자세히', '詳しく'],
     ['.foot a[href="mailto:mino@choam.studio"]', '', '문의', 'お問い合わせ', '聯絡'],
+    ['.foot a[href$="privacy"]', '', '개인정보처리방침', 'プライバシーポリシー', '隱私權政策'],
     ['.dl .sch-icon', 'alt', 'Scheherazade 앱 아이콘', 'Scheherazade のアプリアイコン', 'Scheherazade 應用程式圖示'],
     ['.dl .cap-line', '', '천하루밤도 거뜬한 에이전트', '千一夜も軽やかにこなすエージェント', '千零一夜也能從容應對的代理'],
     ['.dl .dl-sub', '', '내 컴퓨터에 기억을 두고 실제 작업까지 처리하는 로컬 AI 에이전트.', '自分のPCに記憶を残し、実際の作業までこなすローカルAIエージェント。', '把記憶留在你的電腦裡，幫你完成實際工作的本地端 AI 代理。'],
@@ -1129,11 +1132,12 @@
     ['[data-dl-all]', '', '전체 릴리스', 'すべてのリリース', '所有版本']
   ].flatMap(([sel, attr, k, j, tw]) => [...document.querySelectorAll(sel)].map(el => ({ el, attr, k, j, tw, en: attr ? el.getAttribute(attr) : el.textContent })));
 
-  /* Canonical <title> dictionaries for all 16 official routes + /404 */
+  /* Canonical <title> dictionaries for all 17 official routes + /404 */
   const TITLE_EN = {
     '/': 'CHOAM | Culture must flow',
     '/philosophy': 'Our Philosophy | CHOAM',
     '/us': 'Us | CHOAM',
+    '/privacy': 'Privacy Policy | CHOAM',
     '/download': 'Get Scheherazade | CHOAM',
     '/install': 'How to install Scheherazade | CHOAM',
     '/602/docs': '602 Documentation | CHOAM',
@@ -1153,6 +1157,7 @@
     '/': 'CHOAM | Culture must flow',
     '/philosophy': '초암의 철학 | CHOAM',
     '/us': '팀 | CHOAM',
+    '/privacy': '개인정보처리방침 | CHOAM',
     '/download': '세헤라자드 받기 | CHOAM',
     '/install': '세헤라자드 설치 방법 | CHOAM',
     '/602/docs': '602 문서 | CHOAM',
@@ -1172,6 +1177,7 @@
     '/': 'CHOAM | Culture must flow',
     '/philosophy': 'CHOAMの哲学 | CHOAM',
     '/us': 'チーム | CHOAM',
+    '/privacy': 'プライバシーポリシー | CHOAM',
     '/download': 'Scheherazade を入手 | CHOAM',
     '/install': 'Scheherazade のインストール方法 | CHOAM',
     '/602/docs': '602 ドキュメント | CHOAM',
@@ -1230,6 +1236,7 @@
     opts.forEach(o => { if (o.dataset.setLang === lang) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
     relabel.forEach(f => f());
     if (save) try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked: this page still switches */ }
+    if (save && urlLang()) { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } /* picked by hand: a reload keeps the pick */
   };
   const langOpen = () => body.classList.contains('lang-open');
   const langMenuEl = picker.querySelector('.lang-menu');
@@ -1260,7 +1267,7 @@
   });
   /* back/forward from a page where the language changed: the cached page catches up */
   addEventListener('pageshow', e => {
-    if (!e.persisted) return;
+    if (!e.persisted || urlLang()) return;
     let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch (err) { /* blocked */ }
     if (saved && norm(saved) !== lang) applyLang(saved, false);
   });

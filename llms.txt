@@ -86,6 +86,7 @@ CHOAM's philosophy (https://choam.studio/philosophy) has four sections:
 - Main Studio Hub: https://choam.studio/
 - Philosophy of CHOAM: https://choam.studio/philosophy
 - Us (People: MINO, CAYDE, MAGI): https://choam.studio/us
+- Privacy Policy (KO/EN/JA): https://choam.studio/privacy
 - Scheherazade Downloads: https://choam.studio/download
 - How to Install Scheherazade: https://choam.studio/install
 - Scheherazade Error Code Guide: https://choam.studio/scheherazade/errors
